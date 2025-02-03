@@ -74,6 +74,7 @@ public class MainView implements PropertyChangeListener {
         MenuDecorator.paintControlButton(closeButton);
         MenuDecorator.paintControlButton(minimizeButton);
         MenuDecorator.paintControlButton(logoutButton);
+        MenuDecorator.paintControlButton(userInfoButton);
     }
 
     public JFrame getFrame() { return frame; }
