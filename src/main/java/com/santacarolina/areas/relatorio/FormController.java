@@ -62,6 +62,7 @@ public class FormController implements Controller {
     private void relatorioButton_onClick() {
         EventQueue.invokeLater(() -> {
             try {
+                model.setMapaPasta(view.getListaPasta().getSelectedValuesList());
                 if (!RelatorioValidator.validate(model)) return;
                 ExportExcel.exportToExcel(model);
                 JOptionPane.showMessageDialog(null, "Relatório gerado com sucesso em " + model.getCaminho() + "!", 

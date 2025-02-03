@@ -14,10 +14,10 @@ import com.santacarolina.util.ViewInvoker;
 
 public class FormController implements Controller {
 
-    private FormView view;
+    private LoginView view;
     private FormModel model;
 
-    public FormController(FormView view, FormModel model) {
+    public FormController(LoginView view, FormModel model) {
         this.view = view;
         this.model = model;
         init();

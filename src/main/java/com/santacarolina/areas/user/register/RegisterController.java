@@ -8,12 +8,12 @@ import com.santacarolina.util.CustomErrorThrower;
 import com.santacarolina.util.OptionDialog;
 import com.santacarolina.util.ViewInvoker;
 
-public class FormController implements Controller {
+public class RegisterController implements Controller {
 
-    private FormView view;
-    private FormModel model;
+    private RegisterView view;
+    private RegisterModel model;
 
-    public FormController(FormView view, FormModel model) {
+    public RegisterController(RegisterView view, RegisterModel model) {
         this.view = view;
         this.model = model;
         init();

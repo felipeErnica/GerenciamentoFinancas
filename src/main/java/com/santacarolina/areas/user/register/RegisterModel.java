@@ -2,7 +2,7 @@ package com.santacarolina.areas.user.register;
 
 import com.santacarolina.model.User;
 
-public class FormModel {
+public class RegisterModel {
 
     private User user = new User();
     private String username;
@@ -25,5 +25,6 @@ public class FormModel {
     }
     
     public void setConfirmPassword(String confirmPassword) { this.confirmPassword = confirmPassword; }
+    public void setUser(User user) { this.user = user; }
 
 }

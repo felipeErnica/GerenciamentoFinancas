@@ -45,7 +45,6 @@ public class FormView implements PropertyChangeListener {
     }
 
     private void init() {
-
         JLabel dataInicioLabel = new JLabel("Data Inicial:");
         dataInicio = new JTextField();
         dataInicioLabel.setLabelFor(dataInicio);
@@ -60,7 +59,7 @@ public class FormView implements PropertyChangeListener {
         caminho.putClientProperty(FlatClientProperties.TEXT_FIELD_TRAILING_COMPONENT, caminhoButton);
         caminhoLabel.setLabelFor(caminho);
 
-        JLabel listaPastaLabel = new JLabel("Selecionar Pasta");
+        JLabel listaPastaLabel = new JLabel("Selecionar Pasta:");
         listaPasta = new JList<>();
         listaPasta.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
         listaPastaLabel.setLabelFor(listaPasta);

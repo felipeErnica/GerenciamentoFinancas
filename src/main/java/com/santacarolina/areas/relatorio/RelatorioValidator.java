@@ -25,6 +25,9 @@ public class RelatorioValidator {
             OptionDialog.showErrorDialog("O caminho selecionado não existe!", 
                 "ERRO - Caminho Inválido!");
             return false;
+        } else if (model.getMapaPasta().isEmpty()) {
+            ValidatorViolations.violateEmptyFields("Lista de Pasta");
+            return false;
         } else if (model.getDataInicio().isAfter(model.getDataFim())) {
             OptionDialog.showErrorDialog("A data de início deve ser anterior a data final!", "ERRO - Data Inválida!");
             return false;

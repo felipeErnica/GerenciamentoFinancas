@@ -11,7 +11,7 @@ import com.santacarolina.ui.AddView;
 
 import net.miginfocom.swing.MigLayout;
 
-public class FormView {
+public class RegisterView {
 
     private AddView addView;
     private JDialog dialog;
@@ -22,7 +22,11 @@ public class FormView {
     private JPasswordField passwordField;
     private JPasswordField confirmPasswordField;
 
-    public FormView() {
+    private JLabel usernameLabel;
+    private JLabel passwordLabel;
+    private JLabel confirmPasswordLabel;
+
+    public RegisterView() {
         addView = new AddView();
         dialog = addView.getDialog();
         regiserButton = addView.getAddButton();
@@ -34,15 +38,15 @@ public class FormView {
         dialog.setTitle("Registro de usuário");
         regiserButton.setText("Criar Usuário");
 
-        JLabel usernameLabel = new JLabel("Nome de usuário: ");
+        usernameLabel = new JLabel("Nome de usuário: ");
         usernameField = new JTextField();
         usernameLabel.setLabelFor(usernameField);
 
-        JLabel passwordLabel = new JLabel("Senha: ");
+        passwordLabel = new JLabel("Senha: ");
         passwordField = new JPasswordField();
         passwordLabel.setLabelFor(passwordField);
 
-        JLabel confirmPasswordLabel = new JLabel("Confirmar senha: ");
+        confirmPasswordLabel = new JLabel("Confirmar senha: ");
         confirmPasswordField = new JPasswordField();
         confirmPasswordLabel.setLabelFor(confirmPasswordField);
 
@@ -65,5 +69,7 @@ public class FormView {
     public JTextField getUsernameField() { return usernameField; }
     public JPasswordField getPasswordField() { return passwordField; }
     public JPasswordField getConfirmPasswordField() { return confirmPasswordField; }
-    
+    public JLabel getUsernameLabel() { return usernameLabel; }
+    public JLabel getPasswordLabel() { return passwordLabel; }
+    public JLabel getConfirmPasswordLabel() { return confirmPasswordLabel; }
 }

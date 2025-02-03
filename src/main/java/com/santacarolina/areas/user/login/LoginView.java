@@ -13,7 +13,7 @@ import com.santacarolina.util.AppIcon;
 
 import net.miginfocom.swing.MigLayout;
 
-public class FormView {
+public class LoginView {
 
     private AddView addView;
     private JDialog dialog;
@@ -24,7 +24,7 @@ public class FormView {
     private JTextField usernameField;
     private JPasswordField passwordField;
 
-    public FormView() {
+    public LoginView() {
         addView = new AddView();
         dialog = addView.getDialog();
         loginButton = addView.getAddButton();

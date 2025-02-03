@@ -13,6 +13,7 @@ import com.santacarolina.exceptions.SaveFailException;
 import com.santacarolina.model.AuthToken;
 import com.santacarolina.model.User;
 import com.santacarolina.util.ApiAuthentication;
+import com.santacarolina.util.ApiRequest;
 
 public class UserDAO {
 
@@ -38,6 +39,15 @@ public class UserDAO {
     public Optional<User> findByUsername(String username) throws FetchFailException {
         try {
             return authentication.getRequest(username);
+        } catch (URISyntaxException | IOException | InterruptedException e) {
+            throw new FetchFailException(e, logger);
+        }
+    }
+
+    public Optional<User> getInfo() throws FetchFailException {
+        ApiRequest<User> apiRequest = new ApiRequest<>(User.class);
+        try {
+            return apiRequest.getRequest("user/info");
         } catch (URISyntaxException | IOException | InterruptedException e) {
             throw new FetchFailException(e, logger);
         }

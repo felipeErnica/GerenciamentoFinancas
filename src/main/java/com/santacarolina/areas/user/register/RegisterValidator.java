@@ -1,16 +1,19 @@
 package com.santacarolina.areas.user.register;
 
+import java.util.Optional;
+
 import javax.swing.JOptionPane;
 
 import org.apache.commons.lang3.StringUtils;
 
 import com.santacarolina.dao.UserDAO;
 import com.santacarolina.exceptions.FetchFailException;
+import com.santacarolina.model.User;
 import com.santacarolina.util.ValidatorViolations;
 
 public class RegisterValidator {
 
-    public static boolean validate(FormModel model) throws FetchFailException {
+    public static boolean validate(RegisterModel model) throws FetchFailException {
         if (StringUtils.isBlank(model.getPassword())) {
             ValidatorViolations.violateEmptyFields("senha");
             return false;
@@ -26,13 +29,16 @@ public class RegisterValidator {
             return false;
         }
 
-        if (userExists(model.getUsername())) return false;
+        if (userExists(model)) return false;
 
         return true;
     }
 
-    private static boolean userExists(String username) throws FetchFailException {
-        if (new UserDAO().findByUsername(username).isPresent()) {
+    private static boolean userExists(RegisterModel model) throws FetchFailException {
+        Optional<User> optional = new UserDAO().findByUsername(model.getUsername());
+        if (optional.isPresent()) {
+            User user = optional.get();
+            if (user.getId() == model.getUser().getId()) return false;
             ValidatorViolations.violateRecordExists("Já existe um usuário com este nome!");
             return true;
         }
