@@ -12,6 +12,7 @@ public class FormView {
     private RegisterView baseView;
 
     public FormView() {
+        baseView = new RegisterView();
         baseView.getDialog().setTitle("Alterar Informações de Usuário");
         baseView.getRegiserButton().setText("Salvar Usuário");
         baseView.getUsernameLabel().setText("Novo nome de usuário:");
