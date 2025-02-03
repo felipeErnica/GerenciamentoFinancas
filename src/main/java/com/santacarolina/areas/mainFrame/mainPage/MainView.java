@@ -48,7 +48,7 @@ public class MainView implements PropertyChangeListener {
         userInfoButton = new JButton(new FlatSVGIcon("icon/contato_icon.svg"));
         MenuDecorator.paintControlButton(userInfoButton);
 
-        controlPane = new JPanel(new MigLayout("insets 10, gap 10", "[grow],[grow, al trailing]"));
+        controlPane = new JPanel(new MigLayout("insets 10, gap 10", "[grow][grow, al trailing]"));
         controlPane.add(logoutButton, "split 2");
         controlPane.add(userInfoButton);
         controlPane.add(closeButton, "split 2");
