@@ -34,6 +34,7 @@ import com.santacarolina.areas.pastaContabil.frmManagePasta.ManagePastaForm;
 import com.santacarolina.areas.pastaContabil.frmPastaContabil.PastaContabilForm;
 import com.santacarolina.areas.pgProdutos.ProdPane;
 import com.santacarolina.areas.relatorio.RelatorioForm;
+import com.santacarolina.areas.user.login.LoginForm;
 import com.santacarolina.interfaces.Controller;
 import com.santacarolina.util.AppIcon;
 import com.santacarolina.util.MenuDecorator;
@@ -54,6 +55,7 @@ public class MainFrameController implements Controller {
 
         view.getCloseButton().addActionListener(e -> closeButton_onClick());
         view.getMinimizeButton().addActionListener(e -> minimizeButton_onClick());
+        view.getLogoutButton().addActionListener(e -> logoutButton_onClick());
 
         view.getChangeMode().addActionListener(e -> changeMode_onClick());
 
@@ -89,6 +91,11 @@ public class MainFrameController implements Controller {
         view.getManageCategoriaButton().addActionListener(e -> manageCategoriaButton_onClick());
         view.getAddClassificacaoButton().addActionListener(e -> addClassificacaoButton_onClick());
         view.getManageClassificacaoButton().addActionListener(e -> manageClassificaoButton_onClick());
+    }
+
+    private void logoutButton_onClick() {
+        view.getFrame().dispose();
+        LoginForm.open();
     }
 
     private void minimizeButton_onClick() { view.getFrame().setExtendedState(JFrame.ICONIFIED); }

@@ -26,7 +26,8 @@ public class MainView implements PropertyChangeListener {
 
     private JButton closeButton;
     private JButton minimizeButton;
-
+    private JButton logoutButton;
+    
     public MainView() { initComponents(); }
 
     private void initComponents() {
@@ -39,7 +40,11 @@ public class MainView implements PropertyChangeListener {
         minimizeButton = new JButton(new FlatSVGIcon("icon/minimize_icon.svg"));
         MenuDecorator.paintControlButton(minimizeButton);
 
+        logoutButton = new JButton(new FlatSVGIcon("icon/login_icon.svg"));
+        MenuDecorator.paintControlButton(logoutButton);
+
         controlPane = new JPanel(new FlowLayout(FlowLayout.TRAILING));
+        controlPane.add(logoutButton);
         controlPane.add(closeButton);
         controlPane.add(minimizeButton);
 
@@ -62,6 +67,7 @@ public class MainView implements PropertyChangeListener {
         MenuDecorator.paintControlPanel(controlPane);
         MenuDecorator.paintControlButton(closeButton);
         MenuDecorator.paintControlButton(minimizeButton);
+        MenuDecorator.paintControlButton(logoutButton);
     }
 
     public JFrame getFrame() { return frame; }
@@ -70,6 +76,7 @@ public class MainView implements PropertyChangeListener {
 
     public JButton getCloseButton() { return closeButton; }
     public JButton getMinimizeButton() { return minimizeButton; }
+    public JButton getLogoutButton() { return logoutButton; }
 
     public JButton getChangeMode() { return sideMenu.getChangeMode(); }
     
