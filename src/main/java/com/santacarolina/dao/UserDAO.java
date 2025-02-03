@@ -47,7 +47,7 @@ public class UserDAO {
     public Optional<User> getInfo() throws FetchFailException {
         ApiRequest<User> apiRequest = new ApiRequest<>(User.class);
         try {
-            return apiRequest.getRequest("user/info");
+            return apiRequest.getRequest("/user/info");
         } catch (URISyntaxException | IOException | InterruptedException e) {
             throw new FetchFailException(e, logger);
         }
