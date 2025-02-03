@@ -2,7 +2,6 @@ package com.santacarolina.areas.mainFrame.mainPage;
 
 import java.awt.BorderLayout;
 import java.awt.Container;
-import java.awt.FlowLayout;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 
@@ -10,10 +9,12 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
-import com.santacarolina.util.MenuDecorator;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.santacarolina.areas.homePage.HomePage;
 import com.santacarolina.areas.mainFrame.common.MainPaneView;
+import com.santacarolina.util.MenuDecorator;
+
+import net.miginfocom.swing.MigLayout;
 
 public class MainView implements PropertyChangeListener {
 
@@ -27,6 +28,7 @@ public class MainView implements PropertyChangeListener {
     private JButton closeButton;
     private JButton minimizeButton;
     private JButton logoutButton;
+    private JButton userInfoButton;
     
     public MainView() { initComponents(); }
 
@@ -43,8 +45,12 @@ public class MainView implements PropertyChangeListener {
         logoutButton = new JButton(new FlatSVGIcon("icon/login_icon.svg"));
         MenuDecorator.paintControlButton(logoutButton);
 
-        controlPane = new JPanel(new FlowLayout(FlowLayout.TRAILING));
+        userInfoButton = new JButton(new FlatSVGIcon("icon/contato_icon.svg"));
+        MenuDecorator.paintControlButton(userInfoButton);
+
+        controlPane = new JPanel(new MigLayout("insests 10, gap 10", "[al left][al left][al right][al right]"));
         controlPane.add(logoutButton);
+        controlPane.add(userInfoButton);
         controlPane.add(closeButton);
         controlPane.add(minimizeButton);
 
@@ -74,9 +80,10 @@ public class MainView implements PropertyChangeListener {
     public SideMenu getSideMenu() { return sideMenu; }
     public JPanel getCenterPane() { return centerPane; }
 
+    public JButton getLogoutButton() { return logoutButton; }
+    public JButton getUserInfoButton() { return userInfoButton; }
     public JButton getCloseButton() { return closeButton; }
     public JButton getMinimizeButton() { return minimizeButton; }
-    public JButton getLogoutButton() { return logoutButton; }
 
     public JButton getChangeMode() { return sideMenu.getChangeMode(); }
     
