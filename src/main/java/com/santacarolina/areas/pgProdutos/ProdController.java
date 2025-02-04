@@ -55,7 +55,8 @@ public class ProdController implements MainPaneController<Produto> {
     private void table_doubleClick(MouseEvent e) {
         EventQueue.invokeLater(() -> {
             int row = view.getTable().rowAtPoint(e.getPoint());
-            Produto prod = model.getObject(row);
+            int modelRow = view.getTable().convertRowIndexToModel(row);
+            Produto prod = model.getObject(modelRow);
             DocForm.open(prod.getDocumento());
         });
     }
