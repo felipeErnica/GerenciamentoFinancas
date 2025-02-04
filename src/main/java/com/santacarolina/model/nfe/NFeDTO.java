@@ -76,38 +76,51 @@ public class NFeDTO {
         String cnpj = nFe.getInfNFe().getEmit().getCnpj();
         String cpf = nFe.getInfNFe().getEmit().getCpf();
         String ie = nFe.getInfNFe().getEmit().getIe();
+
         Optional<Contato> optionalContato = contatoDAO.findByCnpj(cnpj);
-        if (optionalContato.isEmpty()) {
-            optionalContato = contatoDAO.findByIe(ie);
-            if (optionalContato.isEmpty()) optionalContato = contatoDAO.findByCpf(cpf);
-        }
-
         if (optionalContato.isPresent()) {
-            boolean updateContato = false;
             Contato emissor = optionalContato.get();
-            if (cnpj != null && !cnpj.equals(emissor.getCnpj())) {
-                updateContato = true;
-                emissor.setCnpj(cnpj);
-            }
-            if (ie != null && !ie.equals(emissor.getIe())) {
-                updateContato = true;
-                emissor.setIe(ie);
-            }
-            if (cpf != null && cpf.equals(emissor.getCpf())) {
-                updateContato = true;
-                emissor.setCpf(cpf);
-            }
-            if (updateContato) contatoDAO.save(emissor);
+            updateContatoInfo(emissor, cnpj, cpf, ie);
             return emissor;
-        } else {
-            Contato contato = new Contato();
-            contato.setNome(nFe.getInfNFe().getEmit().getxFant());
-            contato.setCnpj(nFe.getInfNFe().getEmit().getCnpj());
-            contato.setCpf(nFe.getInfNFe().getEmit().getCpf());
-            contato.setIe(nFe.getInfNFe().getEmit().getIe());
-            return contato;
         }
 
+        optionalContato = contatoDAO.findByIe(ie);
+        if (optionalContato.isPresent()) {
+            Contato emissor = optionalContato.get();
+            updateContatoInfo(emissor, cnpj, cpf, ie);
+            return emissor;
+        }
+
+        optionalContato = contatoDAO.findByCpf(cpf);
+        if (optionalContato.isPresent()) {
+            Contato emissor = optionalContato.get();
+            updateContatoInfo(emissor, cnpj, cpf, ie);
+            return emissor;
+        }
+
+        Contato contato = new Contato();
+        contato.setNome(nFe.getInfNFe().getEmit().getxFant());
+        contato.setCnpj(nFe.getInfNFe().getEmit().getCnpj());
+        contato.setCpf(nFe.getInfNFe().getEmit().getCpf());
+        contato.setIe(nFe.getInfNFe().getEmit().getIe());
+        return contato;
+    }
+
+    private void updateContatoInfo(Contato emissor, String cnpj, String cpf, String ie) throws SaveFailException {
+        boolean updateContato = false;
+        if (cnpj != null && !cnpj.equals(emissor.getCnpj())) {
+            updateContato = true;
+            emissor.setCnpj(cnpj);
+        }
+        if (ie != null && !ie.equals(emissor.getIe())) {
+            updateContato = true;
+            emissor.setIe(ie);
+        }
+        if (cpf != null && cpf.equals(emissor.getCpf())) {
+            updateContato = true;
+            emissor.setCpf(cpf);
+        }
+        if (updateContato) contatoDAO.save(emissor);
     }
 
 }
