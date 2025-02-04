@@ -16,7 +16,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ApiRequest<T> {
 
-    public static final String URL_BACKEND = "http://localhost:5005";
+    public static final String URL_BACKEND = "http://192.168.0.113/24:5005";
 
     private static String authenticationToken;
 
