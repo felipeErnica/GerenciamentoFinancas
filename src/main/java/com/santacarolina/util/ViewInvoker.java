@@ -1,6 +1,9 @@
 package com.santacarolina.util;
 
 import javax.swing.*;
+
+import com.formdev.flatlaf.FlatClientProperties;
+
 import java.awt.*;
 
 public class ViewInvoker {
@@ -27,8 +30,13 @@ public class ViewInvoker {
 
     public static void showFrame(JFrame frame) {
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-        screenSize.height = screenSize.height;
+        screenSize.height = screenSize.height ;
         screenSize.width = screenSize.width;
+
+        JRootPane rootPane = frame.getRootPane();
+        rootPane.putClientProperty(FlatClientProperties.TITLE_BAR_BACKGROUND, Color.GRAY);
+        rootPane.putClientProperty(FlatClientProperties.TITLE_BAR_FOREGROUND, Color.WHITE);
+        
         frame.setSize(screenSize);
         frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
         frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);

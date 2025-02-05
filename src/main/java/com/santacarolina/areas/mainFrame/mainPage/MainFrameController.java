@@ -1,7 +1,13 @@
 package com.santacarolina.areas.mainFrame.mainPage;
 
+import java.awt.Color;
 import java.awt.EventQueue;
 
+import javax.swing.JDialog;
+import javax.swing.JFrame;
+import javax.swing.JRootPane;
+
+import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.FlatLightLaf;
@@ -99,6 +105,7 @@ public class MainFrameController implements Controller {
 
     private void changeMode_onClick() {
         
+
         if (FlatLaf.isLafDark()) {
             FlatLightLaf.setup();
             view.getChangeMode().setIcon(AppIcon.paintIcon("icon/dark_icon.svg"));
@@ -106,7 +113,11 @@ public class MainFrameController implements Controller {
             FlatDarkLaf.setup();
             view.getChangeMode().setIcon(AppIcon.paintIcon("icon/light_icon.svg"));
         }
+        
+        others();
+    }
 
+    private void others() {
         MenuDecorator.setColors();
         AppIcon.setColors();
         view.paintControlPane();

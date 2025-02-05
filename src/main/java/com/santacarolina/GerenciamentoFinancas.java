@@ -2,6 +2,8 @@ package com.santacarolina;
 
 import java.awt.Font;
 
+import javax.swing.JDialog;
+import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
@@ -23,6 +25,8 @@ public class GerenciamentoFinancas {
         FlatRobotoFont.install();
         FlatLaf.registerCustomDefaultsSource("themes");
         FlatLightLaf.setup();
+        JFrame.setDefaultLookAndFeelDecorated(true);
+        JDialog.setDefaultLookAndFeelDecorated(true);
         UIManager.put("defaultFont",new Font(FlatRobotoFont.FAMILY_LIGHT, Font.PLAIN,13));
     }
 
