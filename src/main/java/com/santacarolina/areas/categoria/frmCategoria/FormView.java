@@ -66,7 +66,11 @@ public class FormView implements PropertyChangeListener {
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
         switch (evt.getPropertyName()) {
-            case FormModel.NUMERO -> numeroTextField.setText(Long.toString((Long) evt.getNewValue()));
+            case FormModel.NUMERO -> {
+                Long numero = (Long) evt.getNewValue();
+                String string = numero != null ? numero.toString() : null;
+                numeroTextField.setText(string);
+            }
             case FormModel.FLUXO -> fluxoCaixaComboBox.setSelectedItem((FluxoCaixa) evt.getNewValue());
             case FormModel.NOME -> nomeTextField.setText((String) evt.getNewValue());
             case FormModel.NUMERO_INVALIDO -> {
