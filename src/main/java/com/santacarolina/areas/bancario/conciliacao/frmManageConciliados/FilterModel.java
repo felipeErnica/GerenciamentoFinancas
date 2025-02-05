@@ -43,10 +43,14 @@ public class FilterModel implements ViewUpdater {
 
     private void updateData() {
         dataInicio = filteredList.stream()
+            .filter(conciliacao -> conciliacao.getExtrato() != null)
+            .filter(conciliacao -> conciliacao.getExtrato().getDataTransacao() != null)
             .map(conciliacao -> conciliacao.getExtrato().getDataTransacao())
             .sorted()
             .findFirst().orElse(null);
         dataFim = filteredList.stream()
+            .filter(conciliacao -> conciliacao.getExtrato() != null)
+            .filter(conciliacao -> conciliacao.getExtrato().getDataTransacao() != null)
             .map(conciliacao -> conciliacao.getExtrato().getDataTransacao())
             .sorted(Comparator.reverseOrder())
             .findFirst().orElse(null);

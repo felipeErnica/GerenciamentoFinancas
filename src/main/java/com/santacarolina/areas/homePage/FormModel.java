@@ -60,7 +60,6 @@ public class FormModel implements ViewUpdater {
     }
 
     private void updateAllData() throws FetchFailException {
-        System.out.println("\nPasta: " + (pastaContabil != null ? pastaContabil.getNome() : null) + "\n");
         if (pastaContabil == null) mostValuablePasta(); 
         if (dataInicio == null) dataInicio = LocalDate.now().minusYears(1);
         if (dataFim == null) dataFim = LocalDate.now();
@@ -78,12 +77,10 @@ public class FormModel implements ViewUpdater {
         double biggestValue = 0;
         long selectedId = 0;
         for (long pastaId : map.keySet()) {
-            System.out.println("\nPasta Id: " + pastaId);
             List<Produto> listProdutos = map.getOrDefault(pastaId, Collections.emptyList());
             double sum = listProdutos.stream()
                 .mapToDouble(p -> Math.abs(p.getValorTotal()))
                 .sum();
-            System.out.println("Pasta soma: " + sum + "\n");
             if (sum > biggestValue) {
                 biggestValue = sum;
                 selectedId = pastaId;
