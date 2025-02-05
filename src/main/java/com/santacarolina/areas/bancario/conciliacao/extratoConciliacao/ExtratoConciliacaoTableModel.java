@@ -69,7 +69,7 @@ public class ExtratoConciliacaoTableModel implements CustomTableModel<Extrato> {
         Extrato e = extratoList.get(rowIndex);
         return switch (columnIndex) {
             case 0 -> e.getDataTransacao();
-            case 1 -> e.getConta().getNomeConta();
+            case 1 -> e.getConta().getAbreviacaoConta();
             case 2 -> e.getCategoriaExtrato();
             case 3 -> e.getDescricao();
             case 4 -> e.getValor();

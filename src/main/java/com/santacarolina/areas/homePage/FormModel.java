@@ -14,6 +14,7 @@ import java.util.stream.Collectors;
 
 import com.santacarolina.areas.homePage.graphData.ExpenseCategory;
 import com.santacarolina.areas.homePage.graphData.ExpenseIncomeSerie;
+import com.santacarolina.dao.PastaDAO;
 import com.santacarolina.dao.ProdutoDuplicataDAO;
 import com.santacarolina.enums.FluxoCaixa;
 import com.santacarolina.exceptions.FetchFailException;
@@ -59,6 +60,7 @@ public class FormModel implements ViewUpdater {
     }
 
     private void updateAllData() throws FetchFailException {
+        System.out.println("\nPasta: " + (pastaContabil != null ? pastaContabil.getNome() : null) + "\n");
         if (pastaContabil == null) mostValuablePasta(); 
         if (dataInicio == null) dataInicio = LocalDate.now().minusYears(1);
         if (dataFim == null) dataFim = LocalDate.now();
@@ -66,23 +68,28 @@ public class FormModel implements ViewUpdater {
     }
 
     private void mostValuablePasta() throws FetchFailException {
-        Map<PastaContabil, List<Produto>> map = unfilteredList.stream()
+
+        PastaDAO pastaDAO = new PastaDAO();
+
+        Map<Long, List<Produto>> map = unfilteredList.stream()
             .map(pd -> pd.getProduto())
-            .collect(Collectors.groupingBy(p -> p.getDocumento().getPasta()));
-        
+            .collect(Collectors.groupingBy(p -> p.getDocumento().getPasta().getId()));
+
         double biggestValue = 0;
-        PastaContabil selectedPasta = new PastaContabil();
-        for (PastaContabil pasta : map.keySet()) {
-            List<Produto> listProdutos = map.getOrDefault(pasta, Collections.emptyList());
+        long selectedId = 0;
+        for (long pastaId : map.keySet()) {
+            System.out.println("\nPasta Id: " + pastaId);
+            List<Produto> listProdutos = map.getOrDefault(pastaId, Collections.emptyList());
             double sum = listProdutos.stream()
                 .mapToDouble(p -> Math.abs(p.getValorTotal()))
                 .sum();
+            System.out.println("Pasta soma: " + sum + "\n");
             if (sum > biggestValue) {
                 biggestValue = sum;
-                selectedPasta = pasta;
+                selectedId = pastaId;
             }
         }
-        FormModel.pastaContabil = selectedPasta;
+        FormModel.pastaContabil = pastaDAO.findById(selectedId).get();
     }
 
     //Métodos setters: definem as variáveis de filtro, engatilham as funções de transformação das listas para vetores nos gráficos.
