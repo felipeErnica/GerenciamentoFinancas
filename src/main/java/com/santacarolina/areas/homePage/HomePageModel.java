@@ -24,7 +24,7 @@ import com.santacarolina.model.Produto;
 import com.santacarolina.model.ProdutoDuplicata;
 import com.santacarolina.util.PropertyFirer;
 
-public class FormModel implements ViewUpdater {
+public class HomePageModel implements ViewUpdater {
 
     public static final String PASTA_CONTABIL = "pasta";
     public static final String DATA_FIM = "dataFim";
@@ -35,21 +35,22 @@ public class FormModel implements ViewUpdater {
     public static final String RECEITA_DESPESA_MAX = "valorMax";
 
     private static PastaContabil pastaContabil;
+
     private static LocalDate dataInicio;
     private static LocalDate dataFim;
 
-    private List<ProdutoDuplicata> unfilteredList;
-    private List<ProdutoDuplicata> filteredList;
+    private static List<ProdutoDuplicata> unfilteredList;
+    private static List<ProdutoDuplicata> filteredList;
 
-    private List<ExpenseCategory> pieSeriesList;
-    private List<ExpenseIncomeSerie> expenseIncomeSeries;
-    private ExpenseIncomeSerie resultadosSerie;
-    private double yMaxLimit;
+    private static List<ExpenseCategory> pieSeriesList;
+    private static List<ExpenseIncomeSerie> expenseIncomeSeries;
+    private static ExpenseIncomeSerie resultadosSerie;
+    private static double yMaxLimit;
 
-    private boolean isUpdating;
-    private PropertyFirer pf;
+    private static boolean isUpdating;
+    private static PropertyFirer pf;
 
-    public FormModel() throws FetchFailException {
+    public HomePageModel() throws FetchFailException {
         unfilteredList = new ProdutoDuplicataDAO().findAll().stream()
             .filter(p -> p.getDuplicata().getDataVencimento() != null)
             .filter(p -> p.getDuplicata().getDocumento() != null)
@@ -58,6 +59,8 @@ public class FormModel implements ViewUpdater {
         pf = new PropertyFirer(this);
         updateAllData();
     }
+
+    public static PastaContabil getPastaContabil() { return pastaContabil; }
 
     private void updateAllData() throws FetchFailException {
         if (pastaContabil == null) mostValuablePasta(); 
@@ -86,28 +89,33 @@ public class FormModel implements ViewUpdater {
                 selectedId = pastaId;
             }
         }
-        FormModel.pastaContabil = pastaDAO.findById(selectedId).get();
+        HomePageModel.pastaContabil = pastaDAO.findById(selectedId).get();
     }
 
     //Métodos setters: definem as variáveis de filtro, engatilham as funções de transformação das listas para vetores nos gráficos.
-    public void setPastaContabil(PastaContabil pastaContabil) { 
+    public static void setPastaContabil(PastaContabil pastaContabil) { 
         if (isUpdating) return;
+
         isUpdating = true;
-        FormModel.pastaContabil = pastaContabil; 
-        filteredList = unfilteredList;
-        buildGraphs();
+        HomePageModel.pastaContabil = pastaContabil; 
+
+        if (pastaContabil != null) {
+            filteredList = unfilteredList;
+            buildGraphs();
+        }
+
         isUpdating = false;
     }
 
     public void setDataInicio(LocalDate dataInicio) {
-        FormModel.dataInicio = dataInicio;
+        HomePageModel.dataInicio = dataInicio;
         filteredList = unfilteredList;
         buildGraphs();
         pf.firePropertyChange(DATA_INICIO, dataInicio);
     }
 
     public void setDataFim(LocalDate dataFim) {
-        FormModel.dataFim = dataFim;
+        HomePageModel.dataFim = dataFim;
         filteredList = unfilteredList;
         buildGraphs();
         pf.firePropertyChange(DATA_FIM, dataFim);
@@ -115,7 +123,7 @@ public class FormModel implements ViewUpdater {
 
     //Método privado para construir os vetores de dados nos gráficos. Filtra a lista de acordo com as váriaveis definidas e retorna a lista
     //de vetores apropriada
-    private void buildGraphs() {
+    private static void buildGraphs() {
         if (pastaContabil != null) filterPasta();
         if (dataInicio != null) filterInicio();
         if (dataFim != null) filterFim();
@@ -128,7 +136,7 @@ public class FormModel implements ViewUpdater {
         pf.firePropertyChange(RECEITA_DESPESA_MAX, yMaxLimit);
     }
 
-    private void filterPasta() {
+    private static void filterPasta() {
         filteredList = filteredList.stream()
             .filter(p -> p.getProduto() != null)
             .filter(p -> p.getProduto().getDocumento() != null)
@@ -137,7 +145,7 @@ public class FormModel implements ViewUpdater {
             .collect(Collectors.toList());
     }
 
-    private void filterFim() {
+    private static void filterFim() {
         filteredList = filteredList.stream()
             .filter(p -> p.getDuplicata() != null)
             .filter(p -> p.getDuplicata().getDataVencimento() != null)
@@ -145,7 +153,7 @@ public class FormModel implements ViewUpdater {
             .collect(Collectors.toList());
     }
 
-    private void filterInicio() {
+    private static void filterInicio() {
         filteredList = filteredList.stream()
             .filter(p -> p.getDuplicata() != null)
             .filter(p -> p.getDuplicata().getDataVencimento() != null)
@@ -153,7 +161,7 @@ public class FormModel implements ViewUpdater {
             .collect(Collectors.toList());
     }
 
-    private void buildResultingLine() {
+    private static void buildResultingLine() {
         filteredList.forEach(p -> {
             if (p.getProduto().getDocumento().getFluxoCaixa() == FluxoCaixa.RECEITA) p.getProduto().setValorUnit(Math.abs(p.getProduto().getValorUnit()));
             else p.getProduto().setValorUnit(Math.abs(p.getProduto().getValorUnit())*-1);
@@ -161,7 +169,7 @@ public class FormModel implements ViewUpdater {
         resultadosSerie = buildExpenseIncomeSerie(filteredList, "RESULTADOS"); 
     }
 
-    private void  buildPieSeriesList() {
+    private static void  buildPieSeriesList() {
         List<ExpenseCategory> expenseCategoryList = new ArrayList<>();
 
         Map<String, List<Produto>> map = filteredList.stream()
@@ -201,7 +209,7 @@ public class FormModel implements ViewUpdater {
 
     }
 
-    private void buildExpenseIncomeGraph() {
+    private static void buildExpenseIncomeGraph() {
         expenseIncomeSeries = new ArrayList<>();
 
         //Cria a séria RECEITAS, mapeia os valores a uma data.
@@ -240,7 +248,7 @@ public class FormModel implements ViewUpdater {
     }
 
     //Método para somar entradas em uma mesmo Mês e retorna os valores mapeados
-    private ExpenseIncomeSerie buildExpenseIncomeSerie(List<ProdutoDuplicata> rawList, String name) {
+    private static ExpenseIncomeSerie buildExpenseIncomeSerie(List<ProdutoDuplicata> rawList, String name) {
         List<Integer> yearList = filteredList.stream()
                 .map(d -> d.getDuplicata().getDataVencimento().getYear())
                 .sorted()

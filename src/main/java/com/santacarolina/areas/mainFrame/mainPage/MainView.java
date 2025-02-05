@@ -25,8 +25,6 @@ public class MainView implements PropertyChangeListener {
     private JPanel controlPane;
     private JPanel contentPane;
 
-    private JButton closeButton;
-    private JButton minimizeButton;
     private JButton logoutButton;
     private JButton userInfoButton;
     
@@ -36,23 +34,15 @@ public class MainView implements PropertyChangeListener {
         frame = new JFrame("Gerenciamento de Finanças");
         frame.setIconImage(new FlatSVGIcon("icon/main_icon.svg").getImage());
 
-        closeButton = new JButton(new FlatSVGIcon("icon/close_icon.svg"));
-        MenuDecorator.paintControlButton(closeButton);
-
-        minimizeButton = new JButton(new FlatSVGIcon("icon/minimize_icon.svg"));
-        MenuDecorator.paintControlButton(minimizeButton);
-
         logoutButton = new JButton(new FlatSVGIcon("icon/login_icon.svg"));
         MenuDecorator.paintControlButton(logoutButton);
 
         userInfoButton = new JButton(new FlatSVGIcon("icon/contato_icon.svg"));
         MenuDecorator.paintControlButton(userInfoButton);
 
-        controlPane = new JPanel(new MigLayout("insets 10, gap 10", "[grow][grow, al trailing]"));
-        controlPane.add(logoutButton, "split 2");
+        controlPane = new JPanel(new MigLayout("insets 10, al trailing"));
+        controlPane.add(logoutButton);
         controlPane.add(userInfoButton);
-        controlPane.add(closeButton, "split 2");
-        controlPane.add(minimizeButton);
 
         paintControlPane();
 
@@ -71,8 +61,6 @@ public class MainView implements PropertyChangeListener {
 
     public void paintControlPane() { 
         MenuDecorator.paintControlPanel(controlPane);
-        MenuDecorator.paintControlButton(closeButton);
-        MenuDecorator.paintControlButton(minimizeButton);
         MenuDecorator.paintControlButton(logoutButton);
         MenuDecorator.paintControlButton(userInfoButton);
     }
@@ -83,8 +71,6 @@ public class MainView implements PropertyChangeListener {
 
     public JButton getLogoutButton() { return logoutButton; }
     public JButton getUserInfoButton() { return userInfoButton; }
-    public JButton getCloseButton() { return closeButton; }
-    public JButton getMinimizeButton() { return minimizeButton; }
 
     public JButton getChangeMode() { return sideMenu.getChangeMode(); }
     

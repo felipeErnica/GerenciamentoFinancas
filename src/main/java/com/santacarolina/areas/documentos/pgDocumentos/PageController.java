@@ -11,11 +11,14 @@ import com.santacarolina.model.DocumentoFiscal;
 import com.santacarolina.ui.CurrencyCellRenderer;
 import com.santacarolina.ui.DateCellRenderer;
 import com.santacarolina.util.CustomErrorThrower;
+import com.santacarolina.util.FileManager;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableColumnModel;
 import javax.swing.table.TableModel;
+
+import java.awt.Point;
 import java.awt.event.MouseEvent;
 import java.util.List;
 
@@ -54,10 +57,16 @@ public class PageController implements MainPaneController<DocumentoFiscal> {
 
     private void table_doubleClick(MouseEvent e) {
         try {
-            int row = view.getTable().rowAtPoint(e.getPoint());
+            Point point = e.getPoint();
+            int row = view.getTable().rowAtPoint(point);
+            int column = view.getTable().columnAtPoint(point);
             int rowModel = sorter.convertRowIndexToModel(row);
+            int columnModel = view.getTable().convertColumnIndexToModel(column);
             DocumentoFiscal doc = model.getDocumento(rowModel);
-            DocForm.open(doc);
+            
+            if (columnModel == 3) FileManager.openFile(doc.getCaminhoDocumento());
+            else DocForm.open(doc);
+
         } catch (FetchFailException ex) {
             CustomErrorThrower.throwError(ex);
         }

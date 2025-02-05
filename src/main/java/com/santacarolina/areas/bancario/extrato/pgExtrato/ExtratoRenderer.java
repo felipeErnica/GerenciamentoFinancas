@@ -30,6 +30,7 @@ public class ExtratoRenderer implements TableCellRenderer {
         switch (column) {
             case 0, 2 -> c.setHorizontalAlignment(SwingConstants.CENTER);
             case 1 -> {
+                if (extrato.getDataTransacao() == null) return c;
                 c.setText(extrato.getDataTransacao().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
                 c.setHorizontalAlignment(SwingConstants.CENTER);
             }

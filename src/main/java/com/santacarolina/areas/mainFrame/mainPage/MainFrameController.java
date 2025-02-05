@@ -1,9 +1,6 @@
 package com.santacarolina.areas.mainFrame.mainPage;
 
 import java.awt.EventQueue;
-import java.awt.event.WindowEvent;
-
-import javax.swing.JFrame;
 
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
@@ -30,6 +27,7 @@ import com.santacarolina.areas.documentos.frmImportNFe.ImportNFeForm;
 import com.santacarolina.areas.documentos.pgDocumentos.DocumentosPage;
 import com.santacarolina.areas.duplicatas.pgDuplicatasNaoPagas.DupNaoPagaPane;
 import com.santacarolina.areas.duplicatas.pgDuplicatasPagas.DupPagaPane;
+import com.santacarolina.areas.homePage.HomePageModel;
 import com.santacarolina.areas.pastaContabil.frmManagePasta.ManagePastaForm;
 import com.santacarolina.areas.pastaContabil.frmPastaContabil.PastaContabilForm;
 import com.santacarolina.areas.pgProdutos.ProdPane;
@@ -43,19 +41,15 @@ import com.santacarolina.util.ViewInvoker;
 
 public class MainFrameController implements Controller {
 
-    private MainFrameModel model;
     private MainView view;
 
-    public MainFrameController(MainFrameModel model, MainView view) {
-        this.model = model;
+    public MainFrameController(MainView view) {
         this.view = view;
         initComponents();
     }
 
     private void initComponents() {
 
-        view.getCloseButton().addActionListener(e -> closeButton_onClick());
-        view.getMinimizeButton().addActionListener(e -> minimizeButton_onClick());
         view.getLogoutButton().addActionListener(e -> logoutButton_onClick());
         view.getUserInfoButton().addActionListener(e -> userInfoButton_onClick());
 
@@ -98,12 +92,10 @@ public class MainFrameController implements Controller {
     private void userInfoButton_onClick() { ProfilePasswordForm.open(); }
 
     private void logoutButton_onClick() {
+        HomePageModel.setPastaContabil(null);
         view.getFrame().dispose();
         LoginForm.open();
     }
-
-    private void minimizeButton_onClick() { view.getFrame().setExtendedState(JFrame.ICONIFIED); }
-    private void closeButton_onClick() { view.getFrame().dispatchEvent(new WindowEvent(view.getFrame(), WindowEvent.WINDOW_CLOSING)); }
 
     private void changeMode_onClick() {
         
@@ -121,22 +113,22 @@ public class MainFrameController implements Controller {
         view.getSideMenu().changeColors();
         view.getSideMenu().revalidate();
 
-        if (model.getOpener() != null) model.setCenterPanel(model.getOpener());
-        else model.setHomePage();
+        if (MainFrameModel.getOpener() != null) MainFrameModel.setCenterPanel(MainFrameModel.getOpener());
+        else MainFrameModel.setHomePage();
     }
 
-    private void homeButton_onClick() { model.setHomePage(); }
+    private void homeButton_onClick() { MainFrameModel.setHomePage(); }
     private void nfeButton_onClick() { EventQueue.invokeLater(ImportNFeForm::open); }
     private void newDocButton_onClick() { EventQueue.invokeLater(DocForm::openNew); }
-    private void docButton_onClick() { EventQueue.invokeLater(() -> model.setCenterPanel(new DocumentosPage())); }
-    private void prodButton_onClick() { EventQueue.invokeLater(() -> model.setCenterPanel(new ProdPane())); }
-    private void dupPagaButton_onClick() { EventQueue.invokeLater(() -> model.setCenterPanel(new DupPagaPane())); }
-    private void dupNaoPagaButton_onClick() { EventQueue.invokeLater(() -> model.setCenterPanel(new DupNaoPagaPane())); }
+    private void docButton_onClick() { EventQueue.invokeLater(() -> MainFrameModel.setCenterPanel(new DocumentosPage())); }
+    private void prodButton_onClick() { EventQueue.invokeLater(() -> MainFrameModel.setCenterPanel(new ProdPane())); }
+    private void dupPagaButton_onClick() { EventQueue.invokeLater(() -> MainFrameModel.setCenterPanel(new DupPagaPane())); }
+    private void dupNaoPagaButton_onClick() { EventQueue.invokeLater(() -> MainFrameModel.setCenterPanel(new DupNaoPagaPane())); }
     private void relatorioButton_onClick() { EventQueue.invokeLater(RelatorioForm::open); }
 
     private void manageBancos_onClick() { EventQueue.invokeLater(ManageBancoForm::open); }
     private void addBanco_onClick() { EventQueue.invokeLater(BancoForm::openNew); }
-    private void extratosButton_onClick() { EventQueue.invokeLater(() -> model.setCenterPanel(new ExtratoPane())); }
+    private void extratosButton_onClick() { EventQueue.invokeLater(() -> MainFrameModel.setCenterPanel(new ExtratoPane())); }
     private void manageConciliacao_onClick() { EventQueue.invokeLater(ManageConciliadosForm::open); }
     private void conciliacaoButton_onClick() { EventQueue.invokeLater(ConciliacaoForm::new); }
     private void addContaBancaria_onClick() { EventQueue.invokeLater(ContaForm::openNew); }

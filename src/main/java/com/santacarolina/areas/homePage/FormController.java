@@ -13,9 +13,9 @@ import com.santacarolina.util.StringConversor;
 public class FormController  {
 
     private FormView view;
-    private FormModel model;
+    private HomePageModel model;
 
-    public FormController(FormView view, FormModel model) throws FetchFailException {
+    public FormController(FormView view, HomePageModel model) throws FetchFailException {
         this.view = view;
         this.model = model;
         init();
@@ -41,7 +41,7 @@ public class FormController  {
 
     private void pastaComboBox_afterUpdate() {
         PastaContabil pastaContabil = (PastaContabil) view.getPastaComboBox().getSelectedItem();
-        model.setPastaContabil(pastaContabil);
+        HomePageModel.setPastaContabil(pastaContabil);
     }
 
 }

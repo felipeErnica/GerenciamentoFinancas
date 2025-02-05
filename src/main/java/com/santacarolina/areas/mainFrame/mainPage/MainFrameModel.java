@@ -14,22 +14,22 @@ public class MainFrameModel implements ViewUpdater {
     public static final String PRODUTOS = "prods";
     public static final String BANCARIAS = "bancarias";
 
-    private PropertyFirer ps;
-    private Opener opener;
+    private static PropertyFirer ps;
+    private static Opener opener;
 
-    public MainFrameModel() { this.ps = new PropertyFirer(this); }
+    public MainFrameModel() { MainFrameModel.ps = new PropertyFirer(this); }
 
-    public void setCenterPanel(Opener opener) { 
-        this.opener = opener;
+    public static void setCenterPanel(Opener opener) { 
+        MainFrameModel.opener = opener;
         ps.firePropertyChange(CENTER_PANEL, opener.open()); 
     }
 
-    public void setHomePage() { 
+    public static void setHomePage() { 
         opener = null;
         ps.firePropertyChange(HOME_PAGE, null); 
     }
 
-    public Opener getOpener() { return opener; }
+    public static Opener getOpener() { return opener; }
 
     @Override
     public void addPropertyChangeListener(PropertyChangeListener listener) { ps.addPropertyChangeListener(listener); }

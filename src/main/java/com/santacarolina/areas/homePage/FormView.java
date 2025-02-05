@@ -174,7 +174,7 @@ public class FormView implements PropertyChangeListener {
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
         switch (evt.getPropertyName()) {
-            case FormModel.DESPESAS_GRAPH -> {
+            case HomePageModel.DESPESAS_GRAPH -> {
                 expenseCategorieList = (List<ExpenseCategory>) evt.getNewValue();
                 expenseCategoryChart.getSeriesMap().clear();
 
@@ -187,7 +187,7 @@ public class FormView implements PropertyChangeListener {
 
                 expenseCategoryPanel.repaint();
             }
-            case FormModel.RECEITA_DESPESA_GRAPH -> {
+            case HomePageModel.RECEITA_DESPESA_GRAPH -> {
                 expenseIncomeSeries = (List<ExpenseIncomeSerie>) evt.getNewValue();
                 expenseIncomeChart.getSeriesMap().clear();
 
@@ -200,7 +200,7 @@ public class FormView implements PropertyChangeListener {
 
                 expenseIncomePanel.repaint();
             }
-            case FormModel.RESULTADOS_GRAPH -> {
+            case HomePageModel.RESULTADOS_GRAPH -> {
                 resultingLine = (ExpenseIncomeSerie) evt.getNewValue();
                 resultsChart.getSeriesMap().clear();
 
@@ -213,20 +213,20 @@ public class FormView implements PropertyChangeListener {
 
                 resultsPanel.repaint();
             }
-            case FormModel.RECEITA_DESPESA_MAX -> {
+            case HomePageModel.RECEITA_DESPESA_MAX -> {
                 double valorMax = (double) evt.getNewValue();
                 expenseIncomeChart.getStyler().setYAxisMax(valorMax*1.4d);
                 expenseIncomePanel.repaint();
             }
-            case FormModel.PASTA_CONTABIL -> {
+            case HomePageModel.PASTA_CONTABIL -> {
                 PastaContabil pastaContabil = (PastaContabil) evt.getNewValue();
                 pastaComboBox.setSelectedItem(pastaContabil);
             } 
-            case FormModel.DATA_INICIO -> {
+            case HomePageModel.DATA_INICIO -> {
                 LocalDate dataInicio = (LocalDate) evt.getNewValue();
                 dataInicioText.setText(dataInicio.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
             }
-            case FormModel.DATA_FIM -> {
+            case HomePageModel.DATA_FIM -> {
                 LocalDate dataFim = (LocalDate) evt.getNewValue();
                 dataFimText.setText(dataFim.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
             }

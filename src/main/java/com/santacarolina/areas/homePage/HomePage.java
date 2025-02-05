@@ -10,7 +10,7 @@ public class HomePage {
     public static JPanel getMainPanel() {
         try {
             FormView view = new FormView();
-            FormModel model = new FormModel();
+            HomePageModel model = new HomePageModel();
             new FormController(view, model);
             model.addPropertyChangeListener(view);
             return view.getMainPanel();

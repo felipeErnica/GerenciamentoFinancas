@@ -32,7 +32,6 @@ public class ViewInvoker {
         frame.setSize(screenSize);
         frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
         frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-        frame.setUndecorated(true);
         frame.setVisible(true);
     }
 

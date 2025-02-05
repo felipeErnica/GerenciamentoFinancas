@@ -1,6 +1,7 @@
 package com.santacarolina.areas.duplicatas.pgDuplicatasPagas;
 
 import java.awt.EventQueue;
+import java.awt.Point;
 import java.awt.event.MouseEvent;
 import java.util.List;
 
@@ -15,6 +16,7 @@ import com.santacarolina.areas.mainFrame.common.MainPaneControllerImpl;
 import com.santacarolina.dao.ConciliacaoDAO;
 import com.santacarolina.dao.DuplicataDAO;
 import com.santacarolina.dao.ExtratoDAO;
+import com.santacarolina.enums.TipoPagamento;
 import com.santacarolina.exceptions.DeleteFailException;
 import com.santacarolina.exceptions.FetchFailException;
 import com.santacarolina.exceptions.SaveFailException;
@@ -23,6 +25,7 @@ import com.santacarolina.model.Conciliacao;
 import com.santacarolina.model.Duplicata;
 import com.santacarolina.model.Extrato;
 import com.santacarolina.util.CustomErrorThrower;
+import com.santacarolina.util.FileManager;
 
 public class FormController implements MainPaneController<Duplicata> {
 
@@ -51,9 +54,16 @@ public class FormController implements MainPaneController<Duplicata> {
 
     private void table_doubleClick(MouseEvent e) {
         EventQueue.invokeLater(() -> {
-            int row = view.getTable().rowAtPoint(e.getPoint());
-            Duplicata dup = model.getObject(row);
-            DocForm.open(dup.getDocumento());
+            Point point = e.getPoint();
+            int row = view.getTable().rowAtPoint(point);
+            int rowModel = view.getTable().convertRowIndexToModel(row);
+            int column = view.getTable().columnAtPoint(point);
+            int columnModel = view.getTable().convertColumnIndexToModel(column);
+            Duplicata dup = model.getObject(rowModel);
+            
+            if (columnModel == 2 && dup.getTipoPagamento() == TipoPagamento.BOLETO) FileManager.openFile(dup.getBoletoCaminho());
+            else DocForm.open(dup.getDocumento());
+
         });
     }
 
