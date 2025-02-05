@@ -49,7 +49,18 @@ public class FormController implements ManageController<PastaContabil> {
     }
 
     @Override
-    public void addButton_onClick() { EventQueue.invokeLater(PastaContabilForm::openNew); }
+    public void addButton_onClick() { 
+        EventQueue.invokeLater(() -> {
+            PastaContabilForm.openNew();
+
+            try {
+                model.requeryTable();
+            } catch (FetchFailException e) {
+                CustomErrorThrower.throwError(e);
+            }
+
+        }); 
+    }
 
     @Override
     public void callDeleteDAO(List<PastaContabil> list) {

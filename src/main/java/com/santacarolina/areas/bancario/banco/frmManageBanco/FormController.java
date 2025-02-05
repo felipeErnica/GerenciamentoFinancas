@@ -55,7 +55,7 @@ public class FormController implements ManageController<Banco> {
             try {
                 BancoForm.openNew();
                 model.requeryTable();
-                } catch (FetchFailException e) {
+            } catch (FetchFailException e) {
                 CustomErrorThrower.throwError(e);
             }
         });

@@ -49,12 +49,19 @@ public class FormController implements ManageController<CategoriaContabil> {
     public void showView() { ViewInvoker.showMaximizedView(view.getDialog()); }
 
     @Override
-    public void table_onDoubleClick(MouseEvent e) {
+    public void table_onDoubleClick(MouseEvent event) {
         EventQueue.invokeLater(() -> {
-            int row = view.getTable().rowAtPoint(e.getPoint());
+            int row = view.getTable().rowAtPoint(event.getPoint());
             int modelRow = sorter.convertRowIndexToModel(row);
             CategoriaContabil cat = tableModel.getObject(modelRow);
             CategoriaForm.open(cat);
+
+            try {
+                tableModel.requeryTable();
+            } catch (FetchFailException e) {
+                CustomErrorThrower.throwError(e);
+            }
+
         });
     }
 

@@ -45,11 +45,18 @@ public class ManageContatoController implements ManageController<Contato> {
     }
 
     @Override
-    public void table_onDoubleClick(MouseEvent e) {
-        int viewRow = view.getTable().rowAtPoint(e.getPoint());
+    public void table_onDoubleClick(MouseEvent event) {
+        int viewRow = view.getTable().rowAtPoint(event.getPoint());
         int modelRow  = sorter.convertRowIndexToModel(viewRow);
         Contato contato = model.getObject(modelRow);
         ContatoForm.open(contato);
+
+        try {
+            model.requeryTable();
+        } catch (FetchFailException e) {
+            CustomErrorThrower.throwError(e);
+        }
+
     }
 
     @Override
