@@ -1,10 +1,12 @@
 package com.santacarolina.util;
 
-import javax.swing.*;
+import java.awt.Dialog;
+import java.awt.Dimension;
+import java.awt.Toolkit;
 
-import com.formdev.flatlaf.FlatClientProperties;
-
-import java.awt.*;
+import javax.swing.JDialog;
+import javax.swing.JFrame;
+import javax.swing.WindowConstants;
 
 public class ViewInvoker {
     public static void showView(JDialog dialog) {
@@ -33,10 +35,6 @@ public class ViewInvoker {
         screenSize.height = screenSize.height ;
         screenSize.width = screenSize.width;
 
-        JRootPane rootPane = frame.getRootPane();
-        rootPane.putClientProperty(FlatClientProperties.TITLE_BAR_BACKGROUND, Color.GRAY);
-        rootPane.putClientProperty(FlatClientProperties.TITLE_BAR_FOREGROUND, Color.WHITE);
-        
         frame.setSize(screenSize);
         frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
         frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
