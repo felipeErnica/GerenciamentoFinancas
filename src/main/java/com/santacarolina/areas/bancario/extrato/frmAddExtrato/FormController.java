@@ -1,9 +1,12 @@
 package com.santacarolina.areas.bancario.extrato.frmAddExtrato;
 
 import java.awt.EventQueue;
+import java.awt.event.KeyEvent;
 import java.util.List;
 
+import javax.swing.DefaultCellEditor;
 import javax.swing.JTextField;
+import javax.swing.KeyStroke;
 import javax.swing.table.TableColumnModel;
 
 import com.santacarolina.dao.ExtratoDAO;
@@ -34,9 +37,11 @@ public class FormController implements EditTableController, Controller {
         TableColumnModel columnModel = view.getTable().getColumnModel();
         
         textField.putClientProperty("JTextField.selectAllOnFocusPolicy", "always");
+        view.getTable().registerKeyboardAction( e -> view.getTable().getEditorComponent().requestFocus(), 
+            KeyStroke.getKeyStroke(KeyEvent.VK_TAB, 0), 0);
 
-        AddExtratoEditor editor = new AddExtratoEditor();
-        AddExtratoRenderer renderer = new AddExtratoRenderer(model.getTableModel(), editor);
+        DefaultCellEditor editor = new DefaultCellEditor(new JTextField());
+        AddExtratoRenderer renderer = new AddExtratoRenderer(model.getTableModel());
 
         columnModel.getColumn(1).setCellRenderer(renderer);
         columnModel.getColumn(1).setCellEditor(editor);
@@ -44,6 +49,7 @@ public class FormController implements EditTableController, Controller {
         columnModel.getColumn(5).setCellRenderer(renderer);
         columnModel.getColumn(5).setCellEditor(editor);
 
+        view.formatColumns();
         view.getAddButton().addActionListener(e -> addButton_onClick());
         view.getAddExtratos().addActionListener(e -> addExtratos_onClick());
         if (model.getList().isEmpty()) addButton_onClick();

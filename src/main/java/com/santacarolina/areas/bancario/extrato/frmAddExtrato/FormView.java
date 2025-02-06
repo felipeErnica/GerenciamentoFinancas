@@ -52,7 +52,7 @@ public class FormView {
     public JButton getAddExtratos() { return addExtratos; }
 
     public void formatColumns() {
-        int width = tablePanel.getTableScrollPane().getWidth()/100;
+        int width = table.getWidth()/100;
         TableColumnModel model = getTable().getColumnModel();
         model.getColumn(0).setPreferredWidth(width*2);
         model.getColumn(1).setPreferredWidth(width*10);
