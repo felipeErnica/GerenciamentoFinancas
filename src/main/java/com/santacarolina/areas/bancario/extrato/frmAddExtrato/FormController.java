@@ -1,12 +1,11 @@
 package com.santacarolina.areas.bancario.extrato.frmAddExtrato;
 
 import java.awt.EventQueue;
-import java.awt.event.KeyEvent;
 import java.util.List;
 
-import javax.swing.DefaultCellEditor;
 import javax.swing.JTextField;
-import javax.swing.KeyStroke;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 import javax.swing.table.TableColumnModel;
 
 import com.santacarolina.dao.ExtratoDAO;
@@ -36,11 +35,9 @@ public class FormController implements EditTableController, Controller {
         view.getTable().setModel(model.getTableModel().getBaseModel());
         TableColumnModel columnModel = view.getTable().getColumnModel();
         
+        view.getTable().getSelectionModel().addListSelectionListener(new OnSelection());
         textField.putClientProperty("JTextField.selectAllOnFocusPolicy", "always");
-        view.getTable().registerKeyboardAction( e -> view.getTable().getEditorComponent().requestFocus(), 
-            KeyStroke.getKeyStroke(KeyEvent.VK_TAB, 0), 0);
-
-        DefaultCellEditor editor = new DefaultCellEditor(new JTextField());
+        AddExtratoEditor editor = new AddExtratoEditor();
         AddExtratoRenderer renderer = new AddExtratoRenderer(model.getTableModel());
 
         columnModel.getColumn(1).setCellRenderer(renderer);
@@ -80,5 +77,14 @@ public class FormController implements EditTableController, Controller {
 
     @Override
     public void addNewRow() { model.addRow(new Extrato()); }
+
+    private class OnSelection implements ListSelectionListener {
+
+        @Override
+        public void valueChanged(ListSelectionEvent e) {
+            System.out.println("Índice: " + e.getFirstIndex() + " ValueIsAdjusting: " + e.getValueIsAdjusting());
+        }
+
+    }
 
 }
