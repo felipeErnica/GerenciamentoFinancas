@@ -6,6 +6,7 @@ import java.awt.Dimension;
 
 import javax.swing.AbstractButton;
 import javax.swing.JButton;
+import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JRootPane;
 import javax.swing.SwingConstants;
@@ -100,9 +101,8 @@ public class MenuDecorator {
         controlPane.setOpaque(true);
     }
 
-    public static void paintRootPane(JRootPane rootPane) {
-        rootPane.setBackground(MENU_BACKGROUND); 
-        rootPane.setForeground(MENU_FOREGROUND);
+    public static void paintFrame(JFrame frame) {
+        frame.setBackground(MENU_BACKGROUND);
     }
 
 }   

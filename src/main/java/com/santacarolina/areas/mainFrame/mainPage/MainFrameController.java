@@ -117,7 +117,7 @@ public class MainFrameController implements Controller {
         
         MenuDecorator.setColors();
         AppIcon.setColors();
-        MenuDecorator.paintRootPane(rootPane);
+        MenuDecorator.paintFrame(view.getFrame());
         view.getChangeMode().setIcon(AppIcon.paintIcon(changeIcon));
         view.paintControlPane();
         view.getSideMenu().changeColors();
