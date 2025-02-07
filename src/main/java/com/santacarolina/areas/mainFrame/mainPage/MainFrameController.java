@@ -1,10 +1,10 @@
 package com.santacarolina.areas.mainFrame.mainPage;
 
-import java.awt.*;
+import java.awt.Color;
+import java.awt.EventQueue;
 
 import javax.swing.JRootPane;
 
-import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.FlatLightLaf;
@@ -101,28 +101,24 @@ public class MainFrameController implements Controller {
     }
 
     private void changeMode_onClick() {
-        
-
         JRootPane rootPane = view.getFrame().getRootPane();
+        String changeIcon;
         
         if (FlatLaf.isLafDark()) {
             FlatLightLaf.setup();
             rootPane.putClientProperty("JRootPane.titleBarBackground", Color.WHITE);
             rootPane.putClientProperty("JRootPane.titleBarForeground", Color.BLACK);
-            view.getChangeMode().setIcon(AppIcon.paintIcon("icon/dark_icon.svg"));
+            changeIcon = "icon/dark_icon.svg";
         } else {
             FlatDarkLaf.setup();
             rootPane.putClientProperty("JRootPane.titleBarBackground", Color.DARK_GRAY);
             rootPane.putClientProperty("JRootPane.titleBarForeground", Color.WHITE);
-            view.getChangeMode().setIcon(AppIcon.paintIcon("icon/light_icon.svg"));
+            changeIcon = "icon/light_icon.svg";
         }
         
-        others();
-    }
-
-    private void others() {
         MenuDecorator.setColors();
         AppIcon.setColors();
+        view.getChangeMode().setIcon(AppIcon.paintIcon(changeIcon));
         view.paintControlPane();
         view.getSideMenu().changeColors();
         view.getSideMenu().revalidate();

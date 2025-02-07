@@ -14,6 +14,7 @@ import org.knowm.xchart.internal.chartpart.Chart;
 import org.knowm.xchart.style.Styler.ToolTipType;
 
 import com.formdev.flatlaf.FlatClientProperties;
+import com.formdev.flatlaf.extras.FlatSVGIcon;
 
 public class MenuDecorator {
 
@@ -64,6 +65,9 @@ public class MenuDecorator {
         button.setBorderPainted(false);
         button.setOpaque(true);
         button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        
+        if (button.getIcon() != null) AppIcon.paintIcon((FlatSVGIcon) button.getIcon());
+
     }
 
     public static void paintChangeModeButton(JButton button) {
@@ -79,13 +83,15 @@ public class MenuDecorator {
 
     public static void paintControlButton(JButton button) {
         button.putClientProperty(FlatClientProperties.BUTTON_TYPE, FlatClientProperties.BUTTON_TYPE_ROUND_RECT);
-        button.setBackground(MENU_BACKGROUND);
+        button.setBackground(GRAPH_BACKGROUND);
         button.setForeground(MENU_FOREGROUND);
         button.setHorizontalAlignment(SwingConstants.CENTER);
         button.setPreferredSize(new Dimension(30,30));
         button.setOpaque(true);
         button.setFocusPainted(false);
         button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        if (button.getIcon() != null) AppIcon.paintIcon((FlatSVGIcon) button.getIcon());
     }
 
 

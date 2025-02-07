@@ -67,24 +67,24 @@ public class SideMenu {
     private void init() {
         listSubMenus = new ArrayList<>();
 
-        homeButton = new JButton("Início", AppIcon.paintIcon(new FlatSVGIcon("icon/inicio_icon.svg")));
+        homeButton = new JButton("Início", new FlatSVGIcon("icon/inicio_icon.svg"));
         MenuDecorator.paintButton(homeButton);
 
         docMenu = new SubMenuImpl(this, "Documentos");
-        docMenu.setMainIcon(AppIcon.paintIcon(new FlatSVGIcon("icon/doc_menu_icon.svg")));
-        nfeButton = new JButton("Importar NFe", AppIcon.paintIcon(new FlatSVGIcon("icon/nfe_icon.svg")));
+        docMenu.setMainIcon(new FlatSVGIcon("icon/doc_menu_icon.svg"));
+        nfeButton = new JButton("Importar NFe", new FlatSVGIcon("icon/nfe_icon.svg"));
         docMenu.addButton(nfeButton);
-        newDocButton = new JButton("Novo Documento", AppIcon.paintIcon(new FlatSVGIcon("icon/new_doc_icon.svg")));
+        newDocButton = new JButton("Novo Documento", new FlatSVGIcon("icon/new_doc_icon.svg"));
         docMenu.addButton(newDocButton);
-        docButton = new JButton("Documentos Fiscais", AppIcon.paintIcon(new FlatSVGIcon("icon/documento_icon.svg")));
+        docButton = new JButton("Documentos Fiscais", new FlatSVGIcon("icon/documento_icon.svg"));
         docMenu.addButton(docButton);
-        dupNaoPagaButton = new JButton("Duplicatas a Vencer", AppIcon.paintIcon(new FlatSVGIcon("icon/duplicata_icon.svg")));
+        dupNaoPagaButton = new JButton("Duplicatas a Vencer", new FlatSVGIcon("icon/duplicata_icon.svg"));
         docMenu.addButton(dupNaoPagaButton);
-        dupPagaButton = new JButton("Pagamentos e Recebimentos", AppIcon.paintIcon(new FlatSVGIcon("icon/dup_paga_icon.svg")));
+        dupPagaButton = new JButton("Pagamentos e Recebimentos", new FlatSVGIcon("icon/dup_paga_icon.svg"));
         docMenu.addButton(dupPagaButton);
-        prodButton = new JButton("Produtos e Serviços", AppIcon.paintIcon(new FlatSVGIcon("icon/produtos_icon.svg")));
+        prodButton = new JButton("Produtos e Serviços", new FlatSVGIcon("icon/produtos_icon.svg"));
         docMenu.addButton(prodButton);
-        relatorioButton = new JButton("Gerar Relatório", AppIcon.paintIcon(new FlatSVGIcon("icon/categoria_icon.svg")));
+        relatorioButton = new JButton("Gerar Relatório", new FlatSVGIcon("icon/categoria_icon.svg"));
         docMenu.addButton(relatorioButton);
         listSubMenus.add(docMenu);
 
@@ -107,12 +107,12 @@ public class SideMenu {
         listSubMenus.add(infoBancoSubMenu);
 
         contatosSubMenu = new SubMenuImpl(this, "Contatos");
-        contatosSubMenu.setMainIcon(AppIcon.paintIcon(new FlatSVGIcon("icon/contato_menu_icon.svg")));
+        contatosSubMenu.setMainIcon(new FlatSVGIcon("icon/contato_menu_icon.svg"));
         addContatoButton = new JButton("Novo Contato", AppIcon.paintIcon( new FlatSVGIcon("icon/contato_add_icon.svg")));
         contatosSubMenu.addButton(addContatoButton);
         manageContatoButton = new JButton("Gerenciar Contatos", AppIcon.paintIcon(new FlatSVGIcon("icon/contato_icon.svg")));
         contatosSubMenu.addButton(manageContatoButton);
-        addDadoButton = new JButton("Novo Dado Bancário", AppIcon.paintIcon(new FlatSVGIcon("icon/dado_bancario_add_icon.svg")));
+        addDadoButton = new JButton("Novo Dado Bancário", new FlatSVGIcon("icon/dado_bancario_add_icon.svg"));
         contatosSubMenu.addButton(addDadoButton);
         manageDadoButton = new JButton("Gerenciar Dados Bancários", AppIcon.paintIcon(new FlatSVGIcon("icon/dado_bancario_icon.svg")));
         contatosSubMenu.addButton(manageDadoButton);
