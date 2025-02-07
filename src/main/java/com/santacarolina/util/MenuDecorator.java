@@ -7,6 +7,7 @@ import java.awt.Dimension;
 import javax.swing.AbstractButton;
 import javax.swing.JButton;
 import javax.swing.JPanel;
+import javax.swing.JRootPane;
 import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 
@@ -67,7 +68,6 @@ public class MenuDecorator {
         button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         
         if (button.getIcon() != null) AppIcon.paintIcon((FlatSVGIcon) button.getIcon());
-
     }
 
     public static void paintChangeModeButton(JButton button) {
@@ -99,5 +99,7 @@ public class MenuDecorator {
         controlPane.setBackground(GRAPH_BACKGROUND);
         controlPane.setOpaque(true);
     }
+
+    public static void paintRootPane(JRootPane rootPane) { rootPane.setBackground(MENU_BACKGROUND); }
 
 }   

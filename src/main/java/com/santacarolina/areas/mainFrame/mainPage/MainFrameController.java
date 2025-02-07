@@ -52,7 +52,6 @@ public class MainFrameController implements Controller {
     }
 
     private void initComponents() {
-
         view.getLogoutButton().addActionListener(e -> logoutButton_onClick());
         view.getUserInfoButton().addActionListener(e -> userInfoButton_onClick());
 
@@ -118,6 +117,7 @@ public class MainFrameController implements Controller {
         
         MenuDecorator.setColors();
         AppIcon.setColors();
+        MenuDecorator.paintRootPane(rootPane);
         view.getChangeMode().setIcon(AppIcon.paintIcon(changeIcon));
         view.paintControlPane();
         view.getSideMenu().changeColors();
