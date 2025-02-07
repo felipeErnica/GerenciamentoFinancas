@@ -100,6 +100,9 @@ public class MenuDecorator {
         controlPane.setOpaque(true);
     }
 
-    public static void paintRootPane(JRootPane rootPane) { rootPane.setBackground(MENU_BACKGROUND); }
+    public static void paintRootPane(JRootPane rootPane) {
+        rootPane.setBackground(MENU_BACKGROUND); 
+        rootPane.setForeground(MENU_FOREGROUND);
+    }
 
 }   
