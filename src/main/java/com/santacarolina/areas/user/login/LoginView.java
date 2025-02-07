@@ -45,6 +45,7 @@ public class LoginView {
         passwordLabel.setLabelFor(passwordField);
 
         createUserButton = new JButton("Criar Novo Usuário", AppIcon.paintIcon(new FlatSVGIcon("icon/add_icon.svg")));
+        createUserButton.setFocusable(false);
 
         centerPanel.setLayout(new MigLayout("insets 15",
                 "[][grow, fill][fill]",

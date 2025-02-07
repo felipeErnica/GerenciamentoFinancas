@@ -50,6 +50,7 @@ public class DocView implements PropertyChangeListener {
         AutoCompleteDecorator.decorate(senderComboBox);
 
         addNewContactButton = new ActionSVGButton("Adicionar Contato",new FlatSVGIcon("icon/contato_add_icon.svg"));
+        addNewContactButton.setFocusable(false);
 
         JLabel docNumberLabel = new JLabel("Número do Documento:");
         docNumber = new JTextField();
@@ -129,7 +130,6 @@ public class DocView implements PropertyChangeListener {
         mainPanel.add(docPath, "span 3");
         
         FowardKeysUpdater.addEnterKey(mainPanel);
-
     }
 
     public JButton getAddNewContactButton() { return addNewContactButton; }

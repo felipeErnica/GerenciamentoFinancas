@@ -70,6 +70,7 @@ public class FormView implements PropertyChangeListener {
         abreviacaoLabel.setLabelFor(abreviacaoText);
 
         addBanco = new ActionSVGButton("Adicionar Novo Banco", new FlatSVGIcon("icon/add_icon.svg"));
+        addBanco.setFocusable(false);
 
         centerPane.setLayout(new MigLayout("insets 20",
                 "[][][grow, fill][]",

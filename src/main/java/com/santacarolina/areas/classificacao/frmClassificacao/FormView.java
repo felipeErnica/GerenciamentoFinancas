@@ -39,6 +39,7 @@ public class FormView implements PropertyChangeListener {
 
     private void init() {
         newCategoriaButton = new JButton("Adicionar Nova Categoria");
+        newCategoriaButton.setFocusable(false);
 
         JLabel categoriaLabel = new JLabel("Categoria Contábil:");
         categoriaContabilComboBox = new JComboBox<>();

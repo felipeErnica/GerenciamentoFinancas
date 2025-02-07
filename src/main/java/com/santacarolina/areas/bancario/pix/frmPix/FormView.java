@@ -87,6 +87,7 @@ public class FormView implements PropertyChangeListener {
         bancoLabel.setLabelFor(bancoTextField);
 
         addDadoBancarioButton = new JButton("Nova Conta Bancária");
+        addDadoBancarioButton.setFocusable(false);
 
         centerPanel.setLayout(new MigLayout("insets 20",
                 "[right][fill, grow][grow]",

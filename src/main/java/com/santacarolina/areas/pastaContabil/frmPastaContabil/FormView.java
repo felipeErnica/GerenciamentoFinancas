@@ -68,6 +68,7 @@ public class FormView implements PropertyChangeListener {
         bankAccountLabel.setLabelFor(bankAccountComboBox);
 
         addAccount = new ActionSVGButton("Adicionar Conta", new FlatSVGIcon("icon/add_icon.svg"));
+        addAccount.setFocusable(false);
 
         fieldPane.setLayout(new MigLayout("insets 25",
                 "[right][grow, fill][fill]",
