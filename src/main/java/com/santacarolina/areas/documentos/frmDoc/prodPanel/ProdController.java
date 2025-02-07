@@ -13,7 +13,7 @@ import com.santacarolina.dto.ProdutoDTO;
 import com.santacarolina.interfaces.DoubleClickListener;
 import com.santacarolina.interfaces.EditTableController;
 import com.santacarolina.interfaces.OnResize;
-import com.santacarolina.util.EditTableControllerImpl;
+import com.santacarolina.ui.editTable.EditTableControllerImpl;
 
 public class ProdController implements EditTableController {
 

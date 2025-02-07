@@ -1,15 +1,21 @@
 package com.santacarolina.areas.documentos.frmDoc.prodPanel;
 
-import com.formdev.flatlaf.extras.FlatSVGIcon;
-import com.santacarolina.ui.*;
-import net.miginfocom.swing.MigLayout;
-
-import javax.swing.*;
-import javax.swing.table.TableColumnModel;
-
 import java.awt.BorderLayout;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.table.TableColumnModel;
+
+import com.formdev.flatlaf.extras.FlatSVGIcon;
+import com.santacarolina.ui.ActionSVGButton;
+import com.santacarolina.ui.editTable.EditTablePanel;
+
+import net.miginfocom.swing.MigLayout;
 
 public class ProdView implements PropertyChangeListener {
 

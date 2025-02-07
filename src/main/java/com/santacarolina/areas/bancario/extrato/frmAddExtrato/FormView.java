@@ -6,7 +6,7 @@ import javax.swing.JTable;
 import javax.swing.table.TableColumnModel;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
-import com.santacarolina.ui.EditTablePanel;
+import com.santacarolina.ui.editTable.EditTablePanel;
 import com.santacarolina.util.AppIcon;
 
 import net.miginfocom.swing.MigLayout;
@@ -53,6 +53,7 @@ public class FormView {
 
     public void formatColumns() {
         int width = table.getWidth()/100;
+        System.out.println("Comprimento tabela: " + width);
         TableColumnModel model = getTable().getColumnModel();
         model.getColumn(0).setPreferredWidth(width*2);
         model.getColumn(1).setPreferredWidth(width*10);

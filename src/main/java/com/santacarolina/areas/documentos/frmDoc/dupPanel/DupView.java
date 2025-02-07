@@ -3,6 +3,8 @@ package com.santacarolina.areas.documentos.frmDoc.dupPanel;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.santacarolina.enums.TipoPagamento;
 import com.santacarolina.ui.*;
+import com.santacarolina.ui.editTable.EditTablePanel;
+
 import net.miginfocom.swing.MigLayout;
 import org.jdesktop.swingx.combobox.EnumComboBoxModel;
 

@@ -80,7 +80,7 @@ public class ProdutoTableModel implements EditTableModel<ProdutoDTO> {
         String value = aValue != null ? String.valueOf(aValue) : "";
         switch (columnIndex) {
             case 0 -> {
-                if (value != null) findClassificacao((Long) aValue, p);
+                if (value != null) findClassificacao(Long.parseLong((String) aValue), p);
                 else p.setClassificacao(null);
             }
             case 1 ->  p.setDescricao(value.toUpperCase());

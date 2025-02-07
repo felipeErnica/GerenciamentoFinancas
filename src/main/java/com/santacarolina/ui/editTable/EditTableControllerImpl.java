@@ -1,14 +1,15 @@
-package com.santacarolina.util;
+package com.santacarolina.ui.editTable;
 
-import com.santacarolina.interfaces.EditTableModel;
-import com.santacarolina.ui.EditTablePanel;
-
-import java.awt.*;
+import java.awt.EventQueue;
+import java.awt.Toolkit;
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.StringSelection;
 import java.awt.datatransfer.UnsupportedFlavorException;
 import java.io.IOException;
+
+import com.santacarolina.interfaces.EditTableModel;
+import com.santacarolina.util.OptionDialog;
 
 @SuppressWarnings("rawtypes")
 public class EditTableControllerImpl {
@@ -62,7 +63,7 @@ public class EditTableControllerImpl {
         });
     }
 
-    private void pasteSingleLine(String data) {
+    private void pasteSingleLine(Object data) {
         int[] rows = view.getTable().getSelectedRows();
         int[] columns = view.getTable().getSelectedColumns();
         for (int row : rows) {
@@ -73,10 +74,10 @@ public class EditTableControllerImpl {
         }
     }
 
-    private void pasteMultipleLines(String[] data) {
+    private void pasteMultipleLines(Object[] data) {
         int row = view.getTable().getSelectedRow();
         int column = view.getTable().getSelectedColumn();
-        for (String s : data) {
+        for (Object s : data) {
             if (row == model.getRowCount()) model.addNewRow();
             model.setValueAt(s, row, column);
             row++;

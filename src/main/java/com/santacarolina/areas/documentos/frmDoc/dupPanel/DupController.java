@@ -15,7 +15,7 @@ import com.santacarolina.enums.TipoPagamento;
 import com.santacarolina.interfaces.DoubleClickListener;
 import com.santacarolina.interfaces.EditTableController;
 import com.santacarolina.interfaces.OnResize;
-import com.santacarolina.util.EditTableControllerImpl;
+import com.santacarolina.ui.editTable.EditTableControllerImpl;
 import com.santacarolina.util.FileManager;
 
 public class DupController implements EditTableController {

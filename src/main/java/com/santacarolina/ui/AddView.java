@@ -2,6 +2,9 @@ package com.santacarolina.ui;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyEvent;
+import java.util.HashSet;
+import java.util.Set;
 
 public class AddView {
 
@@ -35,6 +38,10 @@ public class AddView {
         buttonPane.add(addButton);
         buttonPane.add(closeButton);
 
+        Set<AWTKeyStroke> fowardKeys = dialog.getFocusTraversalKeys(KeyboardFocusManager.FORWARD_TRAVERSAL_KEYS);
+        Set<AWTKeyStroke> newKeyStrokes = new HashSet<>(fowardKeys);
+        newKeyStrokes.add(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0));
+        dialog.setFocusTraversalKeys(KeyboardFocusManager.FORWARD_TRAVERSAL_KEYS, newKeyStrokes);
         centerPanel = new JPanel();
 
         dialog.setLayout(new BorderLayout());

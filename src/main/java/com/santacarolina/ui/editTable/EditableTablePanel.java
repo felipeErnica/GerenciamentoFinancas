@@ -1,4 +1,4 @@
-package com.santacarolina.ui;
+package com.santacarolina.ui.editTable;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.santacarolina.util.AbstractCustomModel;

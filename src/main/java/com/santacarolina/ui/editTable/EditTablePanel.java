@@ -1,4 +1,4 @@
-package com.santacarolina.ui;
+package com.santacarolina.ui.editTable;
 
 import java.awt.event.ActionListener;
 import java.awt.event.InputEvent;
@@ -12,11 +12,12 @@ import javax.swing.JTable;
 import javax.swing.KeyStroke;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
+import com.santacarolina.ui.TablePanel;
 
 public class EditTablePanel {
 
     private TablePanel panel;
-    private JTable table;
+    private EditTable table;
     private EditPopupMenu editPopupMenu;
     private JPopupMenu popupMenu;
     private final KeyStroke backspaceKs = KeyStroke.getKeyStroke(KeyEvent.VK_BACK_SPACE, 0, false);
@@ -26,11 +27,11 @@ public class EditTablePanel {
     public EditTablePanel() { initComponents(); }
 
     private void initComponents() {
-        panel = new TablePanel();
+        table = new EditTable();
+        panel = new TablePanel(table);
         editPopupMenu = new EditPopupMenu();
         popupMenu = editPopupMenu.getPopupMenu();
         panel.setPopupMenu(popupMenu);
-        table = panel.getTable();
         table.setColumnSelectionAllowed(true);
     }
 

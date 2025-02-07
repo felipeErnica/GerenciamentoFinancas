@@ -14,13 +14,18 @@ public class TablePanel {
     private ActionListener delAction;
 
     public TablePanel() {
+        table = new JTable();
+        initComponents();
+    }
+
+    public TablePanel(JTable table) {
+        this.table = table;
         initComponents();
     }
 
     private void initComponents(){
         tablePopupMenu = new TablePopupMenu();
         popupMenu = tablePopupMenu.getPopupMenu();
-        table = new JTable();
         table.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
