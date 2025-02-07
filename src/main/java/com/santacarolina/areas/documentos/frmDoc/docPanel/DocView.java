@@ -8,6 +8,8 @@ import com.santacarolina.model.Contato;
 import com.santacarolina.model.PastaContabil;
 import com.santacarolina.ui.ActionSVGButton;
 import com.santacarolina.util.CommonEvents;
+import com.santacarolina.util.FowardKeysUpdater;
+
 import net.miginfocom.swing.MigLayout;
 import org.jdesktop.swingx.autocomplete.AutoCompleteDecorator;
 import org.jdesktop.swingx.combobox.EnumComboBoxModel;
@@ -125,6 +127,8 @@ public class DocView implements PropertyChangeListener {
         mainPanel.add(docValue, "wrap");
         mainPanel.add(docPathLabel);
         mainPanel.add(docPath, "span 3");
+        
+        FowardKeysUpdater.addEnterKey(mainPanel);
 
     }
 

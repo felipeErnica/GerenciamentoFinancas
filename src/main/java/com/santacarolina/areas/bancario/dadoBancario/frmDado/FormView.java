@@ -21,6 +21,7 @@ import net.miginfocom.swing.MigLayout;
 public class FormView implements PropertyChangeListener {
 
     private JDialog dialog;
+
     private JLabel contatoLabel;
     private JComboBox<Contato> contactComboBox;
     private JLabel bancoLabel;

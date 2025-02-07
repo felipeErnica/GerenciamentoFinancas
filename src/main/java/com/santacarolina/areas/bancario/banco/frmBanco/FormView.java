@@ -1,20 +1,26 @@
 package com.santacarolina.areas.bancario.banco.frmBanco;
 
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.santacarolina.ui.AddView;
 import com.santacarolina.util.AppIcon;
-import net.miginfocom.swing.MigLayout;
 
-import javax.swing.*;
-import java.awt.*;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
+import net.miginfocom.swing.MigLayout;
 
 public class FormView implements PropertyChangeListener {
 
     private JDialog dialog;
     private JButton addBanco;
+    private JPanel centerPane;
 
     private JTextField nomeBancoTextField;
     private JTextField apelidoBancoTextField;
@@ -25,6 +31,7 @@ public class FormView implements PropertyChangeListener {
         dialog.setTitle(dialogTitle);
         addBanco = view.getAddButton();
         addBanco.setText(buttonText);
+        centerPane = view.getCenterPanel();
         initComponents();
     }
 
@@ -42,7 +49,7 @@ public class FormView implements PropertyChangeListener {
         apelidoBancoTextField.putClientProperty(FlatClientProperties.SELECT_ALL_ON_FOCUS_POLICY, "always");
         apelidoLabel.setLabelFor(apelidoBancoTextField);
 
-        JPanel centerPane = new JPanel(new MigLayout("insets 25, wrap",
+        centerPane.setLayout(new MigLayout("insets 25, wrap",
                 "[right][400!, fill]",
                 "[][]"
         ));
@@ -51,8 +58,6 @@ public class FormView implements PropertyChangeListener {
         centerPane.add(nomeBancoTextField);
         centerPane.add(apelidoLabel);
         centerPane.add(apelidoBancoTextField);
-
-        dialog.add(centerPane, BorderLayout.CENTER);
     }
 
     public JDialog getDialog() { return dialog; }

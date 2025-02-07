@@ -1,10 +1,22 @@
 package com.santacarolina.ui;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.AWTKeyStroke;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.KeyboardFocusManager;
 import java.awt.event.KeyEvent;
 import java.util.HashSet;
 import java.util.Set;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JPanel;
+import javax.swing.KeyStroke;
+import javax.swing.WindowConstants;
+
+import com.santacarolina.util.FowardKeysUpdater;
 
 public class AddView {
 
@@ -18,7 +30,6 @@ public class AddView {
     }
 
     private void initComponents() {
-
         dialog = new JDialog();
         dialog.setResizable(false);
         dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
@@ -38,11 +49,8 @@ public class AddView {
         buttonPane.add(addButton);
         buttonPane.add(closeButton);
 
-        Set<AWTKeyStroke> fowardKeys = dialog.getFocusTraversalKeys(KeyboardFocusManager.FORWARD_TRAVERSAL_KEYS);
-        Set<AWTKeyStroke> newKeyStrokes = new HashSet<>(fowardKeys);
-        newKeyStrokes.add(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0));
-        dialog.setFocusTraversalKeys(KeyboardFocusManager.FORWARD_TRAVERSAL_KEYS, newKeyStrokes);
         centerPanel = new JPanel();
+        FowardKeysUpdater.addEnterKey(centerPanel);
 
         dialog.setLayout(new BorderLayout());
         dialog.add(centerPanel, BorderLayout.CENTER);

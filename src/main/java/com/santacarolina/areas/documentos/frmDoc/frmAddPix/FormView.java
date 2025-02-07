@@ -1,18 +1,25 @@
 package com.santacarolina.areas.documentos.frmDoc.frmAddPix;
 
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.util.List;
+
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
+import org.jdesktop.swingx.autocomplete.AutoCompleteDecorator;
+
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.santacarolina.model.ChavePix;
 import com.santacarolina.model.Contato;
 import com.santacarolina.ui.AddView;
 import com.santacarolina.util.AppIcon;
-import net.miginfocom.swing.MigLayout;
-import org.jdesktop.swingx.autocomplete.AutoCompleteDecorator;
 
-import javax.swing.*;
-import java.awt.*;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
-import java.util.List;
+import net.miginfocom.swing.MigLayout;
 
 public class FormView implements PropertyChangeListener {
 
@@ -43,6 +50,7 @@ public class FormView implements PropertyChangeListener {
         AddView addView = new AddView();
         dialog = addView.getDialog();
         addButton = addView.getAddButton();
+        addButton.setText("Adicionar Chave");
 
         dialog.setTitle("Selecionar Chave Pix");
         dialog.setIconImage(AppIcon.paintIcon(new FlatSVGIcon("icon/pix_icon.svg")).getImage());
@@ -79,7 +87,7 @@ public class FormView implements PropertyChangeListener {
         contaLabel = new JLabel("Número da Conta:");
         contaLabel.setLabelFor(bancoTextField);
 
-        JPanel centerPanel = new JPanel();
+        JPanel centerPanel = addView.getCenterPanel();
         centerPanel.setLayout(new MigLayout(
                 "insets 20",
                 "[right][][200, fill][][]",
@@ -98,11 +106,6 @@ public class FormView implements PropertyChangeListener {
         centerPanel.add(agenciaTextField,"wrap");
         centerPanel.add(contaLabel, "skip");
         centerPanel.add(contaTextField);
-
-        dialog.add(centerPanel, BorderLayout.CENTER);
-
-        addButton.setText("Adicionar Chave");
-
     }
 
     public JDialog getDialog() { return dialog; }

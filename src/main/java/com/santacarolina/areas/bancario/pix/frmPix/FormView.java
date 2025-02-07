@@ -1,5 +1,19 @@
 package com.santacarolina.areas.bancario.pix.frmPix;
 
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.util.List;
+
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
+import org.jdesktop.swingx.autocomplete.AutoCompleteDecorator;
+
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.santacarolina.enums.TipoPix;
@@ -7,19 +21,14 @@ import com.santacarolina.model.Contato;
 import com.santacarolina.model.DadoBancario;
 import com.santacarolina.ui.AddView;
 import com.santacarolina.util.AppIcon;
-import net.miginfocom.swing.MigLayout;
-import org.jdesktop.swingx.autocomplete.AutoCompleteDecorator;
 
-import javax.swing.*;
-import java.awt.*;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
-import java.util.List;
+import net.miginfocom.swing.MigLayout;
 
 public class FormView implements PropertyChangeListener {
 
     private JButton addButton;
     private JDialog dialog;
+    private JPanel centerPanel;
 
     private JLabel contatoLabel;
     private JComboBox<Contato> contatoComboBox;
@@ -40,13 +49,12 @@ public class FormView implements PropertyChangeListener {
         addButton = addView.getAddButton();
         dialog.setTitle(dialogTitle);
         addButton.setText(buttonText);
+        centerPanel = addView.getCenterPanel();
         initComponents();
     }
 
     private void initComponents() {
         dialog.setIconImage(AppIcon.paintIcon(new FlatSVGIcon("icon/pix_menu_icon.svg")).getImage());
-
-        JPanel centerPanel = new JPanel();
 
         contatoLabel = new JLabel("Nome do Contato:");
         contatoComboBox = new JComboBox<>();
@@ -96,9 +104,6 @@ public class FormView implements PropertyChangeListener {
         centerPanel.add(chaveTextField, "wrap");
         centerPanel.add(bancoLabel);
         centerPanel.add(bancoTextField);
-
-        dialog.add(centerPanel, BorderLayout.CENTER);
-
     }
 
     public JButton getAddDadoBancarioButton() { return addDadoBancarioButton; }

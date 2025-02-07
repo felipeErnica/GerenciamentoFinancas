@@ -75,7 +75,7 @@ public class FormView implements PropertyChangeListener {
         contaLabel = new JLabel("Número da Conta:");
         contaLabel.setLabelFor(contaComboBox);
 
-        JPanel centerPanel = new JPanel();
+        JPanel centerPanel = addView.getCenterPanel();
         centerPanel.setLayout(new MigLayout(
                 "insets 20",
                 "[right][][200, fill][][]",

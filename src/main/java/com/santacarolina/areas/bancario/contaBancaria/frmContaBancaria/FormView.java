@@ -1,21 +1,29 @@
 package com.santacarolina.areas.bancario.contaBancaria.frmContaBancaria;
 
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
+import org.jdesktop.swingx.autocomplete.AutoCompleteDecorator;
+
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.santacarolina.model.Banco;
 import com.santacarolina.ui.ActionSVGButton;
 import com.santacarolina.ui.AddView;
-import net.miginfocom.swing.MigLayout;
-import org.jdesktop.swingx.autocomplete.AutoCompleteDecorator;
 
-import javax.swing.*;
-import java.awt.*;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
+import net.miginfocom.swing.MigLayout;
 
 public class FormView implements PropertyChangeListener {
 
     private JDialog dialog;
+    private JPanel centerPane;
 
     private JComboBox<Banco> bancoComboBox;
     private JTextField agenciaTextField;
@@ -31,6 +39,7 @@ public class FormView implements PropertyChangeListener {
         addConta = view.getAddButton();
         dialog.setTitle(dialogTitle);
         addConta.setText(buttonText);
+        centerPane = view.getCenterPanel();
         initComponents();
     }
 
@@ -62,7 +71,7 @@ public class FormView implements PropertyChangeListener {
 
         addBanco = new ActionSVGButton("Adicionar Novo Banco", new FlatSVGIcon("icon/add_icon.svg"));
 
-        JPanel centerPane = new JPanel(new MigLayout("insets 20",
+        centerPane.setLayout(new MigLayout("insets 20",
                 "[][][grow, fill][]",
                 "[]20[][][]"
         ));
@@ -78,8 +87,6 @@ public class FormView implements PropertyChangeListener {
         centerPane.add(apelidoContaTextField, "wrap");
         centerPane.add(abreviacaoLabel, "skip");
         centerPane.add(abreviacaoText);
-
-        dialog.add(centerPane, BorderLayout.CENTER);
     }
 
     public JDialog getDialog() { return dialog; }

@@ -25,8 +25,10 @@ public class GerenciamentoFinancas {
         FlatRobotoFont.install();
         FlatLaf.registerCustomDefaultsSource("themes");
         FlatLightLaf.setup();
+        
         JFrame.setDefaultLookAndFeelDecorated(true);
         JDialog.setDefaultLookAndFeelDecorated(true);
+        
         UIManager.put("defaultFont",new Font(FlatRobotoFont.FAMILY_LIGHT, Font.PLAIN,13));
     }
 

@@ -1,6 +1,5 @@
 package com.santacarolina.areas.pastaContabil.frmPastaContabil;
 
-import java.awt.BorderLayout;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 
@@ -25,6 +24,8 @@ import net.miginfocom.swing.MigLayout;
 
 public class FormView implements PropertyChangeListener {
 
+    private AddView view;
+
     private JDialog dialog;
     private JTextField folderTextField;
     private JTextField pathTextField;
@@ -34,7 +35,7 @@ public class FormView implements PropertyChangeListener {
     private JButton addFolder;
 
     public FormView(String buttonText, String dialogText) {
-        AddView view = new AddView();
+        view = new AddView();
         dialog = view.getDialog();
         dialog.setTitle(dialogText);
         addFolder = view.getAddButton();
@@ -48,7 +49,7 @@ public class FormView implements PropertyChangeListener {
 
         dialog.setIconImage(icon.getImage());
 
-        JPanel fieldPane = new JPanel();
+        JPanel fieldPane = view.getCenterPanel();
 
         folderTextField = new JTextField();
         JLabel folderLabel = new JLabel("Nome da Pasta:");
@@ -79,8 +80,6 @@ public class FormView implements PropertyChangeListener {
         fieldPane.add(bankAccountLabel);
         fieldPane.add(bankAccountComboBox);
         fieldPane.add(addAccount);
-
-        dialog.add(fieldPane, BorderLayout.CENTER);
     }
 
     public JDialog getDialog() { return dialog; }

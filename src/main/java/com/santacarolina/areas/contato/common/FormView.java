@@ -1,13 +1,20 @@
 package com.santacarolina.areas.contato.common;
 
-import com.formdev.flatlaf.FlatClientProperties;
-import com.santacarolina.ui.AddView;
-import net.miginfocom.swing.MigLayout;
-
-import javax.swing.*;
-import java.awt.*;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
+import com.formdev.flatlaf.FlatClientProperties;
+import com.santacarolina.ui.AddView;
+
+import net.miginfocom.swing.MigLayout;
 
 public class FormView implements PropertyChangeListener {
 
@@ -38,7 +45,7 @@ public class FormView implements PropertyChangeListener {
 
     private void initComponents() {
 
-        JPanel centerPanel = new JPanel();
+        JPanel centerPanel = addView.getCenterPanel();
         centerPanel.setLayout(new MigLayout("wrap, insets 20",
                 "[grow, fill]",
                 "[][]"));
@@ -89,9 +96,6 @@ public class FormView implements PropertyChangeListener {
 
         centerPanel.add(namePane);
         centerPanel.add(docPanel);
-
-        dialog.add(centerPanel, BorderLayout.CENTER);
-
     }
 
     public JDialog getDialog() { return dialog; }
