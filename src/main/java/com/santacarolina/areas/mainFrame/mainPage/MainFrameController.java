@@ -121,30 +121,15 @@ public class MainFrameController implements Controller {
         MenuDecorator.setColors();
         AppIcon.setColors();
 
-        SwingWorker<Void, Void> worker = new SwingWorker<Void,Void>() {
+        FlatLaf.updateUI();
+        view.getChangeMode().setIcon(AppIcon.paintIcon(changeIcon));
+        view.paintControlPane();
+        view.getSideMenu().changeColors();
+        view.getSideMenu().revalidate();
+        
+        if (MainFrameModel.getOpener() != null) MainFrameModel.setCenterPanel(MainFrameModel.getOpener());
+        else MainFrameModel.setHomePage();
 
-            @Override
-            protected Void doInBackground() throws Exception {
-                FlatLaf.updateUI();
-                MenuDecorator.paintFrame(view.getFrame());
-                view.getChangeMode().setIcon(AppIcon.paintIcon(changeIcon));
-                view.paintControlPane();
-                view.getSideMenu().changeColors();
-                view.getSideMenu().revalidate();
-
-                if (MainFrameModel.getOpener() != null) MainFrameModel.setCenterPanel(MainFrameModel.getOpener());
-                else MainFrameModel.setHomePage();
-                return null;
-            }
-            
-        };
-            
-        worker.execute();
-        try {
-            worker.wait();
-        } catch (InterruptedException e) {
-            OptionDialog.showErrorDialog("Interrompido!", "ERRO - Processo Encerrado!");
-        }
     }
 
     private void homeButton_onClick() { MainFrameModel.setHomePage(); }
