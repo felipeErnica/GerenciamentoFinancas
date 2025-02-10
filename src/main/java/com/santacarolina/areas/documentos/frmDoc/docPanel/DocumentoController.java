@@ -1,7 +1,6 @@
 package com.santacarolina.areas.documentos.frmDoc.docPanel;
 
 import java.awt.EventQueue;
-import java.awt.List;
 import java.text.ParseException;
 import java.time.DateTimeException;
 import java.time.LocalDate;
@@ -10,7 +9,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.jdesktop.swingx.combobox.ListComboBoxModel;
 
 import com.santacarolina.areas.contato.common.ContatoForm;
-import com.santacarolina.dao.ContaDAO;
 import com.santacarolina.dao.ContatoDAO;
 import com.santacarolina.dao.PastaDAO;
 import com.santacarolina.enums.FluxoCaixa;
@@ -65,7 +63,7 @@ public class DocumentoController {
         EventQueue.invokeLater(() -> {
             ContatoForm.openNew();
             try {
-                view.getSenderComboBox().setModel(new ListComboBoxModel<>(new ContaDAO().findAll()));
+                view.getSenderComboBox().setModel(new ListComboBoxModel<>(new ContatoDAO().findAll()));
             } catch (FetchFailException e) {
                 CustomErrorThrower.throwError(e);
             }
