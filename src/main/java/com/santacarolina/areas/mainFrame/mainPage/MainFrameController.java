@@ -2,8 +2,10 @@ package com.santacarolina.areas.mainFrame.mainPage;
 
 import java.awt.Color;
 import java.awt.EventQueue;
+import java.lang.reflect.InvocationTargetException;
 
 import javax.swing.JRootPane;
+import javax.swing.SwingWorker;
 
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
@@ -40,6 +42,7 @@ import com.santacarolina.areas.user.profile.passwordConfirmation.ProfilePassword
 import com.santacarolina.interfaces.Controller;
 import com.santacarolina.util.AppIcon;
 import com.santacarolina.util.MenuDecorator;
+import com.santacarolina.util.OptionDialog;
 import com.santacarolina.util.ViewInvoker;
 
 public class MainFrameController implements Controller {
@@ -102,7 +105,7 @@ public class MainFrameController implements Controller {
     private void changeMode_onClick() {
         JRootPane rootPane = view.getFrame().getRootPane();
         String changeIcon;
-        
+
         if (FlatLaf.isLafDark()) {
             FlatLightLaf.setup();
             rootPane.putClientProperty("JRootPane.titleBarBackground", Color.WHITE);
@@ -114,25 +117,34 @@ public class MainFrameController implements Controller {
             rootPane.putClientProperty("JRootPane.titleBarForeground", Color.WHITE);
             changeIcon = "icon/light_icon.svg";
         }
-        
+
         MenuDecorator.setColors();
         AppIcon.setColors();
-        
-        view.getFrame().dispose();
-        MainFrame.open();
 
-        //MenuDecorator.paintFrame(view.getFrame());
-        //others(changeIcon);
-    }
+        SwingWorker<Void, Void> worker = new SwingWorker<Void,Void>() {
 
-    private void others(String changeIcon) {
-        view.getChangeMode().setIcon(AppIcon.paintIcon(changeIcon));
-        view.paintControlPane();
-        view.getSideMenu().changeColors();
-        view.getSideMenu().revalidate();
+            @Override
+            protected Void doInBackground() throws Exception {
+                FlatLaf.updateUI();
+                MenuDecorator.paintFrame(view.getFrame());
+                view.getChangeMode().setIcon(AppIcon.paintIcon(changeIcon));
+                view.paintControlPane();
+                view.getSideMenu().changeColors();
+                view.getSideMenu().revalidate();
 
-        if (MainFrameModel.getOpener() != null) MainFrameModel.setCenterPanel(MainFrameModel.getOpener());
-        else MainFrameModel.setHomePage();
+                if (MainFrameModel.getOpener() != null) MainFrameModel.setCenterPanel(MainFrameModel.getOpener());
+                else MainFrameModel.setHomePage();
+                return null;
+            }
+            
+        };
+            
+        worker.execute();
+        try {
+            worker.wait();
+        } catch (InterruptedException e) {
+            OptionDialog.showErrorDialog("Interrompido!", "ERRO - Processo Encerrado!");
+        }
     }
 
     private void homeButton_onClick() { MainFrameModel.setHomePage(); }
