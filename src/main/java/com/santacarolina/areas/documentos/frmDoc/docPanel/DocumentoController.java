@@ -1,6 +1,7 @@
 package com.santacarolina.areas.documentos.frmDoc.docPanel;
 
 import java.awt.EventQueue;
+import java.awt.List;
 import java.text.ParseException;
 import java.time.DateTimeException;
 import java.time.LocalDate;
@@ -9,6 +10,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.jdesktop.swingx.combobox.ListComboBoxModel;
 
 import com.santacarolina.areas.contato.common.ContatoForm;
+import com.santacarolina.dao.ContaDAO;
 import com.santacarolina.dao.ContatoDAO;
 import com.santacarolina.dao.PastaDAO;
 import com.santacarolina.enums.FluxoCaixa;
@@ -18,6 +20,7 @@ import com.santacarolina.interfaces.AfterUpdateListener;
 import com.santacarolina.interfaces.DoubleClickListener;
 import com.santacarolina.model.Contato;
 import com.santacarolina.model.PastaContabil;
+import com.santacarolina.util.CustomErrorThrower;
 import com.santacarolina.util.FileManager;
 import com.santacarolina.util.StringConversor;
 
@@ -57,7 +60,17 @@ public class DocumentoController {
 
     private void expenseButton_onClick() { model.setFluxoCaixa(FluxoCaixa.DESPESA); }
     private void incomeButton_onClick() { model.setFluxoCaixa(FluxoCaixa.RECEITA); }
-    private void addNewContactButton_onClick() { EventQueue.invokeLater(ContatoForm::openNew); }
+
+    private void addNewContactButton_onClick() { 
+        EventQueue.invokeLater(() -> {
+            ContatoForm.openNew();
+            try {
+                view.getSenderComboBox().setModel(new ListComboBoxModel<>(new ContaDAO().findAll()));
+            } catch (FetchFailException e) {
+                CustomErrorThrower.throwError(e);
+            }
+        }); 
+    }
 
     private void docNumber_afterUpdate() {
         try {

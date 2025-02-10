@@ -42,7 +42,7 @@ public class MainView {
         mainPanel.addTab("Produtos e Serviços", produtosPanel.getMainPanel());
         mainPanel.addTab("Informações de Pagamento", duplicatasPanel.getMainPanel());
 
-        updateDocButton = new JButton("Atualisar Documento", AppIcon.paintIcon(new FlatSVGIcon("icon/update_doc_icon.svg")));
+        updateDocButton = new JButton("Atualizar Documento", AppIcon.paintIcon(new FlatSVGIcon("icon/update_doc_icon.svg")));
         MenuDecorator.paintButton(updateDocButton);
         JPanel sidePanel = new JPanel(new BorderLayout());
 
