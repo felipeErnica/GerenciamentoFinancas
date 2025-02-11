@@ -18,7 +18,8 @@ public class ContaTableModel implements CustomTableModel<ContaBancaria> {
         "Abreviação da Conta",
         "Banco",
         "Agência",
-        "Número da Conta"
+        "Número da Conta",
+        "Caminho da Pasta de Extratos"
     };
 
     public ContaTableModel() throws FetchFailException {
@@ -53,6 +54,7 @@ public class ContaTableModel implements CustomTableModel<ContaBancaria> {
             case 2 -> conta.getBanco() != null ? conta.getBanco().toString() : null;
             case 3 -> conta.getAgencia();
             case 4 -> conta.getNumeroConta();
+            case 5 -> conta.getCaminhoExtratos();
             default -> throw new IllegalArgumentException("Unexpected value: " + columnIndex);
         };
     }

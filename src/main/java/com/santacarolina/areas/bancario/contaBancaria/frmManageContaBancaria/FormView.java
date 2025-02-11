@@ -36,10 +36,12 @@ public class FormView implements ManageView {
         int width = baseView.getTable().getWidth()/100;
         TableColumnModel columnModel = baseView.getTable().getColumnModel();
         columnModel.getColumn(0).setPreferredWidth(width*20);
-        columnModel.getColumn(1).setPreferredWidth(width*20);
-        columnModel.getColumn(2).setPreferredWidth(width*40);
-        columnModel.getColumn(3).setPreferredWidth(width*10);
+        columnModel.getColumn(1).setPreferredWidth(width*10);
+        columnModel.getColumn(2).setPreferredWidth(width*30);
+        columnModel.getColumn(3).setPreferredWidth(width*5);
         columnModel.getColumn(4).setPreferredWidth(width*10);
+        columnModel.getColumn(5).setPreferredWidth(width*10);
+        columnModel.getColumn(5).setPreferredWidth(width*25);
     }
 
 }

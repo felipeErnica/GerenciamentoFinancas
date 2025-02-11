@@ -18,6 +18,7 @@ public class PastaTableModel implements CustomTableModel<PastaContabil> {
     private String[] columnNames = {
             "Nome da Pasta",
             "Caminho da Pasta",
+            "Caminho da Pasta de Boletos",
             "Conta Bancária"
     };
 
@@ -50,7 +51,8 @@ public class PastaTableModel implements CustomTableModel<PastaContabil> {
         return switch (columnIndex) {
             case 0 -> p.getNome();
             case 1 -> p.getCaminhoPasta();
-            case 2 -> p.getConta().toString();
+            case 2 -> p.getCaminhoPastaBoletos();
+            case 3 -> p.getConta().toString();
             default -> throw new IllegalStateException("Unexpected value: " + columnIndex);
         };
     }
