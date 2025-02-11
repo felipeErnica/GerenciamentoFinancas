@@ -23,6 +23,7 @@ public class DupModel implements ViewUpdater {
 
     public DupModel(DocumentoFiscal doc) {
         if (!doc.getDuplicataList().isEmpty()) tipoPagamento = doc.getDuplicataList().get(0).getTipoPagamento();
+        this.documentoFiscal = doc;
         this.tableModel = new DuplicataTableModel(doc, this);
         pf = new PropertyFirer(this);
     }
@@ -73,6 +74,5 @@ public class DupModel implements ViewUpdater {
 
     public void setValueAt(Object aValue, int row, int column) { tableModel.setValueAt(aValue, row, column); }
     public Object getValueAt(int row, int column) { return tableModel.getValueAt(row, column); }
-
 
 }

@@ -23,6 +23,7 @@ public class FileManager {
         fileChooser.setText("Selecionar Arquivo");
         fileChooser.setFilterNames(new String[] {"Arquivo PDF"});
         fileChooser.setFilterExtensions(new String[] {"*.pdf"});
+        fileChooser.setFilterPath(path);
         String filePath = fileChooser.open();
         shell.close();
         display.close();
