@@ -76,7 +76,8 @@ public class DupController implements EditTableController {
         if (column == 5 && model.getTipoPagamento() == TipoPagamento.BOLETO) {
             DuplicataDTO dup = model.getObject(row);
             if (dup.getBoletoCaminho() == null || dup.getBoletoCaminho().isEmpty()) {
-                String path = FileManager.getFile().orElse("");
+                String caminhoPastaBoleto = model.getCaminhoPastaBoleto();
+                String path = FileManager.getFile(caminhoPastaBoleto).orElse("");
                 dup.setBoletoCaminho(path);
             }
             else FileManager.openFile(dup.getBoletoCaminho());

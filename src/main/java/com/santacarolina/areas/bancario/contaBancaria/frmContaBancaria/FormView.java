@@ -14,6 +14,7 @@ import org.jdesktop.swingx.autocomplete.AutoCompleteDecorator;
 
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
+import com.formdev.flatlaf.icons.FlatFileChooserNewFolderIcon;
 import com.santacarolina.model.Banco;
 import com.santacarolina.ui.ActionSVGButton;
 import com.santacarolina.ui.AddView;
@@ -30,6 +31,8 @@ public class FormView implements PropertyChangeListener {
     private JTextField numeroContaTextField;
     private JTextField apelidoContaTextField;
     private JTextField abreviacaoText;
+    private JTextField caminhoExtratosField;
+    private JButton caminhoExtratosButton;
     private JButton addBanco;
     private JButton addConta;
 
@@ -64,6 +67,12 @@ public class FormView implements PropertyChangeListener {
         apelidoContaTextField.putClientProperty(FlatClientProperties.SELECT_ALL_ON_FOCUS_POLICY, "always");
         apelidoLabel.setLabelFor(apelidoContaTextField);
 
+        caminhoExtratosButton = new JButton(new FlatFileChooserNewFolderIcon());
+        caminhoExtratosField = new JTextField();
+        JLabel caminhoLabel = new JLabel("Caminha da Pasta de Extratos:");
+        apelidoContaTextField.putClientProperty("JTextField.trailingIcon", caminhoExtratosButton);
+        caminhoLabel.setLabelFor(caminhoExtratosField);
+
         JLabel abreviacaoLabel = new JLabel("Abreviação da Conta:");
         abreviacaoText = new JTextField();
         abreviacaoText.putClientProperty(FlatClientProperties.SELECT_ALL_ON_FOCUS_POLICY, "always");
@@ -74,12 +83,14 @@ public class FormView implements PropertyChangeListener {
 
         centerPane.setLayout(new MigLayout("insets 20",
                 "[][][grow, fill][]",
-                "[]20[][][]"
+                "[][]20[][][]"
         ));
 
         centerPane.add(bancoLabel);
         centerPane.add(bancoComboBox, "span 2, wmax 400");
         centerPane.add(addBanco, "wrap");
+        centerPane.add(caminhoLabel);
+        centerPane.add(caminhoExtratosField, "span");
         centerPane.add(agenciaLabel, "skip");
         centerPane.add(agenciaTextField, "wrap");
         centerPane.add(numeroLabel,"skip");
@@ -98,10 +109,13 @@ public class FormView implements PropertyChangeListener {
     public JTextField getAbreviacaoText() { return abreviacaoText; }
     public JButton getAddConta() { return addConta; }
     public JButton getAddBanco() { return addBanco; }
+    public JTextField getCaminhoExtratosField() { return caminhoExtratosField; }
+    public JButton getCaminhoExtratosButton() { return caminhoExtratosButton; }
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
         switch (evt.getPropertyName()) {
+            case FormModel.CAMINHO -> caminhoExtratosField.setText((String) evt.getNewValue());
             case FormModel.ABREVIACAO -> abreviacaoText.setText((String) evt.getNewValue());
             case FormModel.APELIDO -> apelidoContaTextField.setText((String) evt.getNewValue());
             case FormModel.BANCO -> {

@@ -32,6 +32,11 @@ public class DupModel implements ViewUpdater {
     public DuplicataDTO getObject(int rowIndex) { return tableModel.getObject(rowIndex); }
     public DocumentoFiscal getDocumentoFiscal() { return documentoFiscal; }
 
+    public String getCaminhoPastaBoleto() {
+        if (documentoFiscal.getPasta() == null) return null;
+        return documentoFiscal.getPasta().getCaminhoPastaBoleto();
+    }
+
     public void addRow(DuplicataDTO d) {
         d.setTipoPagamento(tipoPagamento);
         tableModel.addRow(d);
@@ -68,5 +73,6 @@ public class DupModel implements ViewUpdater {
 
     public void setValueAt(Object aValue, int row, int column) { tableModel.setValueAt(aValue, row, column); }
     public Object getValueAt(int row, int column) { return tableModel.getValueAt(row, column); }
+
 
 }

@@ -33,11 +33,27 @@ public class FormController {
     private void init() throws FetchFailException {
         view.getBankAccountComboBox().setModel(new ListComboBoxModel<>(new ContaDAO().findAll()));
         view.getSelectPathButton().addActionListener (e -> selectPathButton_onClick());
+        view.getPastaBoletoButton().addActionListener(e -> pastaBoletoButton_onClick());
         view.getPathTextField().addFocusListener((AfterUpdateListener) e -> pathTextField_onClick());       
+        view.getPastaBoletoField().addFocusListener((AfterUpdateListener) e -> pastaBoletoField_onLostFocus());
         view.getFolderTextField().addFocusListener((AfterUpdateListener) e -> folderTextField_afterUpdate());
         view.getAddFolder().addActionListener(e -> addFolder_onClick());
         view.getBankAccountComboBox().addActionListener(e -> contaBancaria_onAction());
         view.getAddAccount().addActionListener(e -> addAccount_onClick());
+    }
+
+    private void pastaBoletoField_onLostFocus() { model.setPastaBoleto(view.getPastaBoletoField().getText()); }
+
+    private void pastaBoletoButton_onClick() {
+        EventQueue.invokeLater(() -> {
+            Display display = new Display();
+            Shell shell = new Shell(display);
+            DirectoryDialog directoryDialog = new DirectoryDialog(shell);
+            directoryDialog.setText("Selecionar Pasta de Boleto");
+            directoryDialog.openDialog().ifPresent(p -> model.setPastaBoleto(p));
+            shell.close();
+            display.close();
+        });
     }
 
     private void pathTextField_onClick() { model.setFolderPath(view.getPathTextField().getText()); }
@@ -65,7 +81,7 @@ public class FormController {
     //Ação para seleção de caminho da Pasta no sistema.
     private void selectPathButton_onClick() {
         EventQueue.invokeLater(() -> {
-                Display display = new Display();
+            Display display = new Display();
             Shell shell = new Shell(display);
             DirectoryDialog directoryDialog = new DirectoryDialog(shell);
             directoryDialog.setText("Selecionar Pasta");

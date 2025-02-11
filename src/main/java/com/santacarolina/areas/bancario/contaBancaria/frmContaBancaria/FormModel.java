@@ -16,6 +16,7 @@ public class FormModel implements ViewUpdater {
     public static final String BANCO = "banco";
     public static final String AGENCIA = "agencia";
     public static final String NUMERO = "numeroConta";
+    public static final String CAMINHO = "caminho";
 
     private ContaBancaria contaBancaria;
     private Banco banco;
@@ -23,7 +24,7 @@ public class FormModel implements ViewUpdater {
     private String numeroConta;
     private String apelidoConta;
     private String abreviacao;
-
+    private String caminhoExtratos;
     private PropertyFirer pf;
     private boolean isUpdating;
 
@@ -39,6 +40,7 @@ public class FormModel implements ViewUpdater {
         numeroConta = contaBancaria.getNumeroConta();
         apelidoConta = contaBancaria.getNomeConta();
         abreviacao = contaBancaria.getAbreviacaoConta();
+        caminhoExtratos = contaBancaria.getCaminhoExtratos();
     }
 
     public ContaBancaria getContaBancaria() { return contaBancaria; }
@@ -47,6 +49,7 @@ public class FormModel implements ViewUpdater {
     public String getNumeroConta() { return numeroConta; }
     public String getApelidoConta() { return apelidoConta; }
     public String getAbreviacao() { return abreviacao; }
+    public String getCaminhoExtratos() { return caminhoExtratos; }
 
     public void setBanco(Banco banco) {
         this.banco = banco;
@@ -79,6 +82,15 @@ public class FormModel implements ViewUpdater {
         this.abreviacao = abreviacao.toUpperCase();
         contaBancaria.setAbreviacao(this.abreviacao);
         pf.firePropertyChange(ABREVIACAO, this.abreviacao);
+    }
+
+    public void setCaminhoExtratos(String caminhoExtratos) {
+        if (isUpdating) return;
+        this.caminhoExtratos = caminhoExtratos;
+        this.contaBancaria.setCaminhoExtratos(caminhoExtratos);
+        isUpdating = true;
+        pf.firePropertyChange(CAMINHO, caminhoExtratos);
+        isUpdating = false;
     }
 
     private void triggerAbreviacao() {

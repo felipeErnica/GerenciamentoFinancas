@@ -83,6 +83,7 @@ public class ExtratoController implements MainPaneController<Extrato> {
                 fileDialog.setText("Adicionar OFX");
                 fileDialog.setFilterNames(new String[]{"Arquivo OFX"});
                 fileDialog.setFilterExtensions(new String[]{"*.ofx"});
+                fileDialog.setFilterPath(model.getContaBancaria().getCaminhoExtratos());
                 String filePath = fileDialog.open();
 
                 if (!StringUtils.isBlank(filePath)) {

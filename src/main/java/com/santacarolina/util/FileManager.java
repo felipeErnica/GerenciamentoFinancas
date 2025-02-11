@@ -16,7 +16,7 @@ public class FileManager {
 
     private static final Logger logger = LogManager.getLogger();
 
-    public static Optional<String> getFile() {
+    private static Optional<String> buildFileChooser(String path) {
         Display display = new Display();
         Shell shell = new Shell(display);
         FileDialog fileChooser = new FileDialog(shell);
@@ -27,6 +27,10 @@ public class FileManager {
         shell.close();
         display.close();
         return Optional.ofNullable(filePath);
+    }
+
+    public static Optional<String> getFile(String path) {
+        return buildFileChooser(path);
     }
 
     public static void openFile(String path) {

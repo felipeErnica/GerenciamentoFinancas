@@ -1,5 +1,8 @@
 package com.santacarolina.areas.bancario.contaBancaria.frmContaBancaria;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Optional;
 
 import javax.swing.JOptionPane;
@@ -27,6 +30,12 @@ public class ContaValidator {
         } else if (StringUtils.isBlank(model.getNumeroConta())) {
             ValidatorViolations.violateEmptyFields("número da conta");
             return false;
+        } else if (StringUtils.isBlank(model.getCaminhoExtratos())) {
+            ValidatorViolations.violateEmptyFields("Caminho da Pasta de Extratos");
+            return false;
+        } else if (caminhoNaoExiste(model.getCaminhoExtratos())) {
+            OptionDialog.showErrorDialog("O caminho da Pasta de Extratos não é válido!", "ERRO - Caminho Inválido!");
+            return false;
         } else if (StringUtils.isBlank(model.getApelidoConta())) {
             ValidatorViolations.violateEmptyFields("apelido da conta");
             return false;
@@ -39,6 +48,11 @@ public class ContaValidator {
         if (apelidoExiste(model)) return false;
 
         return true;
+    }
+
+    private static boolean caminhoNaoExiste(String caminhoExtratos) {
+        Path path = Paths.get(caminhoExtratos);
+        return Files.notExists(path);
     }
 
     private static boolean apelidoExiste(FormModel model) throws FetchFailException {

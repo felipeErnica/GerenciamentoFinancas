@@ -110,7 +110,7 @@ public class DocumentoController {
 
     private void docPath_doubleClick() {
         if (view.getDocPath().getText().isEmpty()) {
-            String path = FileManager.getFile().orElse("");
+            String path = FileManager.getFile(model.getCaminhoPasta()).orElse("");
             model.setDocPath(path);
         } else FileManager.openFile(view.getDocPath().getText());
     }

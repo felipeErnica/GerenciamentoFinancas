@@ -10,6 +10,7 @@ public class PastaContabil implements Cloneable {
     private long id;
     private String nome;
     private String caminhoPasta;
+    private String caminhoPastaBoleto;
     private long contaId;
     private ContaBancaria conta;
 
@@ -17,6 +18,7 @@ public class PastaContabil implements Cloneable {
     public String getNome() { return nome; }
     public String getCaminhoPasta() { return caminhoPasta; }
     public long getContaId() { return contaId; }
+    public String getCaminhoPastaBoleto() { return caminhoPastaBoleto; }
 
     public ContaBancaria getConta() {
         try {
@@ -29,6 +31,7 @@ public class PastaContabil implements Cloneable {
     public void setNome(String nome) { this.nome = nome; }
     public void setCaminhoPasta(String caminhoPasta) { this.caminhoPasta = caminhoPasta; }
     public void setContaId(long contaId) { this.contaId = contaId; }
+    public void setCaminhoPastaBoleto(String caminhoPastaBoleto) { this.caminhoPastaBoleto = caminhoPastaBoleto; }
 
     public void setConta(ContaBancaria contaBancaria) {
         this.conta = contaBancaria;

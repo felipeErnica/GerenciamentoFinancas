@@ -12,10 +12,12 @@ public class FormModel implements ViewUpdater {
     public static final String CONTA = "conta";
     public static final String NOME_PASTA = "nomePasta";
     public static final String CAMINHO = "caminho";
+    public static final String CAMINHO_BOLETO = "caminhoBoleto";
 
     private PastaContabil pastaContabil;
     private String nomePasta;
     private String folderPath;
+    private String pastaBoleto;
     private ContaBancaria contaBancaria;
     private PropertyFirer pf;
 
@@ -29,11 +31,13 @@ public class FormModel implements ViewUpdater {
         nomePasta = pastaContabil.getNome();
         folderPath = pastaContabil.getCaminhoPasta();
         contaBancaria = pastaContabil.getConta();
+        pastaBoleto = pastaContabil.getCaminhoPastaBoleto();
     }
 
     public PastaContabil getPastaContabil() { return pastaContabil; }
     public String getNomePasta() { return nomePasta; }
     public String getFolderPath() { return folderPath; }
+    public String getPastaBoleto() { return pastaBoleto; }
     public ContaBancaria getContaBancaria() { return contaBancaria; }
 
     public void setNomePasta(String nomePasta) {
@@ -46,6 +50,12 @@ public class FormModel implements ViewUpdater {
         this.folderPath = folderPath;
         pastaContabil.setCaminhoPasta(folderPath);
         pf.firePropertyChange(CAMINHO, this.folderPath);
+    }
+
+    public void setPastaBoleto(String pastaBoleto) {
+        this.pastaBoleto = pastaBoleto;
+        pastaContabil.setCaminhoPastaBoleto(pastaBoleto);
+        pf.firePropertyChange(CAMINHO_BOLETO, this.pastaBoleto);
     }
 
     public void setContaBancaria(ContaBancaria contaBancaria) {

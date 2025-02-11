@@ -13,6 +13,7 @@ public class ContaBancaria implements Copiable<ContaBancaria> {
     private long bancoId;
     private String numeroConta;
     private String abreviacaoConta;
+    private String caminhoExtratos;
 
     public long getId() { return id; }
     public String getNomeConta() { return nomeConta; }
@@ -20,6 +21,7 @@ public class ContaBancaria implements Copiable<ContaBancaria> {
     public String getNumeroConta() { return numeroConta; }
     public long getBancoId() { return bancoId; }
     public String getAbreviacaoConta() { return abreviacaoConta; }
+    public String getCaminhoExtratos() { return caminhoExtratos; } 
 
     public Banco getBanco() {
         try {
@@ -33,6 +35,7 @@ public class ContaBancaria implements Copiable<ContaBancaria> {
     public void setAgencia(String agencia) { this.agencia = agencia; }
     public void setNumeroConta(String numeroConta) { this.numeroConta = numeroConta; }
     public void setAbreviacao(String abreviacao) { this.abreviacaoConta = abreviacao; }
+    public void setCaminhoExtratos(String caminhoExtratos) { this.caminhoExtratos = caminhoExtratos; }
 
     public void setBanco(Banco banco) {
         this.banco = banco;

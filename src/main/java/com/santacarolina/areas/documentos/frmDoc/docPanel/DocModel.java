@@ -97,6 +97,11 @@ public class DocModel implements ViewUpdater {
     public boolean isInvalidDate() { return invalidDate; }
     public boolean isInvalidValue() { return invalidValue; }
 
+    public String getCaminhoPasta() {
+        if (pastaContabil == null) return null;
+        return pastaContabil.getCaminhoPasta();
+    }
+
     public void setFluxoCaixa(FluxoCaixa fluxoCaixa) {
         if (isUpdating) return;
         isUpdating  = true;

@@ -25,8 +25,14 @@ public class PastaContabilValidator {
         } else if (StringUtils.isBlank(model.getFolderPath())) {
             ValidatorViolations.violateEmptyFields("Caminho da Pasta");
             return false;
+        } else if (StringUtils.isBlank(model.getPastaBoleto())) {
+            ValidatorViolations.violateEmptyFields("Caminho da Pasta de Boletos");
+            return false;
         } else if (caminhoNaoExiste(model.getFolderPath())) {
             OptionDialog.showErrorDialog("O caminho especificado não existe!", "Caminho Inválido");
+            return false;
+        } else if (caminhoNaoExiste(model.getPastaBoleto())) {
+            OptionDialog.showErrorDialog("O caminho da pasta de boletos não existe!", "Caminho Inválido");
             return false;
         } else if (model.getContaBancaria() == null) {
             ValidatorViolations.violateEmptyFields("Conta Bancária");

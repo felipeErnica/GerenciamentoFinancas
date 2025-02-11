@@ -29,7 +29,9 @@ public class FormView implements PropertyChangeListener {
     private JDialog dialog;
     private JTextField folderTextField;
     private JTextField pathTextField;
+    private JTextField pastaBoletoField;
     private JButton selectPathButton;
+    private JButton pastaBoletoButton;
     private JComboBox<ContaBancaria> bankAccountComboBox;
     private JButton addAccount;
     private JButton addFolder;
@@ -62,6 +64,12 @@ public class FormView implements PropertyChangeListener {
         JLabel pathLabel = new JLabel("Caminho da Pasta:");
         pathLabel.setLabelFor(pathTextField);
 
+        pastaBoletoButton = new JButton(new FlatFileChooserNewFolderIcon());
+        pastaBoletoField = new JTextField();
+        pastaBoletoField.putClientProperty(FlatClientProperties.TEXT_FIELD_TRAILING_COMPONENT, pastaBoletoButton);
+        JLabel pastaBoletoLabel = new JLabel("Caminho da Pasta de Boletos:");
+        pastaBoletoLabel.setLabelFor(pastaBoletoField);
+
         bankAccountComboBox = new JComboBox<>();
         AutoCompleteDecorator.decorate(bankAccountComboBox);
         JLabel bankAccountLabel = new JLabel("Conta Relacionada:");
@@ -72,12 +80,14 @@ public class FormView implements PropertyChangeListener {
 
         fieldPane.setLayout(new MigLayout("insets 25",
                 "[right][grow, fill][fill]",
-                "[][][]"));
+                "[][][][]"));
 
         fieldPane.add(folderLabel);
         fieldPane.add(folderTextField, "wrap, span");
         fieldPane.add(pathLabel);
         fieldPane.add(pathTextField, "wrap, span");
+        fieldPane.add(pastaBoletoLabel);
+        fieldPane.add(pastaBoletoField, "wrap, span");
         fieldPane.add(bankAccountLabel);
         fieldPane.add(bankAccountComboBox);
         fieldPane.add(addAccount);
@@ -86,7 +96,9 @@ public class FormView implements PropertyChangeListener {
     public JDialog getDialog() { return dialog; }
     public JTextField getFolderTextField() { return folderTextField; }
     public JTextField getPathTextField() { return pathTextField; }
+    public JTextField getPastaBoletoField() { return pastaBoletoField; }
     public JButton getSelectPathButton() { return selectPathButton; }
+    public JButton getPastaBoletoButton() { return pastaBoletoButton; }
     public JComboBox<ContaBancaria> getBankAccountComboBox() { return bankAccountComboBox; }
     public JButton getAddAccount() { return addAccount; }
     public JButton getAddFolder() { return addFolder; }
@@ -94,6 +106,7 @@ public class FormView implements PropertyChangeListener {
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
         switch (evt.getPropertyName()) {
+            case FormModel.CAMINHO_BOLETO -> pastaBoletoField.setText((String) evt.getNewValue());
             case FormModel.CAMINHO -> pathTextField.setText((String) evt.getNewValue());
             case FormModel.NOME_PASTA -> folderTextField.setText((String) evt.getNewValue());
             case FormModel.CONTA -> bankAccountComboBox.setSelectedItem(evt.getNewValue());
