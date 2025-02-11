@@ -34,7 +34,7 @@ public class DupModel implements ViewUpdater {
 
     public String getCaminhoPastaBoleto() {
         if (documentoFiscal.getPasta() == null) return null;
-        return documentoFiscal.getPasta().getCaminhoPastaBoleto();
+        return documentoFiscal.getPasta().getCaminhoPastaBoletos();
     }
 
     public void addRow(DuplicataDTO d) {

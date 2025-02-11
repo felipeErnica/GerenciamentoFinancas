@@ -31,7 +31,7 @@ public class FormModel implements ViewUpdater {
         nomePasta = pastaContabil.getNome();
         folderPath = pastaContabil.getCaminhoPasta();
         contaBancaria = pastaContabil.getConta();
-        pastaBoleto = pastaContabil.getCaminhoPastaBoleto();
+        pastaBoleto = pastaContabil.getCaminhoPastaBoletos();
     }
 
     public PastaContabil getPastaContabil() { return pastaContabil; }
@@ -54,7 +54,7 @@ public class FormModel implements ViewUpdater {
 
     public void setPastaBoleto(String pastaBoleto) {
         this.pastaBoleto = pastaBoleto;
-        pastaContabil.setCaminhoPastaBoleto(pastaBoleto);
+        pastaContabil.setCaminhoPastaBoletos(pastaBoleto);
         pf.firePropertyChange(CAMINHO_BOLETO, this.pastaBoleto);
     }
 
