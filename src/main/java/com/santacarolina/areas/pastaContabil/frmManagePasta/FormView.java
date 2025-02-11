@@ -40,9 +40,9 @@ public class FormView implements ManageView {
         int width = table.getWidth()/100;
         TableColumnModel columnModel = table.getColumnModel();
 
-        columnModel.getColumn(0).setPreferredWidth(width*20);
+        columnModel.getColumn(0).setPreferredWidth(width*10);
         columnModel.getColumn(1).setPreferredWidth(width*35);
-        columnModel.getColumn(2).setPreferredWidth(width*35);
-        columnModel.getColumn(3).setPreferredWidth(width*10);
+        columnModel.getColumn(2).setPreferredWidth(width*40);
+        columnModel.getColumn(3).setPreferredWidth(width*15);
     }
 }

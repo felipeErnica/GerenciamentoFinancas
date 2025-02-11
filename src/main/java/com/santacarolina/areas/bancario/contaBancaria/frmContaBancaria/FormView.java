@@ -70,7 +70,7 @@ public class FormView implements PropertyChangeListener {
         caminhoExtratosButton = new JButton(new FlatFileChooserNewFolderIcon());
         caminhoExtratosField = new JTextField();
         JLabel caminhoLabel = new JLabel("Caminha da Pasta de Extratos:");
-        apelidoContaTextField.putClientProperty("JTextField.trailingIcon", caminhoExtratosButton);
+        caminhoExtratosField.putClientProperty("JTextField.trailingComponent", caminhoExtratosButton);
         caminhoLabel.setLabelFor(caminhoExtratosField);
 
         JLabel abreviacaoLabel = new JLabel("Abreviação da Conta:");
@@ -82,7 +82,7 @@ public class FormView implements PropertyChangeListener {
         addBanco.setFocusable(false);
 
         centerPane.setLayout(new MigLayout("insets 20",
-                "[][][grow, fill][]",
+                "[right][grow 30, fill][grow 70, fill][]",
                 "[][]20[][][]"
         ));
 
@@ -90,14 +90,14 @@ public class FormView implements PropertyChangeListener {
         centerPane.add(bancoComboBox, "span 2, wmax 400");
         centerPane.add(addBanco, "wrap");
         centerPane.add(caminhoLabel);
-        centerPane.add(caminhoExtratosField, "span");
-        centerPane.add(agenciaLabel, "skip");
+        centerPane.add(caminhoExtratosField, "span, wrap");
+        centerPane.add(agenciaLabel);
         centerPane.add(agenciaTextField, "wrap");
-        centerPane.add(numeroLabel,"skip");
+        centerPane.add(numeroLabel);
         centerPane.add(numeroContaTextField, "wrap");
-        centerPane.add(apelidoLabel, "skip");
+        centerPane.add(apelidoLabel);
         centerPane.add(apelidoContaTextField, "wrap");
-        centerPane.add(abreviacaoLabel, "skip");
+        centerPane.add(abreviacaoLabel);
         centerPane.add(abreviacaoText);
     }
 
