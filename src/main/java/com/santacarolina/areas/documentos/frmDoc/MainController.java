@@ -34,7 +34,10 @@ public class MainController implements Controller {
         try {
             if (!DocValidator.validate(model)) return;
             new DocumentoDAO().save(model.getDocumentoFiscal());
-            MainFrameModel.setCenterPanel(MainFrameModel.getOpener());
+            
+            if (MainFrameModel.getOpener() != null) MainFrameModel.setCenterPanel(MainFrameModel.getOpener());
+            else MainFrameModel.setHomePage();
+
             view.getDialog().dispose();
             if (model.isNewDoc()) DocForm.openNew();
         } catch (FetchFailException | SaveFailException e) {

@@ -144,7 +144,17 @@ public class ConciliacaoController implements Controller {
         model.requeryTables();
     }
 
-    private void outrasButton_onClick() { EventQueue.invokeLater(() -> new OutrosMovimentosForm());   }
+    private void outrasButton_onClick() { 
+        EventQueue.invokeLater(() -> {
+            new OutrosMovimentosForm();
+            try {
+                model.getExtratoTableModel().setList(new ExtratoDAO().findByConciliacao(false));
+            } catch (FetchFailException e) {
+                CustomErrorThrower.throwError(e);
+            }
+        });   
+    }
+
     private void tableSelectionButtons_onClick(String mode) { EventQueue.invokeLater(() -> model.setTableSelection(mode)); }
 
     @Override

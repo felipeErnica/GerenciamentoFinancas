@@ -2,10 +2,8 @@ package com.santacarolina.areas.mainFrame.mainPage;
 
 import java.awt.Color;
 import java.awt.EventQueue;
-import java.lang.reflect.InvocationTargetException;
 
 import javax.swing.JRootPane;
-import javax.swing.SwingWorker;
 
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
@@ -42,7 +40,6 @@ import com.santacarolina.areas.user.profile.passwordConfirmation.ProfilePassword
 import com.santacarolina.interfaces.Controller;
 import com.santacarolina.util.AppIcon;
 import com.santacarolina.util.MenuDecorator;
-import com.santacarolina.util.OptionDialog;
 import com.santacarolina.util.ViewInvoker;
 
 public class MainFrameController implements Controller {

@@ -91,7 +91,8 @@ public class ExtratoController implements MainPaneController<Extrato> {
                 }
 
                 display.dispose();
-            } catch (OFXTransformerException e) {
+                model.setContaBancaria(model.getContaBancaria());
+            } catch (OFXTransformerException | FetchFailException e) {
                 CustomErrorThrower.throwError(e);
             }
         });
@@ -104,6 +105,11 @@ public class ExtratoController implements MainPaneController<Extrato> {
                 return;
             }
             new AddExtratoForm(model.getContaBancaria(), new ArrayList<>());
+            try {
+                model.setContaBancaria(model.getContaBancaria());
+            } catch (FetchFailException e) {
+                CustomErrorThrower.throwError(e);
+            }
         });
     }
 
