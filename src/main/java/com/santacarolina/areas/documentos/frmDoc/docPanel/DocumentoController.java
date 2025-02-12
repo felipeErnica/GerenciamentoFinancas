@@ -41,23 +41,24 @@ public class DocumentoController {
 
         view.getDocPath().addMouseListener((DoubleClickListener) e -> docPath_doubleClick());
         view.getSenderComboBox().addActionListener(e -> senderComboBox_afterUpdate());
-        view.getExpenseButton().addActionListener(e -> expenseButton_onClick());
-        view.getIncomeButton().addActionListener(e -> incomeButton_onClick());
         view.getAddNewContactButton().addActionListener(e -> addNewContactButton_onClick());
         view.getUserFolderComboBox().addActionListener(e -> userFolderComboBox_afterUpdate());
         view.getDocValue().addFocusListener((AfterUpdateListener) e -> docValue_afterUpdate());
         view.getEmissionDate().addFocusListener((AfterUpdateListener) e -> emissionDate_afterUpdate());
         view.getDocTypeComboBox().addActionListener(e -> docTypeComboBox_afterUpdate());
         view.getDocNumber().addFocusListener((AfterUpdateListener) e -> docNumber_afterUpdate());
+        view.getFluxoComboBox().addActionListener(e -> fluxoComboBox_onSelect());
+    }
+
+    private void fluxoComboBox_onSelect() {
+        FluxoCaixa fluxoCaixa = (FluxoCaixa) view.getFluxoComboBox().getSelectedItem();
+        model.setFluxoCaixa(fluxoCaixa);
     }
 
     private void senderComboBox_afterUpdate() {
         Contato contato = (Contato) view.getSenderComboBox().getSelectedItem();
         model.setEmissor(contato);
     }
-
-    private void expenseButton_onClick() { model.setFluxoCaixa(FluxoCaixa.DESPESA); }
-    private void incomeButton_onClick() { model.setFluxoCaixa(FluxoCaixa.RECEITA); }
 
     private void addNewContactButton_onClick() { 
         EventQueue.invokeLater(() -> {

@@ -179,12 +179,12 @@ public class PlanilhaRelatorio {
 
         for (FluxoCaixa fluxo : setFluxo) {
             List<ProdutoDuplicata> listaFluxo = mapaPorFluxo.getOrDefault(fluxo, Collections.emptyList());
-            String nomeFluxo = fluxo == FluxoCaixa.DESPESA ? "DESPESA" : "RECEITA";
+            String nomeFluxo = fluxo.getNome();
             
             Font font = workbook.createFont();
             CellStyle valorStyle = workbook.createCellStyle();
 
-            if (fluxo == FluxoCaixa.RECEITA) {
+            if (fluxo == FluxoCaixa.RECEITA || fluxo == FluxoCaixa.VENDA_PATRIMONIO) {
                 font.setColor(IndexedColors.LIGHT_BLUE.getIndex());
                 valorStyle.cloneStyleFrom(commonStyle);
                 valorStyle.setFont(font);
@@ -270,6 +270,7 @@ public class PlanilhaRelatorio {
 
         CellStyle style = workbook.createCellStyle();
         style.cloneStyleFrom(totalStyle);
+        style.setFillBackgroundColor(IndexedColors.LIGHT_YELLOW.getIndex());
         style.setFont(font);
 
         linha++;

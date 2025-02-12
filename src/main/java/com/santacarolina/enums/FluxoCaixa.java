@@ -4,7 +4,7 @@ public enum FluxoCaixa {
     DESPESA (0, "DESPESA"),
     RECEITA (1, "RECEITA"),
     VENDA_PATRIMONIO (2, "VENDA DE PATRIMÔNIO"),
-    DISTRIBUICAO (3, "DISTRIBUIÇÃO DE LUCROS");
+    DISTRIBUICAO_LUCRO (3, "DISTRIBUIÇÃO DE LUCROS");
 
     private final int fluxoCaixa;
     private final String nome;

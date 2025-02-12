@@ -7,6 +7,9 @@ import com.santacarolina.util.AppIcon;
 import net.miginfocom.swing.MigLayout;
 
 import javax.swing.*;
+
+import org.jdesktop.swingx.autocomplete.AutoCompleteDecorator;
+
 import java.awt.*;
 
 public class FormView {
@@ -29,8 +32,12 @@ public class FormView {
         dialog.setTitle("Selecionar Pasta Contábil");
         dialog.setIconImage(AppIcon.paintIcon(new FlatSVGIcon("icon/pasta_icon.svg")).getImage());
         importNFeButton.setText("Importar NFe's");
+        
         pastaLabel = new JLabel("Selecionar Pasta:");
         pastaContabilComboBox = new JComboBox<>();
+        pastaContabilComboBox.putClientProperty("JTextField.selectAllOnFocusPolicy", "always");
+        AutoCompleteDecorator.decorate(pastaContabilComboBox);
+
         centerPanel = new JPanel(new MigLayout("insets 20","[][grow, fill]"));
         centerPanel.add(pastaLabel);
         centerPanel.add(pastaContabilComboBox);

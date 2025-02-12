@@ -108,7 +108,7 @@ public class DocModel implements ViewUpdater {
         this.fluxoCaixa = fluxoCaixa;
         documentoFiscal.setFluxoCaixa(fluxoCaixa);
         triggerDocValue(docValue);
-        if (fluxoCaixa == FluxoCaixa.DESPESA) {
+        if (fluxoCaixa == FluxoCaixa.DESPESA || fluxoCaixa == FluxoCaixa.DISTRIBUICAO_LUCRO) {
             documentoFiscal.getDuplicataList().forEach(d -> d.setValor(Math.abs(d.getValor())*-1));
             documentoFiscal.getProdutoList().forEach(d -> d.setValorUnit(Math.abs(d.getValorUnit())*-1));
         } else {
@@ -215,8 +215,13 @@ public class DocModel implements ViewUpdater {
     public void triggerDocValue(Double docValue) {
         this.docValue = docValue;
         if (docValue != null) {
-            if (fluxoCaixa == FluxoCaixa.DESPESA) docValue = Math.abs(docValue)*-1;
-            else docValue = Math.abs(docValue);
+
+            if (fluxoCaixa == FluxoCaixa.DESPESA || fluxoCaixa == FluxoCaixa.DISTRIBUICAO_LUCRO)  {
+                docValue = Math.abs(docValue)*-1;
+            } else {
+                docValue = Math.abs(docValue);
+            }
+
             documentoFiscal.setValor(docValue);
             String fieldValue = StringConversor.getCurrency(docValue);
             pf.firePropertyChange(VALOR, fieldValue);
