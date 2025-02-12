@@ -89,12 +89,12 @@ public class PlanilhaRelatorio {
             }
         }
 
-        Cell colunaTotal = linhaMes.createCell(coluna + 1);
+        Cell colunaTotal = linhaMes.createCell(coluna);
         colunaTotal.setCellValue("Total Geral");
         colunaTotal.setCellStyle(style);
 
         PropertyTemplate bordasCabecalho = new PropertyTemplate();
-        bordasCabecalho.drawBorders(new CellRangeAddress(0, 0, 0, mapaColuna.size()), 
+        bordasCabecalho.drawBorders(new CellRangeAddress(0, 0, 0, mapaColuna.size() + 1), 
             BorderStyle.MEDIUM, 
             BorderExtent.OUTSIDE);
         bordasCabecalho.applyBorders(sheet);
@@ -145,7 +145,7 @@ public class PlanilhaRelatorio {
         celulaTotal.setCellStyle(styleTotalGeral);
         preencheValores(listaRelatorio, linhaTotal, totalStyle);
 
-        for (int coluna = 0; coluna <= mapaColuna.size(); coluna++) sheet.autoSizeColumn(coluna);
+        for (int coluna = 0; coluna < mapaColuna.size() + 1; coluna++) sheet.autoSizeColumn(coluna);
 
         PropertyTemplate bordasLinhas = new PropertyTemplate();
         bordasLinhas.drawBorders(new CellRangeAddress(1, linha, 0, mapaColuna.size()),
@@ -265,7 +265,7 @@ public class PlanilhaRelatorio {
             .sum();
 
         Cell colunaTotal = linhaValores.createCell(mapaColuna.size() + 1);
-        colunaTotal.setCellValue(somaClassificacao);
+        colunaTotal.setCellValue(StringConversor.getCurrency(somaClassificacao));
         colunaTotal.setCellStyle(style);
 
     }
