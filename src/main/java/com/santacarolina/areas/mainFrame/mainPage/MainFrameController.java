@@ -123,43 +123,181 @@ public class MainFrameController implements Controller {
         view.paintControlPane();
         view.getSideMenu().changeColors();
         view.getSideMenu().revalidate();
-        
-        if (MainFrameModel.getOpener() != null) MainFrameModel.setCenterPanel(MainFrameModel.getOpener());
-        else MainFrameModel.setHomePage();
-
+        refreshMainPane();
     }
 
     private void homeButton_onClick() { MainFrameModel.setHomePage(); }
-    private void nfeButton_onClick() { EventQueue.invokeLater(ImportNFeForm::open); }
-    private void newDocButton_onClick() { EventQueue.invokeLater(DocForm::openNew); }
+
+    private void refreshMainPane() {
+        if (MainFrameModel.getOpener() != null) MainFrameModel.setCenterPanel(MainFrameModel.getOpener());
+        else MainFrameModel.setHomePage();
+    }
+
+    private void nfeButton_onClick() { 
+        EventQueue.invokeLater(() -> {
+            ImportNFeForm.open();
+            refreshMainPane();
+        }); 
+    }
+
+    private void newDocButton_onClick() { 
+        EventQueue.invokeLater(() -> {
+            DocForm.openNew();
+            refreshMainPane();
+        }); 
+    }
+
     private void docButton_onClick() { EventQueue.invokeLater(() -> MainFrameModel.setCenterPanel(new DocumentosPage())); }
     private void prodButton_onClick() { EventQueue.invokeLater(() -> MainFrameModel.setCenterPanel(new ProdPane())); }
     private void dupPagaButton_onClick() { EventQueue.invokeLater(() -> MainFrameModel.setCenterPanel(new DupPagaPane())); }
     private void dupNaoPagaButton_onClick() { EventQueue.invokeLater(() -> MainFrameModel.setCenterPanel(new DupNaoPagaPane())); }
-    private void relatorioButton_onClick() { EventQueue.invokeLater(RelatorioForm::open); }
 
-    private void manageBancos_onClick() { EventQueue.invokeLater(ManageBancoForm::open); }
-    private void addBanco_onClick() { EventQueue.invokeLater(BancoForm::openNew); }
+    private void relatorioButton_onClick() { 
+        EventQueue.invokeLater(() -> {
+            RelatorioForm.open();
+            refreshMainPane();
+        }); 
+    }
+
+    //----------------------Controles de Informação Bancária
+    
+    private void manageBancos_onClick() {
+        EventQueue.invokeLater(() -> {
+            ManageBancoForm.open();
+            refreshMainPane();
+        }); 
+    }
+
+    private void addBanco_onClick() {
+        EventQueue.invokeLater(() -> {
+            BancoForm.openNew();
+            refreshMainPane();
+        }); 
+    }
+
     private void extratosButton_onClick() { EventQueue.invokeLater(() -> MainFrameModel.setCenterPanel(new ExtratoPane())); }
-    private void manageConciliacao_onClick() { EventQueue.invokeLater(ManageConciliadosForm::open); }
-    private void conciliacaoButton_onClick() { EventQueue.invokeLater(ConciliacaoForm::new); }
-    private void addContaBancaria_onClick() { EventQueue.invokeLater(ContaForm::openNew); }
-    private void manageContaBancaria_onClick() { EventQueue.invokeLater(ManageContaForm::open); }
 
-    private void manageContatoButton_onClick() { EventQueue.invokeLater(ManageContatoForm::new);   }
-    private void addContatoButton_onClick() { EventQueue.invokeLater(ContatoForm::openNew); }
-    private void addDadoButton_onClick() { EventQueue.invokeLater(DadoForm::openNew); }
-    private void manageDadoButton_onClick() { EventQueue.invokeLater(ManageDadoForm::new); }
-    private void manageChavePixButton_onClick() { EventQueue.invokeLater(ManagePixForm::open); }
-    private void addChavePixButton_onClick() { EventQueue.invokeLater(PixForm::openNew); }
+    private void manageConciliacao_onClick() {
+        EventQueue.invokeLater(() -> {
+            ManageConciliadosForm.open();
+            refreshMainPane();
+        }); 
+    }
 
-    private void addPastaButton_onClick() { EventQueue.invokeLater(PastaContabilForm::openNew); }
-    private void managePastaButton_onClick() { EventQueue.invokeLater(ManagePastaForm::open); }
+    private void conciliacaoButton_onClick() {
+        EventQueue.invokeLater(() -> {
+            ConciliacaoForm.open();
+            refreshMainPane();
+        }); 
+    }
 
-    private void addCategoriaButton_onClick() { EventQueue.invokeLater(CategoriaForm::openNew); }
-    private void manageCategoriaButton_onClick() { EventQueue.invokeLater(ManageCategoriaForm::open); }
-    private void addClassificacaoButton_onClick() { EventQueue.invokeLater(ClassificacacaoForm::openNew); }
-    private void manageClassificaoButton_onClick() { EventQueue.invokeLater(ManageClassificacaoForm::open); }
+    private void addContaBancaria_onClick() {
+        EventQueue.invokeLater(() -> {
+            ContaForm.openNew();
+            refreshMainPane();
+        }); 
+    }
+
+    private void manageContaBancaria_onClick() {
+        EventQueue.invokeLater(() -> {
+            ManageContaForm.open();
+            refreshMainPane();
+        }); 
+    }
+
+
+    //----------------------Controles de Contato
+
+    private void manageContatoButton_onClick() {
+        EventQueue.invokeLater(() -> {
+            ManageContatoForm.open();
+            refreshMainPane();
+        });   
+    }
+
+    private void addContatoButton_onClick() {
+        EventQueue.invokeLater(() -> {
+            ContatoForm.openNew();
+            refreshMainPane();
+        }); 
+    }
+
+    private void addDadoButton_onClick() {
+        EventQueue.invokeLater(() -> {
+            DadoForm.openNew();
+            refreshMainPane();
+        }); 
+    }
+
+    private void manageDadoButton_onClick() {
+        EventQueue.invokeLater(() -> {
+            ManageDadoForm.open();
+            refreshMainPane();
+        }); 
+    }
+
+    private void manageChavePixButton_onClick() {
+        EventQueue.invokeLater(() -> {
+            ManagePixForm.open();
+            refreshMainPane();
+        }); 
+    }
+
+    private void addChavePixButton_onClick() {
+        EventQueue.invokeLater(() -> {
+            PixForm.openNew();
+            refreshMainPane();
+        }); 
+    }
+
+
+    //------------------------------------Controles de Pastas
+
+    private void addPastaButton_onClick() {
+        EventQueue.invokeLater(() -> {
+            PastaContabilForm.openNew();
+            refreshMainPane();
+        }); 
+    }
+
+    private void managePastaButton_onClick() {
+        EventQueue.invokeLater(() -> {
+            ManagePastaForm.open();
+            refreshMainPane();
+        }); 
+    }
+
+
+    //------------------------------------Controles de Classificações Contábeis
+
+    private void addCategoriaButton_onClick() {
+        EventQueue.invokeLater(() -> {
+            CategoriaForm.openNew();
+            refreshMainPane();
+        }); 
+    }
+
+    private void manageCategoriaButton_onClick() {
+        EventQueue.invokeLater(() -> {
+            ManageCategoriaForm.open();
+            refreshMainPane();
+        }); 
+    }
+
+    private void addClassificacaoButton_onClick() {
+        EventQueue.invokeLater(() -> {
+            ClassificacacaoForm.openNew();
+            refreshMainPane();
+        }); 
+    }
+
+    private void manageClassificaoButton_onClick() {
+        EventQueue.invokeLater(() -> {
+            ManageClassificacaoForm.open();
+            refreshMainPane();
+        }); 
+    }
+
 
     @Override
     public void showView() { ViewInvoker.showFrame(view.getFrame()); }

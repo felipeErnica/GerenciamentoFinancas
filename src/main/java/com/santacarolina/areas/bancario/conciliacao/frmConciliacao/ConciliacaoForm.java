@@ -5,7 +5,7 @@ import com.santacarolina.util.CustomErrorThrower;
 
 public class ConciliacaoForm {
 
-    public ConciliacaoForm() {
+    public static void open() {
         try {
             ConciliacaoView view = new ConciliacaoView();
             ConciliacaoModel model = new ConciliacaoModel();

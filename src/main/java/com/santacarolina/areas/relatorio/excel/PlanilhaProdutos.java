@@ -99,11 +99,11 @@ public class PlanilhaProdutos {
         Cell valorTotal = row.createCell(10);
 
         data.setCellValue(produtoDuplicata.getDuplicata().getDataVencimento());
-        pasta.setCellValue(produtoDuplicata.getDuplicata().getDocumento().getPasta().getNome());
-        fluxo.setCellValue(produtoDuplicata.getProduto().getClassificacao().getCategoria().getFluxoCaixa().toString());
-        classificacao.setCellValue(produtoDuplicata.getProduto().getClassificacao().getNomeClassificacao());
+        pasta.setCellValue(produtoDuplicata.getNomePasta());
+        fluxo.setCellValue(produtoDuplicata.getProduto().getFluxoCaixa().toString());
+        classificacao.setCellValue(produtoDuplicata.getNomeClassificacao());
         numDup.setCellValue(produtoDuplicata.getDuplicata().getNumDup());
-        emissor.setCellValue(produtoDuplicata.getDuplicata().getDocumento().getEmissor().getNome());
+        emissor.setCellValue(produtoDuplicata.getNomeEmissor());
         descricao.setCellValue(produtoDuplicata.getProduto().getDescricao());
         und.setCellValue(produtoDuplicata.getProduto().getUnd());
         quant.setCellValue(produtoDuplicata.getProduto().getQuantidade());

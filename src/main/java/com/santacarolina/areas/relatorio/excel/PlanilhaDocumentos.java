@@ -111,7 +111,7 @@ public class PlanilhaDocumentos {
         tipoDoc.setCellValue(doc.getTipoDoc().toString());
         numDoc.setCellValue(doc.getNumDoc() != null ? doc.getNumDoc().toString() : null);
         fluxo.setCellValue(doc.getFluxoCaixa().toString());
-        emissor.setCellValue(doc.getEmissor().getNome());
+        emissor.setCellValue(doc.getEmissor() != null ? doc.getEmissor().getNome() : null);
         valor.setCellValue(doc.getValor());
 
         data.setCellStyle(dataStyle);

@@ -1,18 +1,12 @@
 package com.santacarolina.areas.contato.frmManageContato;
 
-import com.formdev.flatlaf.FlatDarkLaf;
 import com.santacarolina.dao.ContatoDAO;
 import com.santacarolina.exceptions.FetchFailException;
 import com.santacarolina.util.CustomErrorThrower;
 
 public class ManageContatoForm  {
 
-    public static void main(String[] args) {
-        FlatDarkLaf.setup();
-        new ManageContatoForm();
-    }
-
-    public ManageContatoForm() {
+    public static void open() {
         try {
             ManageContatoView view = new ManageContatoView();
             ContatoTableModel model = new ContatoTableModel(new ContatoDAO().findAll());
