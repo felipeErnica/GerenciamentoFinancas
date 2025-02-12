@@ -150,7 +150,7 @@ public class PlanilhaRelatorio {
         celulaTotal.setCellStyle(styleTotalGeral);
         preencheValores(listaRelatorio, linhaTotal, totalStyle);
 
-        for (int coluna = 0; coluna < mapaColuna.size() + 1; coluna++) sheet.autoSizeColumn(coluna);
+        for (int coluna = 0; coluna <= mapaColuna.size() + 1; coluna++) sheet.autoSizeColumn(coluna);
 
         PropertyTemplate bordasLinhas = new PropertyTemplate();
         bordasLinhas.drawBorders(new CellRangeAddress(1, linha, 0, mapaColuna.size() + 1),
