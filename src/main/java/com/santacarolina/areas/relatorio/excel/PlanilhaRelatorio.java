@@ -271,6 +271,7 @@ public class PlanilhaRelatorio {
         CellStyle style = workbook.createCellStyle();
         style.cloneStyleFrom(totalStyle);
         style.setFillBackgroundColor(IndexedColors.LIGHT_YELLOW.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
         style.setFont(font);
 
         linha++;
