@@ -154,6 +154,7 @@ public class FilterModel implements ViewUpdater {
         pf.firePropertyChange(TIPO, tipoMercadoria);
         pf.firePropertyChange(DESCRICAO, descricao);
         pf.firePropertyChange(PASTA, pastaContabil);
+        setFilters();
     }
     
 }

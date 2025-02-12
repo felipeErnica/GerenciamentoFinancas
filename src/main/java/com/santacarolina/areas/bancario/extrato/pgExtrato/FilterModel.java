@@ -20,8 +20,8 @@ public class FilterModel implements ViewUpdater {
     public static final String DATA_FIM = "dataFim";
     public static final String DATA_INICIO = "dataInicio";
 
-    private static LocalDate dataInicio;
-    private static LocalDate dataFim;
+    private LocalDate dataInicio;
+    private LocalDate dataFim;
 
     private PropertyFirer pf;
     private List<Extrato> filteredList;
@@ -37,30 +37,30 @@ public class FilterModel implements ViewUpdater {
     public void setData() {
         filteredList = new ArrayList<>(tableModel.getList());
         if (!filteredList.isEmpty()) {
-            if (dataInicio == null) dataInicio = filteredList.getLast().getDataTransacao();
-            if (dataFim == null) dataFim = filteredList.getFirst().getDataTransacao();
+            dataInicio = filteredList.getLast().getDataTransacao();
+            dataFim = filteredList.getFirst().getDataTransacao();
         } 
         fireInitialChanges();
     }
 
     public void setDataInicio(String dataInicio) {
         try {
-            FilterModel.dataInicio = StringConversor.transformDate(dataInicio);
+            this.dataInicio = StringConversor.transformDate(dataInicio);
         } catch (DateTimeException e) {
-            FilterModel.dataInicio = null;
+            this.dataInicio = null;
         }
         setFilters();
-        pf.firePropertyChange(DATA_INICIO, FilterModel.dataInicio);
+        pf.firePropertyChange(DATA_INICIO, this.dataInicio);
     }
 
     public void setDataFim(String dataFim) {
         try {
-            FilterModel.dataFim = StringConversor.transformDate(dataFim);
+            this.dataFim = StringConversor.transformDate(dataFim);
         } catch (DateTimeException e) {
-            FilterModel.dataFim = null;
+            this.dataFim = null;
         }
         setFilters();
-        pf.firePropertyChange(DATA_FIM, FilterModel.dataFim);
+        pf.firePropertyChange(DATA_FIM, this.dataFim);
     }
 
     public void setFilters() {
