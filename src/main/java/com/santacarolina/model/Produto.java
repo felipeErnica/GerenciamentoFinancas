@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.santacarolina.dao.ClassificacaoDAO;
 import com.santacarolina.dao.DocumentoDAO;
+import com.santacarolina.enums.FluxoCaixa;
 import com.santacarolina.exceptions.FetchFailException;
 
 
@@ -75,6 +76,12 @@ public class Produto implements Comparable<Produto> {
 
     @Override
     public int compareTo(Produto o) { return Long.compare(o.classificacaoId, this.classificacaoId); }
+
+    public FluxoCaixa getFluxoCaixa() {
+        if (classificacao == null) return null;
+        if (classificacao.getCategoria() == null) return null;
+        return classificacao.getCategoria().getFluxoCaixa();
+    }
 
 }
 

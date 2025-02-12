@@ -124,6 +124,11 @@ public class HomePageModel implements ViewUpdater {
     //Método privado para construir os vetores de dados nos gráficos. Filtra a lista de acordo com as váriaveis definidas e retorna a lista
     //de vetores apropriada
     private static void buildGraphs() {
+        
+        filteredList = filteredList.stream()
+            .filter(p -> p.getProduto().getFluxoCaixa() == FluxoCaixa.DESPESA || p.getProduto().getFluxoCaixa() == FluxoCaixa.RECEITA)
+            .toList();
+
         if (pastaContabil != null) filterPasta();
         if (dataInicio != null) filterInicio();
         if (dataFim != null) filterFim();
@@ -163,8 +168,11 @@ public class HomePageModel implements ViewUpdater {
 
     private static void buildResultingLine() {
         filteredList.forEach(p -> {
-            if (p.getProduto().getDocumento().getFluxoCaixa() == FluxoCaixa.RECEITA) p.getProduto().setValorUnit(Math.abs(p.getProduto().getValorUnit()));
-            else p.getProduto().setValorUnit(Math.abs(p.getProduto().getValorUnit())*-1);
+            if (p.getProduto().getFluxoCaixa() == FluxoCaixa.RECEITA) {
+                p.getProduto().setValorUnit(Math.abs(p.getProduto().getValorUnit()));
+            } else {
+                p.getProduto().setValorUnit(Math.abs(p.getProduto().getValorUnit())*-1); 
+            }
         });
         resultadosSerie = buildExpenseIncomeSerie(filteredList, "RESULTADOS"); 
     }
@@ -174,7 +182,7 @@ public class HomePageModel implements ViewUpdater {
 
         Map<String, List<Produto>> map = filteredList.stream()
             .map(pd -> pd.getProduto())
-            .filter(p -> p.getClassificacao().getCategoria().getFluxoCaixa() == FluxoCaixa.DESPESA)
+            .filter(p -> p.getFluxoCaixa() == FluxoCaixa.DESPESA)
             .collect(Collectors.groupingBy(p -> p.getClassificacao().getNomeClassificacao()));
 
         //Soma toda as entradas de uma mesma classificacao e adiciona a uma lista que mapeia a classificacao a um valor.
@@ -214,7 +222,7 @@ public class HomePageModel implements ViewUpdater {
 
         //Cria a séria RECEITAS, mapeia os valores a uma data.
         List<ProdutoDuplicata> incomeList = filteredList.stream()
-            .filter(p -> p.getProduto().getDocumento().getFluxoCaixa() == FluxoCaixa.RECEITA)
+            .filter(p -> p.getProduto().getFluxoCaixa() == FluxoCaixa.RECEITA)
             .toList();
         
         ExpenseIncomeSerie incomeSerie = buildExpenseIncomeSerie(incomeList, "RECEITA");
@@ -229,7 +237,7 @@ public class HomePageModel implements ViewUpdater {
 
         //Cria a séria DESPESAS, mapeia os valores a uma data.
         List<ProdutoDuplicata> expenseList = filteredList.stream()
-            .filter(p -> p.getProduto().getDocumento().getFluxoCaixa() == FluxoCaixa.DESPESA)
+            .filter(p -> p.getProduto().getFluxoCaixa() == FluxoCaixa.DESPESA)
             .collect(Collectors.toList());
         
         expenseList.forEach(d -> d.getProduto().setValorUnit(Math.abs(d.getProduto().getValorUnit())));
