@@ -33,7 +33,8 @@ public class DupPagaRenderer implements TableCellRenderer {
     @Override
     public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
         JLabel c = (JLabel) cellRenderer.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-        Duplicata dup = model.getObject(row);
+        int modelrow = table.convertRowIndexToModel(row);
+        Duplicata dup = model.getObject(modelrow);
         if (dup.getValor() > 0) {
             c.setForeground(INCOME_BLUE);
             c.setFont(boldFont);
