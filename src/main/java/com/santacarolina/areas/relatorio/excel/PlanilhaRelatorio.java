@@ -61,6 +61,7 @@ public class PlanilhaRelatorio {
 
         Row linhaMes = sheet.createRow(0);
         linhaMes.setHeight((short) 600);
+
         Map<Integer, List<ProdutoDuplicata>> mapaPorAno = listaRelatorio.stream()
             .collect(Collectors.groupingBy(prodDup -> prodDup.getDuplicata().getDataVencimento().getYear()));
 
@@ -87,6 +88,10 @@ public class PlanilhaRelatorio {
                 coluna++;
             }
         }
+
+        Cell colunaTotal = linhaMes.createCell(coluna + 1);
+        colunaTotal.setCellValue("Total Geral");
+        colunaTotal.setCellStyle(style);
 
         PropertyTemplate bordasCabecalho = new PropertyTemplate();
         bordasCabecalho.drawBorders(new CellRangeAddress(0, 0, 0, mapaColuna.size()), 
@@ -124,7 +129,7 @@ public class PlanilhaRelatorio {
 
             linha++;
             criaLinhasFluxo(listaPasta);
-            criaLinhaTotal(listaPasta, pasta);
+            criaLinhaTotalPasta(listaPasta, pasta);
         }
 
         Font fontTotal = workbook.createFont();
@@ -206,7 +211,7 @@ public class PlanilhaRelatorio {
 
             linha++;
             criarLinhasClassificacao(listaFluxo, valorStyle);
-            criaLinhaTotal(listaFluxo, nomeFluxo);
+            criaLinhaTotalFluxo(listaFluxo, nomeFluxo);
 
        }
 
@@ -255,16 +260,19 @@ public class PlanilhaRelatorio {
             cell.setCellStyle(style);
         }
 
+        double somaClassificacao = listaValores.stream()
+            .mapToDouble(prodDup -> prodDup.getDuplicata().getValor())
+            .sum();
+
+        Cell colunaTotal = linhaValores.createCell(mapaColuna.size() + 1);
+        colunaTotal.setCellValue(somaClassificacao);
+        colunaTotal.setCellStyle(style);
+
     }
 
-    private static void criaLinhaTotal(List<ProdutoDuplicata> listaValores, String nome) {
+    private static void criaLinhaTotalFluxo(List<ProdutoDuplicata> listaValores, String nome) {
 
-        //Pinta linha em branco
-        Row linhaBranco = sheet.createRow(linha);
-        for (int i = 0; i < mapaColuna.size(); i++) {
-            Cell cellBranco = linhaBranco.createCell(i);
-            cellBranco.setCellStyle(totalStyle);
-        }
+        criaLinhaBranco();
 
         Font font = workbook.createFont();
         font.setBold(true);
@@ -275,13 +283,48 @@ public class PlanilhaRelatorio {
         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
         style.setFont(font);
 
+        String totalName = "Total - " + nome;
+
+        Row linhaTotal = sheet.createRow(linha);
+        Cell celulaTotal = linhaTotal.createCell(0);
+        celulaTotal.setCellValue(StringUtils.leftPad(totalName, totalName.length() + 8));
+        celulaTotal.setCellStyle(style);
+
+        preencheValores(listaValores, linhaTotal, style);
         linha++;
+    }
+
+    private static void criaLinhaTotalPasta(List<ProdutoDuplicata> listaValores, String nome) {
+
+        criaLinhaBranco();
+
+        Font font = workbook.createFont();
+        font.setBold(true);
+
+        CellStyle style = workbook.createCellStyle();
+        style.cloneStyleFrom(totalStyle);
+        style.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+        style.setFont(font);
+
         Row linhaTotal = sheet.createRow(linha);
         Cell celulaTotal = linhaTotal.createCell(0);
         celulaTotal.setCellValue("Total - " + nome);
         celulaTotal.setCellStyle(style);
 
         preencheValores(listaValores, linhaTotal, style);
+        linha++;
+    }
+
+    private static void criaLinhaBranco() {
+        
+        //Pinta linha em branco
+        Row linhaBranco = sheet.createRow(linha);
+        for (int i = 0; i < mapaColuna.size(); i++) {
+            Cell cellBranco = linhaBranco.createCell(i);
+            cellBranco.setCellStyle(totalStyle);
+        }
+
         linha++;
     }
 }
