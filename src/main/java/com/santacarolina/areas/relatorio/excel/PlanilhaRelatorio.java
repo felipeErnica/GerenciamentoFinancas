@@ -127,7 +127,7 @@ public class PlanilhaRelatorio {
             cellPasta.setCellValue(pasta);
             cellPasta.setCellStyle(style);
 
-            for (int coluna = 1; coluna <= mapaColuna.size(); coluna++) {
+            for (int coluna = 1; coluna <= mapaColuna.size() + 1; coluna++) {
                 Cell celulaPintada = linhaPasta.createCell(coluna);
                 celulaPintada.setCellStyle(style);
             }
@@ -212,7 +212,7 @@ public class PlanilhaRelatorio {
             cellFluxo.setCellValue(StringUtils.leftPad(nomeFluxo, nomeFluxo.length() + 8));
             cellFluxo.setCellStyle(style);
 
-            for (int coluna = 1; coluna <= mapaColuna.size(); coluna++) {
+            for (int coluna = 1; coluna <= mapaColuna.size() + 1; coluna++) {
                 Cell celulaColorida = linhaFluxo.createCell(coluna);
                 celulaColorida.setCellStyle(style);
             } 
@@ -279,9 +279,6 @@ public class PlanilhaRelatorio {
     }
 
     private static void criaLinhaTotalFluxo(List<ProdutoDuplicata> listaValores, String nome) {
-
-        criaLinhaBranco();
-
         Font font = workbook.createFont();
         font.setBold(true);
 
@@ -300,6 +297,9 @@ public class PlanilhaRelatorio {
 
         preencheValores(listaValores, linhaTotal, style);
         linha++;
+
+        criaLinhaBranco();
+
     }
 
     private static void criaLinhaTotalPasta(List<ProdutoDuplicata> listaValores, String nome) {
