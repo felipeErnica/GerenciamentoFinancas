@@ -107,10 +107,10 @@ public class PlanilhaDocumentos {
         Cell valor = row.createCell(6);
 
         data.setCellValue(doc.getDataEmissao());
-        pasta.setCellValue(doc.getPasta().getNome());
-        tipoDoc.setCellValue(doc.getTipoDoc().toString());
+        pasta.setCellValue(doc.getPasta() != null ? doc.getPasta().getNome() : null);
+        tipoDoc.setCellValue(doc.getTipoDoc() != null ? doc.getTipoDoc().toString() : null);
         numDoc.setCellValue(doc.getNumDoc() != null ? doc.getNumDoc().toString() : null);
-        fluxo.setCellValue(doc.getFluxoCaixa().toString());
+        fluxo.setCellValue(doc.getFluxoCaixa() != null ? doc.getFluxoCaixa().toString() : null);
         emissor.setCellValue(doc.getEmissor() != null ? doc.getEmissor().getNome() : null);
         valor.setCellValue(doc.getValor());
 

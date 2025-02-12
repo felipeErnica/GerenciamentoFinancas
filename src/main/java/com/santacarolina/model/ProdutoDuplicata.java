@@ -1,5 +1,7 @@
 package com.santacarolina.model;
 
+import com.santacarolina.enums.FluxoCaixa;
+
 /**
  * ProdutoDuplicata
  */
@@ -34,5 +36,7 @@ public class ProdutoDuplicata {
         if (produto.getDocumento().getEmissor() == null) return null;
         return produto.getDocumento().getEmissor().getNome();
     }
+
+    public FluxoCaixa getFluxoCaixa() { return produto.getFluxoCaixa(); }
 
 }

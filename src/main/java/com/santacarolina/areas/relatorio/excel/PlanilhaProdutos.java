@@ -100,7 +100,7 @@ public class PlanilhaProdutos {
 
         data.setCellValue(produtoDuplicata.getDuplicata().getDataVencimento());
         pasta.setCellValue(produtoDuplicata.getNomePasta());
-        fluxo.setCellValue(produtoDuplicata.getProduto().getFluxoCaixa().toString());
+        fluxo.setCellValue(produtoDuplicata.getFluxoCaixa() != null ? produtoDuplicata.getFluxoCaixa().toString() : null);
         classificacao.setCellValue(produtoDuplicata.getNomeClassificacao());
         numDup.setCellValue(produtoDuplicata.getDuplicata().getNumDup());
         emissor.setCellValue(produtoDuplicata.getNomeEmissor());

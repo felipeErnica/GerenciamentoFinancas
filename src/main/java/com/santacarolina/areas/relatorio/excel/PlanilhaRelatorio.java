@@ -63,6 +63,7 @@ public class PlanilhaRelatorio {
         linhaMes.setHeight((short) 600);
 
         Map<Integer, List<ProdutoDuplicata>> mapaPorAno = listaRelatorio.stream()
+            .filter(prodDup -> prodDup.getDuplicata().getDataVencimento() != null)
             .collect(Collectors.groupingBy(prodDup -> prodDup.getDuplicata().getDataVencimento().getYear()));
 
         Font font = workbook.createFont();
@@ -227,7 +228,8 @@ public class PlanilhaRelatorio {
 
     private static void criarLinhasClassificacao(List<ProdutoDuplicata> listaFluxo, CellStyle valorStyle) {
         Map<String, List<ProdutoDuplicata>> mapaPorClassificacao = listaFluxo.stream()
-            .collect(Collectors.groupingBy(prod -> prod.getProduto().getClassificacao().getNomeClassificacao()));
+            .filter(prod -> !StringUtils.isBlank(prod.getNomeClassificacao()))
+            .collect(Collectors.groupingBy(prod -> prod.getNomeClassificacao()));
 
         for (String classificacao : mapaPorClassificacao.keySet()) {
             Row linhaClassificacao = sheet.createRow(linha);
@@ -241,6 +243,7 @@ public class PlanilhaRelatorio {
 
     private static void preencheValores(List<ProdutoDuplicata> listaValores, Row linhaValores, CellStyle style) {
         Map<Integer,List<ProdutoDuplicata>> mapaAno = listaValores.stream()
+            .filter(prodDup -> prodDup.getDuplicata().getDataVencimento() != null)
             .collect(Collectors.groupingBy(prodDup -> prodDup.getDuplicata().getDataVencimento().getYear()));
 
         for (int ano : mapaAno.keySet()) {
