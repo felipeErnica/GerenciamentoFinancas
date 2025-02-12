@@ -245,6 +245,7 @@ public class PlanilhaRelatorio {
                 int colunaClassificacao = mapaColuna.get(nomeColuna);
                 Cell cellValor = linhaValores.createCell(colunaClassificacao);
                 cellValor.setCellValue(StringConversor.getCurrency(somaMes));
+                cellValor.setCellStyle(style);
             }
         }
         
@@ -278,7 +279,7 @@ public class PlanilhaRelatorio {
         Row linhaTotal = sheet.createRow(linha);
         Cell celulaTotal = linhaTotal.createCell(0);
         celulaTotal.setCellValue("Total - " + nome);
-        celulaTotal.setCellStyle(style);
+
         preencheValores(listaValores, linhaTotal, totalStyle);
         linha++;
     }
