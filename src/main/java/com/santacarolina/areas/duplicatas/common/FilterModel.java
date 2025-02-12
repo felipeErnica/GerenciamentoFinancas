@@ -23,12 +23,15 @@ public class FilterModel implements ViewUpdater {
 
     public static final String DATA_FIM = "dataFim";
     public static final String DATA_INICIO = "dataInicio";
+    public static final String EMISSOR = "emissor";
+    public static final String TIPO_PAGAMENTO = "tipoPagamento";
+    public static final String CONTA = "contaBancaria";
 
-    private String emissor; 
-    private TipoPagamento tipoPagamento;
-    private ContaBancaria contaBancaria;
-    private LocalDate dataInicio;
-    private LocalDate dataFim;
+    private static String emissor; 
+    private static TipoPagamento tipoPagamento;
+    private static ContaBancaria contaBancaria;
+    private static LocalDate dataInicio;
+    private static LocalDate dataFim;
 
     private PropertyFirer pf;
     private List<Duplicata> filteredList;
@@ -53,43 +56,43 @@ public class FilterModel implements ViewUpdater {
     }
 
     public void setEmissor(String emissor) {
-        this.emissor = emissor;
+        FilterModel.emissor = emissor;
         setFilters();
     }
 
     public void setTipoPagamento(TipoPagamento tipoPagamento) {
-        this.tipoPagamento = tipoPagamento;
+        FilterModel.tipoPagamento = tipoPagamento;
         setFilters();
     }
 
     public void setContaBancaria(ContaBancaria contaBancaria) {
-        this.contaBancaria = contaBancaria;
+        FilterModel.contaBancaria = contaBancaria;
         setFilters();
     }
 
     public void setDataInicio(String dataInicio) {
         if (isUpdating) return;
         try {
-            this.dataInicio = StringConversor.transformDate(dataInicio);
+            FilterModel.dataInicio = StringConversor.transformDate(dataInicio);
         } catch (DateTimeException e) {
-            this.dataInicio = null;
+            FilterModel.dataInicio = null;
         }
         isUpdating = true;
         setFilters();
-        pf.firePropertyChange(DATA_INICIO, this.dataInicio);
+        pf.firePropertyChange(DATA_INICIO, FilterModel.dataInicio);
         isUpdating = false;
     }
 
     public void setDataFim(String dataFim) {
         if (isUpdating) return;
         try {
-            this.dataFim = StringConversor.transformDate(dataFim);
+            FilterModel.dataFim = StringConversor.transformDate(dataFim);
         } catch (DateTimeException e) {
-            this.dataFim = null;
+            FilterModel.dataFim = null;
         }
         isUpdating = true;
         setFilters();
-        pf.firePropertyChange(DATA_FIM, this.dataFim);
+        pf.firePropertyChange(DATA_FIM, FilterModel.dataFim);
         isUpdating = false;
     }
 
@@ -149,6 +152,10 @@ public class FilterModel implements ViewUpdater {
     public void fireInitialChanges() {
         pf.firePropertyChange(DATA_FIM, dataFim);
         pf.firePropertyChange(DATA_INICIO, dataInicio);
+        pf.firePropertyChange(EMISSOR, emissor);
+        pf.firePropertyChange(CONTA, contaBancaria);
+        pf.firePropertyChange(TIPO_PAGAMENTO, tipoPagamento);
+        setFilters();
     }
 
 }

@@ -20,8 +20,8 @@ public class FilterModel implements ViewUpdater {
     public static final String DATA_FIM = "dataFim";
     public static final String DATA_INICIO = "dataInicio";
 
-    private LocalDate dataInicio;
-    private LocalDate dataFim;
+    private static LocalDate dataInicio;
+    private static LocalDate dataFim;
 
     private PropertyFirer pf;
     private List<Extrato> filteredList;
@@ -37,33 +37,30 @@ public class FilterModel implements ViewUpdater {
     public void setData() {
         filteredList = new ArrayList<>(tableModel.getList());
         if (!filteredList.isEmpty()) {
-            dataInicio = filteredList.getLast().getDataTransacao();
-            dataFim = filteredList.getFirst().getDataTransacao();
-        } else {
-            dataFim = null;
-            dataInicio = null;
-        }
+            if (dataInicio == null) dataInicio = filteredList.getLast().getDataTransacao();
+            if (dataFim == null) dataFim = filteredList.getFirst().getDataTransacao();
+        } 
         fireInitialChanges();
     }
 
     public void setDataInicio(String dataInicio) {
         try {
-            this.dataInicio = StringConversor.transformDate(dataInicio);
+            FilterModel.dataInicio = StringConversor.transformDate(dataInicio);
         } catch (DateTimeException e) {
-            this.dataInicio = null;
+            FilterModel.dataInicio = null;
         }
         setFilters();
-        pf.firePropertyChange(DATA_INICIO, this.dataInicio);
+        pf.firePropertyChange(DATA_INICIO, FilterModel.dataInicio);
     }
 
     public void setDataFim(String dataFim) {
         try {
-            this.dataFim = StringConversor.transformDate(dataFim);
+            FilterModel.dataFim = StringConversor.transformDate(dataFim);
         } catch (DateTimeException e) {
-            this.dataFim = null;
+            FilterModel.dataFim = null;
         }
         setFilters();
-        pf.firePropertyChange(DATA_FIM, this.dataFim);
+        pf.firePropertyChange(DATA_FIM, FilterModel.dataFim);
     }
 
     public void setFilters() {

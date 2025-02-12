@@ -22,13 +22,17 @@ public class FilterModel implements ViewUpdater {
 
     public static final String DATA_INICIO = "dataInicio";
     public static final String DATA_FIM = "dataFim";
+    public static final String EMISSOR = "emissor";
+    public static final String DESCRICAO = "descricao";
+    public static final String TIPO = "tipoMercadoria";
+    public static final String PASTA = "pastaContabil";
 
-    private String emissor;
-    private String descricao;
-    private String tipoMercadoria;
-    private PastaContabil pastaContabil;
-    private LocalDate dataInicio;
-    private LocalDate dataFim;
+    private static String emissor;
+    private static String descricao;
+    private static String tipoMercadoria;
+    private static PastaContabil pastaContabil;
+    private static LocalDate dataInicio;
+    private static LocalDate dataFim;
 
     private PropertyFirer pf;
     private ProdTableModel tableModel;
@@ -41,43 +45,43 @@ public class FilterModel implements ViewUpdater {
     }
 
     public void setEmissor(String emissor) {
-        this.emissor = emissor;
+        FilterModel.emissor = emissor;
         setFilters();
     }
 
     public void setDescricao(String descricao) {
-        this.descricao = descricao;
+        FilterModel.descricao = descricao;
         setFilters();
     }
 
     public void setTipoMercadoria(String tipoMercadoria) {
-        this.tipoMercadoria = tipoMercadoria;
+        FilterModel.tipoMercadoria = tipoMercadoria;
         setFilters();
     }
 
     public void setPastaContabil(PastaContabil pastaContabil) {
-        this.pastaContabil = pastaContabil;
+        FilterModel.pastaContabil = pastaContabil;
         setFilters();
     }
 
     public void setDataInicio(String dataInicio) {
         try {
-            this.dataInicio = StringConversor.transformDate(dataInicio);
+            FilterModel.dataInicio = StringConversor.transformDate(dataInicio);
         } catch (DateTimeException e) {
-            this.dataInicio = null;
+            FilterModel.dataInicio = null;
         }
         setFilters();
-        pf.firePropertyChange(DATA_INICIO, this.dataInicio);
+        pf.firePropertyChange(DATA_INICIO, FilterModel.dataInicio);
     }
 
     public void setDataFim(String dataFim) {
         try {
-            this.dataFim = StringConversor.transformDate(dataFim);
+            FilterModel.dataFim = StringConversor.transformDate(dataFim);
         } catch (DateTimeException e) {
-            this.dataFim = null;
+            FilterModel.dataFim = null;
         }
         setFilters();
-        pf.firePropertyChange(DATA_FIM, this.dataFim);
+        pf.firePropertyChange(DATA_FIM, FilterModel.dataFim);
     }
 
     public void setFilters() {
@@ -146,6 +150,10 @@ public class FilterModel implements ViewUpdater {
     public void fireInitialChanges() {
         pf.firePropertyChange(DATA_FIM, dataFim);
         pf.firePropertyChange(DATA_INICIO, dataInicio);
+        pf.firePropertyChange(EMISSOR, emissor);
+        pf.firePropertyChange(TIPO, tipoMercadoria);
+        pf.firePropertyChange(DESCRICAO, descricao);
+        pf.firePropertyChange(PASTA, pastaContabil);
     }
     
 }

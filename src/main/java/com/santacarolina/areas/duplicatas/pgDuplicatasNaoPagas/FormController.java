@@ -5,9 +5,7 @@ import java.awt.Point;
 import java.awt.event.MouseEvent;
 import java.util.List;
 
-import javax.swing.RowSorter;
 import javax.swing.table.TableColumnModel;
-import javax.swing.table.TableModel;
 
 import com.santacarolina.areas.documentos.frmDoc.DocForm;
 import com.santacarolina.areas.duplicatas.common.DupTableModel;
@@ -25,16 +23,13 @@ import com.santacarolina.util.FileManager;
 
 public class FormController implements MainPaneController<Duplicata> {
 
-    private MainPaneControllerImpl<Duplicata> controller;
     private DupView view;
     private DupTableModel model;
-    private RowSorter<TableModel> sorter;
 
     public FormController(DupView view, DupTableModel model) {
-        controller = new MainPaneControllerImpl<>(view, model, this);
+        new MainPaneControllerImpl<>(view, model, this);
         this.view = view;
         this.model = model;
-        this.sorter = controller.getSorter();
         new FilterController(view.getFilterView(), model.getFilterModel());
         initComponents();
     }
@@ -59,9 +54,11 @@ public class FormController implements MainPaneController<Duplicata> {
             int column = view.getTable().columnAtPoint(point);
             int columnModel = view.getTable().convertColumnIndexToModel(column);
             Duplicata dup = model.getObject(rowModel);
-            
-            if (columnModel == 2 && dup.getTipoPagamento() == TipoPagamento.BOLETO) FileManager.openFile(dup.getBoletoCaminho());
-            else DocForm.open(dup.getDocumento());
+
+            if (columnModel == 2 && dup.getTipoPagamento() == TipoPagamento.BOLETO)
+                FileManager.openFile(dup.getBoletoCaminho());
+            else
+                DocForm.open(dup.getDocumento());
 
         });
     }

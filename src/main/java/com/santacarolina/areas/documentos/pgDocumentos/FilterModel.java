@@ -23,13 +23,17 @@ public class FilterModel implements ViewUpdater {
 
     public static final String DATA_FIM = "dataFim";
     public static final String DATA_INICIO = "dataInicio";
+    public static final String EMISSOR = "emissor";
+    public static final String NUM_DOC = "numDoc";
+    public static final String PASTA = "pastaContabil";
+    public static final String TIPO_DOC = "tipoDoc";
 
-    private String emissor;
-    private String numDoc;
-    private PastaContabil pastaContabil;
-    private TipoDoc tipoDoc;
-    private LocalDate dataFim;
-    private LocalDate dataInicio;
+    private static String emissor;
+    private static String numDoc;
+    private static PastaContabil pastaContabil;
+    private static TipoDoc tipoDoc;
+    private static LocalDate dataFim;
+    private static LocalDate dataInicio;
 
     private List<DocumentoFiscal> filteredList;
     private DocTableModel tableModel;
@@ -39,50 +43,50 @@ public class FilterModel implements ViewUpdater {
         this.tableModel = tableModel;
         filteredList = new ArrayList<>(tableModel.getList());
         if (!filteredList.isEmpty()) {
-            dataInicio = filteredList.getLast().getDataEmissao();
-            dataFim = filteredList.getFirst().getDataEmissao();
+            if (dataInicio == null) dataInicio = filteredList.getLast().getDataEmissao();
+            if (dataFim == null) dataFim = filteredList.getFirst().getDataEmissao();
         }
         pf = new PropertyFirer(this);
     }
 
     public void setEmissor(String emissor) {
-        this.emissor = emissor;
+        FilterModel.emissor = emissor;
         setFilters();
     }
 
     public void setNumDoc(String numDoc) {
-        this.numDoc = numDoc;
+        FilterModel.numDoc = numDoc;
         setFilters();
     }
 
     public void setPastaContabil(PastaContabil pastaContabil) {
-        this.pastaContabil = pastaContabil;
+        FilterModel.pastaContabil = pastaContabil;
         setFilters();
     }
 
     public void setTipoDoc(TipoDoc tipoDoc) {
-        this.tipoDoc = tipoDoc;
+        FilterModel.tipoDoc = tipoDoc;
         setFilters();
     }
 
     public void setDataFim(String dataFim) {
         try {
-            this.dataFim = StringConversor.transformDate(dataFim);
+            FilterModel.dataFim = StringConversor.transformDate(dataFim);
         } catch (DateTimeException e) {
-            this.dataFim = null;
+            FilterModel.dataFim = null;
         }
         setFilters();
-        pf.firePropertyChange(DATA_FIM, this.dataFim);
+        pf.firePropertyChange(DATA_FIM, FilterModel.dataFim);
     }
 
     public void setDataInicio(String dataInicio) {
         try {
-            this.dataInicio = StringConversor.transformDate(dataInicio);
+            FilterModel.dataInicio = StringConversor.transformDate(dataInicio);
         } catch (DateTimeException e) {
-            this.dataInicio = null;
+            FilterModel.dataInicio = null;
         }
         setFilters();
-        pf.firePropertyChange(DATA_INICIO, this.dataInicio)
+        pf.firePropertyChange(DATA_INICIO, FilterModel.dataInicio)
         ;
     }
 
@@ -146,6 +150,11 @@ public class FilterModel implements ViewUpdater {
     public void fireInitialChanges() {
         pf.firePropertyChange(DATA_FIM, dataFim);
         pf.firePropertyChange(DATA_INICIO, dataInicio);
+        pf.firePropertyChange(EMISSOR, emissor);
+        pf.firePropertyChange(NUM_DOC, numDoc);
+        pf.firePropertyChange(TIPO_DOC, tipoDoc);
+        pf.firePropertyChange(PASTA, pastaContabil);
+        setFilters();
     }
 
 }

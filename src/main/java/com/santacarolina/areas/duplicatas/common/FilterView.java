@@ -95,6 +95,15 @@ public class FilterView implements PropertyChangeListener {
                 if (date == null) dataFim.setText(null);
                 else dataFim.setText(date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
             }
+            case FilterModel.EMISSOR -> emissorField.setText((String) evt.getNewValue());
+            case FilterModel.TIPO_PAGAMENTO -> {
+                TipoPagamento tipoPagamento = (TipoPagamento) evt.getNewValue();
+                tipoPagamentoField.setSelectedItem(tipoPagamento);
+            }
+            case FilterModel.CONTA -> {
+                ContaBancaria contaBancaria = (ContaBancaria) evt.getNewValue();
+                contaField.setSelectedItem(contaBancaria);
+            }
         }
     }
 

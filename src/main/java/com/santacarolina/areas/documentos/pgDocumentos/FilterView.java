@@ -100,6 +100,16 @@ public class FilterView implements PropertyChangeListener {
                 LocalDate date = (LocalDate) evt.getNewValue();
                 if(date != null) dataFinalField.setText(date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
             }
+            case FilterModel.NUM_DOC -> numDocField.setText((String) evt.getNewValue());
+            case FilterModel.PASTA -> {
+                PastaContabil pasta = (PastaContabil) evt.getNewValue();
+                pastaField.setSelectedItem(pasta);
+            }
+            case FilterModel.TIPO_DOC -> {
+                TipoDoc tipoDoc = (TipoDoc) evt.getNewValue();
+                tipoDocField.setSelectedItem(tipoDoc);
+            }
+            case FilterModel.EMISSOR -> emissorField.setText((String) evt.getNewValue());
         }
     }
 

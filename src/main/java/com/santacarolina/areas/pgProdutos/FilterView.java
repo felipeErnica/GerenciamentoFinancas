@@ -15,6 +15,7 @@ import org.jdesktop.swingx.autocomplete.AutoCompleteDecorator;
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.icons.FlatSearchIcon;
 import com.santacarolina.dao.PastaDAO;
+import com.santacarolina.enums.TipoPagamento;
 import com.santacarolina.exceptions.FetchFailException;
 import com.santacarolina.model.PastaContabil;
 
@@ -101,6 +102,13 @@ public class FilterView implements PropertyChangeListener {
                 if (date == null) dataInicio.setText(null);
                 else dataInicio.setText(date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
             }
+            case FilterModel.DESCRICAO -> descricaoField.setText((String) evt.getNewValue());
+            case FilterModel.EMISSOR -> emissorField.setText((String) evt.getNewValue());
+            case FilterModel.PASTA -> {
+                PastaContabil pastaContabil = (PastaContabil) evt.getNewValue();
+                pastaField.setSelectedItem(pastaContabil);
+            }
+            case FilterModel.TIPO -> tipoMercadoriaField.setText((String) evt.getNewValue());
         }
     }
 
