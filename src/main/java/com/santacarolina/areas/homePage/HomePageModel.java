@@ -33,6 +33,7 @@ public class HomePageModel implements ViewUpdater {
     public static final String RESULTADOS_GRAPH = "resultados";
     public static final String RECEITA_DESPESA_GRAPH = "receitas";
     public static final String RECEITA_DESPESA_MAX = "valorMax";
+    public static final String RESULTADOS_REF = "resultadosValorRef";
 
     private static PastaContabil pastaContabil;
 
@@ -46,6 +47,7 @@ public class HomePageModel implements ViewUpdater {
     private static List<ExpenseIncomeSerie> expenseIncomeSeries;
     private static ExpenseIncomeSerie resultadosSerie;
     private static double yMaxLimit;
+    private static double resultadosValorRef;
 
     private static boolean isUpdating;
     private static PropertyFirer pf;
@@ -139,6 +141,7 @@ public class HomePageModel implements ViewUpdater {
         pf.firePropertyChange(RECEITA_DESPESA_GRAPH, expenseIncomeSeries);
         pf.firePropertyChange(RESULTADOS_GRAPH, resultadosSerie);
         pf.firePropertyChange(RECEITA_DESPESA_MAX, yMaxLimit);
+        pf.firePropertyChange(RESULTADOS_REF, resultadosValorRef);
     }
 
     private static void filterPasta() {
@@ -175,6 +178,13 @@ public class HomePageModel implements ViewUpdater {
             }
         });
         resultadosSerie = buildExpenseIncomeSerie(filteredList, "RESULTADOS"); 
+
+        resultadosValorRef = 1000;
+        if (resultadosSerie != null) {
+            resultadosValorRef = resultadosSerie.getValueList().stream()
+                .mapToDouble(d -> Math.abs(d))
+                .max().orElse(0);
+        }
     }
 
     private static void  buildPieSeriesList() {

@@ -218,6 +218,12 @@ public class FormView implements PropertyChangeListener {
                 expenseIncomeChart.getStyler().setYAxisMax(valorMax*1.4d);
                 expenseIncomePanel.repaint();
             }
+            case HomePageModel.RESULTADOS_REF -> {
+                double valorMax = (double) evt.getNewValue();
+                resultsChart.getStyler().setYAxisMax(valorMax*1.4d);
+                resultsChart.getStyler().setYAxisMin(valorMax*-1.4d);
+                resultsPanel.repaint();
+            }
             case HomePageModel.PASTA_CONTABIL -> {
                 PastaContabil pastaContabil = (PastaContabil) evt.getNewValue();
                 pastaComboBox.setSelectedItem(pastaContabil);
