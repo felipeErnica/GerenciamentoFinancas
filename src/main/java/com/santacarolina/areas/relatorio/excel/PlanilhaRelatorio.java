@@ -303,9 +303,6 @@ public class PlanilhaRelatorio {
     }
 
     private static void criaLinhaTotalPasta(List<ProdutoDuplicata> listaValores, String nome) {
-
-        criaLinhaBranco();
-
         Font font = workbook.createFont();
         font.setBold(true);
 
@@ -322,6 +319,9 @@ public class PlanilhaRelatorio {
 
         preencheValores(listaValores, linhaTotal, style);
         linha++;
+
+        criaLinhaBranco();
+
     }
 
     private static void criaLinhaBranco() {
