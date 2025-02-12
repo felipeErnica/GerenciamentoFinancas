@@ -76,7 +76,9 @@ public class PlanilhaRelatorio {
 
         for (int ano : mapaPorAno.keySet()) {
             List<ProdutoDuplicata> listaAno = mapaPorAno.getOrDefault(ano, Collections.emptyList());
+
             Map<Month, List<ProdutoDuplicata>> mapaPorMes = listaAno.stream()
+                .filter(prodDup -> prodDup.getDuplicata().getDataVencimento() != null)
                 .collect(Collectors.groupingBy(prodDup -> prodDup.getDuplicata().getDataVencimento().getMonth()));
 
             for (Month month : mapaPorMes.keySet().stream().sorted().toList()) {
@@ -102,7 +104,10 @@ public class PlanilhaRelatorio {
     }
 
     private static void criaLinhasPasta() {
+
         Map<String, List<ProdutoDuplicata>> mapaPorPasta = listaRelatorio.stream()
+            .filter(prod -> prod.getDuplicata().getDocumento() != null)
+            .filter(prod -> prod.getDuplicata().getDocumento().getPasta() != null)
             .collect(Collectors.groupingBy(prod -> prod.getDuplicata().getDocumento().getPasta().getNome()));
 
         linha = 1;
@@ -148,12 +153,12 @@ public class PlanilhaRelatorio {
         for (int coluna = 0; coluna < mapaColuna.size() + 1; coluna++) sheet.autoSizeColumn(coluna);
 
         PropertyTemplate bordasLinhas = new PropertyTemplate();
-        bordasLinhas.drawBorders(new CellRangeAddress(1, linha, 0, mapaColuna.size()),
+        bordasLinhas.drawBorders(new CellRangeAddress(1, linha, 0, mapaColuna.size() + 1),
             BorderStyle.THIN, 
             BorderExtent.INSIDE_HORIZONTAL);
 
         PropertyTemplate bordaContorno = new PropertyTemplate();
-        bordaContorno.drawBorders(new CellRangeAddress(1, linha, 0, mapaColuna.size()),
+        bordaContorno.drawBorders(new CellRangeAddress(1, linha, 0, mapaColuna.size() + 1 ),
             BorderStyle.MEDIUM, 
             BorderExtent.OUTSIDE);
 
@@ -162,7 +167,10 @@ public class PlanilhaRelatorio {
     }
 
     private static void criaLinhasFluxo(List<ProdutoDuplicata> listaPasta) {
+
         Map<FluxoCaixa, List<ProdutoDuplicata>> mapaPorFluxo = listaPasta.stream()
+            .filter(prod -> prod.getProduto().getClassificacao() != null)
+            .filter(prod -> prod.getProduto().getClassificacao().getCategoria() != null)
             .collect(Collectors.groupingBy(prod -> prod.getProduto().getClassificacao().getCategoria().getFluxoCaixa()));
 
         List<FluxoCaixa> setFluxo = mapaPorFluxo.keySet().stream()
@@ -261,7 +269,7 @@ public class PlanilhaRelatorio {
         }
 
         double somaClassificacao = listaValores.stream()
-            .mapToDouble(prodDup -> prodDup.getDuplicata().getValor())
+            .mapToDouble(prodDup -> prodDup.getProduto().getValorTotal())
             .sum();
 
         Cell colunaTotal = linhaValores.createCell(mapaColuna.size() + 1);
@@ -279,7 +287,7 @@ public class PlanilhaRelatorio {
 
         CellStyle style = workbook.createCellStyle();
         style.cloneStyleFrom(totalStyle);
-        style.setFillForegroundColor(IndexedColors.LIGHT_YELLOW.getIndex());
+        style.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
         style.setFont(font);
 
@@ -303,7 +311,7 @@ public class PlanilhaRelatorio {
 
         CellStyle style = workbook.createCellStyle();
         style.cloneStyleFrom(totalStyle);
-        style.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
+        style.setFillForegroundColor(IndexedColors.LIGHT_YELLOW.getIndex());
         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
         style.setFont(font);
 
