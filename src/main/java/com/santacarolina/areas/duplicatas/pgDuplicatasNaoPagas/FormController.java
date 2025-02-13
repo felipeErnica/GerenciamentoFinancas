@@ -11,15 +11,18 @@ import com.santacarolina.areas.documentos.frmDoc.DocForm;
 import com.santacarolina.areas.duplicatas.common.DupTableModel;
 import com.santacarolina.areas.duplicatas.common.DupView;
 import com.santacarolina.areas.duplicatas.common.FilterController;
+import com.santacarolina.areas.duplicatas.frmShowPix.ShowPixForm;
+import com.santacarolina.areas.duplicatas.frmShowTed.ShowTedForm;
 import com.santacarolina.areas.mainFrame.common.MainPaneController;
 import com.santacarolina.areas.mainFrame.common.MainPaneControllerImpl;
 import com.santacarolina.dao.DuplicataDAO;
-import com.santacarolina.enums.TipoPagamento;
 import com.santacarolina.exceptions.DeleteFailException;
+import com.santacarolina.exceptions.FetchFailException;
 import com.santacarolina.interfaces.DoubleClickListener;
 import com.santacarolina.model.Duplicata;
 import com.santacarolina.util.CustomErrorThrower;
 import com.santacarolina.util.FileManager;
+import com.santacarolina.util.OptionDialog;
 
 public class FormController implements MainPaneController<Duplicata> {
 
@@ -46,21 +49,42 @@ public class FormController implements MainPaneController<Duplicata> {
         view.getTable().addMouseListener((DoubleClickListener) this::table_doubleClick);
     }
 
-    private void table_doubleClick(MouseEvent e) {
+    private void openDocForm(Duplicata dup) {
+        DocForm.open(dup.getDocumento());
         EventQueue.invokeLater(() -> {
-            Point point = e.getPoint();
-            int row = view.getTable().rowAtPoint(point);
-            int rowModel = view.getTable().convertRowIndexToModel(row);
-            int column = view.getTable().columnAtPoint(point);
-            int columnModel = view.getTable().convertColumnIndexToModel(column);
-            Duplicata dup = model.getObject(rowModel);
-
-            if (columnModel == 2 && dup.getTipoPagamento() == TipoPagamento.BOLETO)
-                FileManager.openFile(dup.getBoletoCaminho());
-            else
-                DocForm.open(dup.getDocumento());
-
+            try {
+                model.setList(new DuplicataDAO().findNaoPagas());
+            } catch (FetchFailException e) {
+                CustomErrorThrower.throwError(e);
+            }
         });
+    }
+
+    private void showTipoPagamento(Duplicata dup) {
+        switch (dup.getTipoPagamento()) {
+            case BOLETO -> FileManager.openFile(dup.getBoletoCaminho());
+            case PIX -> {
+                if (dup.getPix() == null) OptionDialog.showInformationMessage("Não há dados de PIX!");
+                else ShowPixForm.open(dup.getPix());
+            } 
+            case TED -> {
+                if (dup.getDado() == null) OptionDialog.showInformationMessage("Não há dados de TED!");
+                else ShowTedForm.open(dup.getDado());
+            }
+            default -> openDocForm(dup);
+        }
+    }
+
+    private void table_doubleClick(MouseEvent event) {
+        Point point = event.getPoint();
+        int row = view.getTable().rowAtPoint(point);
+        int rowModel = view.getTable().convertRowIndexToModel(row);
+        int column = view.getTable().columnAtPoint(point);
+        int columnModel = view.getTable().convertColumnIndexToModel(column);
+        Duplicata dup = model.getObject(rowModel);
+
+        if (columnModel == 2) showTipoPagamento(dup); 
+        else openDocForm(dup);
     }
 
     @Override

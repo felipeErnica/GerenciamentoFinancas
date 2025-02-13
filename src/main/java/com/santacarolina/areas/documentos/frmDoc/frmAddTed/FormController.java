@@ -7,7 +7,7 @@ import org.jdesktop.swingx.combobox.ListComboBoxModel;
 import com.santacarolina.areas.bancario.dadoBancario.frmDado.DadoForm;
 import com.santacarolina.dao.ContatoDAO;
 import com.santacarolina.exceptions.FetchFailException;
-import com.santacarolina.interfaces.OnSelectListener;
+import com.santacarolina.interfaces.OnFocus;
 import com.santacarolina.model.Contato;
 import com.santacarolina.model.DadoBancario;
 import com.santacarolina.util.ViewInvoker;
@@ -26,8 +26,8 @@ public class FormController {
 
     private void init() throws FetchFailException {
         view.getContatoComboBox().setModel(new ListComboBoxModel<>(new ContatoDAO().findAll()));
-        view.getAgenciaTextField().addFocusListener((OnSelectListener) e -> agenciaTextField_onFocus());
-        view.getBancoTextField().addFocusListener((OnSelectListener) e -> bancoTextField_onFocus());
+        view.getAgenciaTextField().addFocusListener((OnFocus) e -> agenciaTextField_onFocus());
+        view.getBancoTextField().addFocusListener((OnFocus) e -> bancoTextField_onFocus());
 
         view.getAddButton().addActionListener(e -> addButton_onClick());
         view.getContatoComboBox().addActionListener(e -> contatoComboBox_afterUpdate());

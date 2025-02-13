@@ -8,7 +8,7 @@ import com.santacarolina.areas.bancario.pix.frmPix.PixForm;
 import com.santacarolina.dao.ContatoDAO;
 import com.santacarolina.exceptions.FetchFailException;
 import com.santacarolina.interfaces.Controller;
-import com.santacarolina.interfaces.OnSelectListener;
+import com.santacarolina.interfaces.OnFocus;
 import com.santacarolina.model.ChavePix;
 import com.santacarolina.model.Contato;
 import com.santacarolina.util.ViewInvoker;
@@ -30,9 +30,9 @@ public class FormController implements Controller {
 
         view.getContatoComboBox().addActionListener(e -> contatoComboBox_afterUpdate());
         view.getChaveComboBox().addActionListener(e -> chaveComboBox_afterUpdate());
-        view.getAgenciaTextField().addFocusListener((OnSelectListener) e -> agenciaTextField_onFocus());
-        view.getBancoTextField().addFocusListener((OnSelectListener) e -> bancoTextField_onFocus());
-        view.getContaTextField().addFocusListener((OnSelectListener) e -> contaTextField_onFocus());
+        view.getAgenciaTextField().addFocusListener((OnFocus) e -> agenciaTextField_onFocus());
+        view.getBancoTextField().addFocusListener((OnFocus) e -> bancoTextField_onFocus());
+        view.getContaTextField().addFocusListener((OnFocus) e -> contaTextField_onFocus());
         view.getAddNewPix().addActionListener(e -> addNewPixButton_onClick());
 
         view.getAddButton().addActionListener(e -> addButton_onClick());

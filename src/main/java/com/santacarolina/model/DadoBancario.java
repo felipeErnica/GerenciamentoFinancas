@@ -41,6 +41,12 @@ public class DadoBancario implements Copiable<DadoBancario> {
         }
     }
 
+    public String getNomeBanco() {
+        banco = getBanco();
+        if (banco == null) return null;
+        return banco.getNomeBanco();
+    }
+
     public void setId(long id) { this.id = id; }
     public void setAgencia(String agencia) { this.agencia = agencia; }
     public void setNumeroConta(String numeroConta) { this.numeroConta = numeroConta; }

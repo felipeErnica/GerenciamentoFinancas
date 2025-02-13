@@ -18,6 +18,14 @@ public class OptionDialog {
         JOptionPane.showMessageDialog(null, message, "ERRO: " + title, JOptionPane.ERROR_MESSAGE);
     }
 
+    public static void showInformationMessage(String message) {
+        JOptionPane.showMessageDialog(null,
+                message,
+                "ATENÇÃO!",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+
     public static void showSuccessSaveMessage() {
         JOptionPane.showMessageDialog(null,
                 "Informações salvas com sucesso!",

@@ -7,7 +7,6 @@ import javax.swing.WindowConstants;
 import com.santacarolina.areas.documentos.frmDoc.docPanel.DocumentoController;
 import com.santacarolina.areas.documentos.frmDoc.dupPanel.DupController;
 import com.santacarolina.areas.documentos.frmDoc.prodPanel.ProdController;
-import com.santacarolina.areas.mainFrame.mainPage.MainFrameModel;
 import com.santacarolina.dao.DocumentoDAO;
 import com.santacarolina.exceptions.FetchFailException;
 import com.santacarolina.exceptions.SaveFailException;
