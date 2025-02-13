@@ -6,6 +6,7 @@ import java.net.URISyntaxException;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.time.Duration;
 import java.util.Optional;
 
 import org.apache.commons.lang3.StringUtils;
@@ -36,6 +37,7 @@ public class ApiAuthentication {
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(new URI(ApiRequest.URL_BACKEND + "/user/login"))
+            .timeout(Duration.ofSeconds(10))
             .header("Content-Type", "application/json")
             .POST(bodyPublisher)
             .build();
@@ -63,6 +65,7 @@ public class ApiAuthentication {
         HttpRequest request = HttpRequest.newBuilder()
             .uri(new URI(ApiRequest.URL_BACKEND + "/user/register"))
             .header("Content-Type", "application/json")
+            .timeout(Duration.ofSeconds(10))
             .POST(bodyPublisher)
             .build();
         response = client.send(request, HttpResponse.BodyHandlers.ofString());
@@ -77,6 +80,7 @@ public class ApiAuthentication {
         HttpRequest request = HttpRequest.newBuilder()
             .uri(new URI(ApiRequest.URL_BACKEND + "/user/username/" + username))
             .header("Content-Type", "application/json")
+            .timeout(Duration.ofSeconds(10))
             .GET()
             .build();
         response = client.send(request, HttpResponse.BodyHandlers.ofString());
