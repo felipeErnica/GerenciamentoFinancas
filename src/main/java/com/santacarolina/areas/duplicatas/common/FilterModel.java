@@ -40,9 +40,9 @@ public class FilterModel implements ViewUpdater {
 
     public FilterModel(DupTableModel tableModel) {
         this.tableModel = tableModel;
-        pf = new PropertyFirer(this);
         filteredList = new ArrayList<>(tableModel.getList());
 
+        System.out.println("\nINICIA\n");
         if (filteredList.isEmpty()) {
             dataInicio = null;
             dataFim = null;
@@ -53,6 +53,7 @@ public class FilterModel implements ViewUpdater {
             dataInicio = filteredList.getFirst().getDataVencimento();
             dataFim = filteredList.getLast().getDataVencimento();
         }
+        pf = new PropertyFirer(this);
     }
 
     public void setEmissor(String emissor) {
@@ -97,6 +98,7 @@ public class FilterModel implements ViewUpdater {
     }
 
     public void setFilters() {
+        System.out.println("FItrOOO");
         filteredList = new ArrayList<>(tableModel.getList()); 
         if (!StringUtils.isBlank(emissor)) filterEmissor();
         if (tipoPagamento != null) filterTipo();

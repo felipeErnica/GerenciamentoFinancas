@@ -90,7 +90,7 @@ public class FilterModel implements ViewUpdater {
         ;
     }
 
-    private void setFilters() {
+    public void setFilters() {
         filteredList = new ArrayList<>(tableModel.getList());
         if (pastaContabil != null) filterPasta();
         if (tipoDoc != null) filterTipo();

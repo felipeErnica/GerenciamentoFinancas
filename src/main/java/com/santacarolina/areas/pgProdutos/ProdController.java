@@ -13,6 +13,7 @@ import com.santacarolina.areas.mainFrame.common.MainPaneController;
 import com.santacarolina.areas.mainFrame.common.MainPaneControllerImpl;
 import com.santacarolina.dao.ProdutoDAO;
 import com.santacarolina.exceptions.DeleteFailException;
+import com.santacarolina.exceptions.FetchFailException;
 import com.santacarolina.interfaces.DoubleClickListener;
 import com.santacarolina.model.Produto;
 import com.santacarolina.ui.CurrencyCellRenderer;
@@ -52,12 +53,17 @@ public class ProdController implements MainPaneController<Produto> {
         view.getTable().addMouseListener((DoubleClickListener) this::table_doubleClick);
     }
 
-    private void table_doubleClick(MouseEvent e) {
+    private void table_doubleClick(MouseEvent event) {
+        int row = view.getTable().rowAtPoint(event.getPoint());
+        int modelRow = view.getTable().convertRowIndexToModel(row);
+        Produto prod = model.getObject(modelRow);
+        DocForm.open(prod.getDocumento());
         EventQueue.invokeLater(() -> {
-            int row = view.getTable().rowAtPoint(e.getPoint());
-            int modelRow = view.getTable().convertRowIndexToModel(row);
-            Produto prod = model.getObject(modelRow);
-            DocForm.open(prod.getDocumento());
+            try {
+                model.setList(new ProdutoDAO().findAll());
+            } catch (FetchFailException e) {
+                CustomErrorThrower.throwError(e);
+            }
         });
     }
 

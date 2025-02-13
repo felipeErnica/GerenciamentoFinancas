@@ -90,4 +90,10 @@ public class ProdTableModel implements CustomTableModel<Produto> {
     public List<Produto> getList() { return list; }
     public FilterModel getFilterModel() { return filterModel; }
 
+    public void setList(List<Produto> list) {
+        baseModel.setList(list);
+        this.list = baseModel.getList();
+        filterModel.setFilters();
+    }
+
 }

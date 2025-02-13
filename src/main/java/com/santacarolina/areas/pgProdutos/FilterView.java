@@ -15,7 +15,6 @@ import org.jdesktop.swingx.autocomplete.AutoCompleteDecorator;
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.icons.FlatSearchIcon;
 import com.santacarolina.dao.PastaDAO;
-import com.santacarolina.enums.TipoPagamento;
 import com.santacarolina.exceptions.FetchFailException;
 import com.santacarolina.model.PastaContabil;
 

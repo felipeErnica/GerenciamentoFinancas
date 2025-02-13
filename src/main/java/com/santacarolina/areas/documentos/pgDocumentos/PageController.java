@@ -18,6 +18,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableColumnModel;
 import javax.swing.table.TableModel;
 
+import java.awt.EventQueue;
 import java.awt.Point;
 import java.awt.event.MouseEvent;
 import java.util.List;
@@ -52,7 +53,21 @@ public class PageController implements MainPaneController<DocumentoFiscal> {
         columnModel.getColumn(6).setCellRenderer(currencyRenderer);
 
         view.getTable().addMouseListener((DoubleClickListener) this::table_doubleClick);
+    }
 
+    private void requeryTable() {
+        EventQueue.invokeLater(() -> {
+            try {
+                model.setList(new DocumentoDAO().findAll());
+            } catch (FetchFailException e) {
+                CustomErrorThrower.throwError(e);
+            }
+        });
+    }
+
+    private void openDoc(DocumentoFiscal doc) {
+        DocForm.open(doc);
+        requeryTable();
     }
 
     private void table_doubleClick(MouseEvent e) {
@@ -65,7 +80,7 @@ public class PageController implements MainPaneController<DocumentoFiscal> {
             DocumentoFiscal doc = model.getDocumento(rowModel);
             
             if (columnModel == 3) FileManager.openFile(doc.getCaminhoDocumento());
-            else DocForm.open(doc);
+            else openDoc(doc);
 
         } catch (FetchFailException ex) {
             CustomErrorThrower.throwError(ex);

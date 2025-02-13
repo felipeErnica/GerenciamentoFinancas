@@ -92,4 +92,10 @@ public class DocTableModel implements CustomTableModel<DocumentoFiscal> {
     public List<DocumentoFiscal> getList() { return list; }
     public FilterModel getFilterModel() { return filterModel; }
 
+    public void setList(List<DocumentoFiscal> list) {
+        baseModel.setList(list);
+        this.list = list;
+        filterModel.setFilters();
+    }
+
 }

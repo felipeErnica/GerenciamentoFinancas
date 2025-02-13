@@ -41,6 +41,7 @@ public class DupTableModel implements CustomTableModel<Duplicata> {
     public void setList(List<Duplicata> list) {
         this.list = list;
         baseModel.setList(list);
+        filterModel.setFilters();
     }
 
     @Override
