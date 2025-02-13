@@ -6,6 +6,7 @@ import java.net.URISyntaxException;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 
@@ -25,7 +26,9 @@ public class ApiRequest<T> {
     private final ObjectMapper mapper;
     private final HttpClient client = HttpClient.newBuilder().build();
     private HttpResponse<String> response;
-    private HttpRequest.Builder requestBuilder = HttpRequest.newBuilder().header("Authorization", "Bearer " + authenticationToken);
+    private HttpRequest.Builder requestBuilder = HttpRequest.newBuilder()
+        .header("Authorization", "Bearer " + authenticationToken)
+        .timeout(Duration.ofSeconds(10));
     private Class<T> tClass;
 
     public ApiRequest(Class<T> tClass) {
