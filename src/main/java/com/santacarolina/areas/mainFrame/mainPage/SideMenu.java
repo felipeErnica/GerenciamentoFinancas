@@ -8,6 +8,7 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 
+import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.santacarolina.ui.SubMenuImpl;
 import com.santacarolina.util.AppIcon;
@@ -142,7 +143,9 @@ public class SideMenu {
         classificacaoSubMenu.addButton(manageClassificacaoButton);
         listSubMenus.add(classificacaoSubMenu); 
 
-        changeMode = new JButton(AppIcon.paintIcon("icon/dark_icon.svg"));
+        if (FlatLaf.isLafDark()) changeMode = new JButton(AppIcon.paintIcon("icon/light_icon.svg"));
+        else changeMode = new JButton(AppIcon.paintIcon("icon/dark_icon.svg"));
+        
         MenuDecorator.paintChangeModeButton(changeMode);
 
         northPanel = new JPanel(new MigLayout("insets 10"));
