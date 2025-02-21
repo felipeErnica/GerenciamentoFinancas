@@ -42,7 +42,6 @@ public class FilterModel implements ViewUpdater {
         this.tableModel = tableModel;
         filteredList = new ArrayList<>(tableModel.getList());
 
-        System.out.println("\nINICIA\n");
         if (filteredList.isEmpty()) {
             dataInicio = null;
             dataFim = null;
@@ -98,7 +97,6 @@ public class FilterModel implements ViewUpdater {
     }
 
     public void setFilters() {
-        System.out.println("FItrOOO");
         filteredList = new ArrayList<>(tableModel.getList()); 
         if (!StringUtils.isBlank(emissor)) filterEmissor();
         if (tipoPagamento != null) filterTipo();

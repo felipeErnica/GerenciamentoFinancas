@@ -24,7 +24,7 @@ public class ExportExcel {
         Workbook workbook = new XSSFWorkbook();
             
         listaRelatorio = listaRelatorio.stream()
-            .sorted(Comparator.comparing(prodDup -> prodDup.getDuplicata().getDataVencimento()))
+            .sorted(Comparator.comparing(prodDup -> prodDup.getDataVencimento()))
             .collect(Collectors.toList());
 
         PlanilhaRelatorio.main(workbook, listaRelatorio);

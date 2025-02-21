@@ -86,14 +86,14 @@ public class FormModel implements ViewUpdater {
         List<ProdutoDuplicata> listaDataFiltrada = new ArrayList<>();
         
         listaDataFiltrada = listaSemFiltro.stream()
-            .filter(prodDup -> prodDup.getDuplicata().getDocumento() != null)
-            .filter(prodDup -> prodDup.getDuplicata().getDocumento().getPasta() != null)
-            .filter(prodDup -> prodDup.getDuplicata().getDataVencimento().isAfter(dataInicio.minusDays(1)))
-            .filter(prodDup -> prodDup.getDuplicata().getDataVencimento().isBefore(dataFim.plusDays(1)))
+            .filter(prodDup -> prodDup.getProduto().getDocumento() != null)
+            .filter(prodDup -> prodDup.getProduto().getDocumento().getPasta() != null)
+            .filter(prodDup -> prodDup.getDataVencimento().isAfter(dataInicio.minusDays(1)))
+            .filter(prodDup -> prodDup.getDataVencimento().isBefore(dataFim.plusDays(1)))
             .collect(Collectors.toList());
 
         Map<Long,List<ProdutoDuplicata>> mapaListaPorPasta = listaDataFiltrada.stream()
-            .collect(Collectors.groupingBy(prodDup -> prodDup.getDuplicata().getDocumento().getPasta().getId()));
+            .collect(Collectors.groupingBy(prodDup -> prodDup.getProduto().getDocumento().getPasta().getId()));
 
         List<ProdutoDuplicata> listaFiltradaFinal = new ArrayList<>();
 

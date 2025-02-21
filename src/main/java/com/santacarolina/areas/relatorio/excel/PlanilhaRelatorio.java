@@ -63,8 +63,8 @@ public class PlanilhaRelatorio {
         linhaMes.setHeight((short) 600);
 
         Map<Integer, List<ProdutoDuplicata>> mapaPorAno = listaRelatorio.stream()
-            .filter(prodDup -> prodDup.getDuplicata().getDataVencimento() != null)
-            .collect(Collectors.groupingBy(prodDup -> prodDup.getDuplicata().getDataVencimento().getYear()));
+            .filter(prodDup -> prodDup.getDataVencimento() != null)
+            .collect(Collectors.groupingBy(prodDup -> prodDup.getDataVencimento().getYear()));
 
         Font font = workbook.createFont();
         font.setBold(true);
@@ -79,8 +79,8 @@ public class PlanilhaRelatorio {
             List<ProdutoDuplicata> listaAno = mapaPorAno.getOrDefault(ano, Collections.emptyList());
 
             Map<Month, List<ProdutoDuplicata>> mapaPorMes = listaAno.stream()
-                .filter(prodDup -> prodDup.getDuplicata().getDataVencimento() != null)
-                .collect(Collectors.groupingBy(prodDup -> prodDup.getDuplicata().getDataVencimento().getMonth()));
+                .filter(prodDup -> prodDup.getDataVencimento() != null)
+                .collect(Collectors.groupingBy(prodDup -> prodDup.getDataVencimento().getMonth()));
 
             for (Month month : mapaPorMes.keySet().stream().sorted().toList()) {
                 Cell cellMes = linhaMes.createCell(coluna);
@@ -107,9 +107,9 @@ public class PlanilhaRelatorio {
     private static void criaLinhasPasta() {
 
         Map<String, List<ProdutoDuplicata>> mapaPorPasta = listaRelatorio.stream()
-            .filter(prod -> prod.getDuplicata().getDocumento() != null)
-            .filter(prod -> prod.getDuplicata().getDocumento().getPasta() != null)
-            .collect(Collectors.groupingBy(prod -> prod.getDuplicata().getDocumento().getPasta().getNome()));
+            .filter(prod -> prod.getProduto().getDocumento() != null)
+            .filter(prod -> prod.getProduto().getDocumento().getPasta() != null)
+            .collect(Collectors.groupingBy(prod -> prod.getNomePasta()));
 
         linha = 1;
 
@@ -243,13 +243,13 @@ public class PlanilhaRelatorio {
 
     private static void preencheValores(List<ProdutoDuplicata> listaValores, Row linhaValores, CellStyle style) {
         Map<Integer,List<ProdutoDuplicata>> mapaAno = listaValores.stream()
-            .filter(prodDup -> prodDup.getDuplicata().getDataVencimento() != null)
-            .collect(Collectors.groupingBy(prodDup -> prodDup.getDuplicata().getDataVencimento().getYear()));
+            .filter(prodDup -> prodDup.getDataVencimento() != null)
+            .collect(Collectors.groupingBy(prodDup -> prodDup.getDataVencimento().getYear()));
 
         for (int ano : mapaAno.keySet()) {
             List<ProdutoDuplicata> listaAno = mapaAno.getOrDefault(ano, Collections.emptyList());
             Map<Month, List<ProdutoDuplicata>> mapaPorMes = listaAno.stream()
-                .collect(Collectors.groupingBy(prodDup -> prodDup.getDuplicata().getDataVencimento().getMonth()));
+                .collect(Collectors.groupingBy(prodDup -> prodDup.getDataVencimento().getMonth()));
 
             for (Month mes : mapaPorMes.keySet()) {
                 List<ProdutoDuplicata> listaMes = mapaPorMes.getOrDefault(mes, Collections.emptyList());

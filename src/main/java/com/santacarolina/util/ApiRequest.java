@@ -17,7 +17,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ApiRequest<T> {
 
-    public static final String URL_BACKEND = "http://192.168.0.113:5005";
+    //public static final String URL_BACKEND = "https://stirred-solely-sheep.ngrok-free.app";
+    public static final String URL_BACKEND = "http://192.168.0.115:5005";
 
     private static String authenticationToken;
 

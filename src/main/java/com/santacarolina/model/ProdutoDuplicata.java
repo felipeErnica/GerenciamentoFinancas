@@ -1,5 +1,7 @@
 package com.santacarolina.model;
 
+import java.time.LocalDate;
+
 import com.santacarolina.enums.FluxoCaixa;
 
 /**
@@ -7,23 +9,24 @@ import com.santacarolina.enums.FluxoCaixa;
  */
 public class ProdutoDuplicata {
 
+    private LocalDate dataVencimento;
+    private int numDup;
     private Produto produto;
-    private Duplicata duplicata;
 
-    public ProdutoDuplicata(Produto produto, Duplicata duplicata) {
+    public ProdutoDuplicata(Produto produto, LocalDate dataVencimento, int numDup) {
         this.produto = produto;
-        this.duplicata = duplicata;
+        this.dataVencimento = dataVencimento;
+        this.numDup = numDup;
     }
 
-    public ProdutoDuplicata() { }
-
+    public LocalDate getDataVencimento() { return dataVencimento; }
     public Produto getProduto() { return produto; }
-    public Duplicata getDuplicata() { return duplicata; }
+    public int getNumDup() { return numDup; }
 
     public String getNomePasta() {
-        if (duplicata.getDocumento() == null) return null;
-        if (duplicata.getDocumento().getPasta() == null) return null;
-        return duplicata.getDocumento().getPasta().getNome();
+        if (produto.getDocumento() == null) return null;
+        if (produto.getDocumento().getPasta() == null) return null;
+        return produto.getDocumento().getPasta().getNome();
     }
 
     public String getNomeClassificacao() {

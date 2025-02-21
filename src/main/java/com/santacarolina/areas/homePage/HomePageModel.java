@@ -53,12 +53,12 @@ public class HomePageModel implements ViewUpdater {
     private static PropertyFirer pf;
 
     public HomePageModel() throws FetchFailException {
-        unfilteredList = new ProdutoDuplicataDAO().findAll().stream()
-            .filter(p -> p.getDuplicata().getDataVencimento() != null)
-            .filter(p -> p.getDuplicata().getDocumento() != null)
-            .filter(p -> p.getDuplicata().getDocumento().getPasta() != null)
-            .collect(Collectors.toList());
         pf = new PropertyFirer(this);
+        unfilteredList = new ProdutoDuplicataDAO().findAll().stream()
+            .filter(p -> p.getDataVencimento() != null)
+            .filter(p -> p.getProduto().getDocumento() != null)
+            .filter(p -> p.getProduto().getDocumento().getPasta() != null)
+            .collect(Collectors.toList());
         updateAllData();
     }
 
@@ -91,7 +91,7 @@ public class HomePageModel implements ViewUpdater {
                 selectedId = pastaId;
             }
         }
-        HomePageModel.pastaContabil = pastaDAO.findById(selectedId).get();
+        if (selectedId != 0) HomePageModel.pastaContabil = pastaDAO.findById(selectedId).get();
     }
 
     //Métodos setters: definem as variáveis de filtro, engatilham as funções de transformação das listas para vetores nos gráficos.
@@ -155,17 +155,15 @@ public class HomePageModel implements ViewUpdater {
 
     private static void filterFim() {
         filteredList = filteredList.stream()
-            .filter(p -> p.getDuplicata() != null)
-            .filter(p -> p.getDuplicata().getDataVencimento() != null)
-            .filter(p -> p.getDuplicata().getDataVencimento().isBefore(dataFim.plusDays(1)))
+            .filter(p -> p.getDataVencimento() != null)
+            .filter(p -> p.getDataVencimento().isBefore(dataFim.plusDays(1)))
             .collect(Collectors.toList());
     }
 
     private static void filterInicio() {
         filteredList = filteredList.stream()
-            .filter(p -> p.getDuplicata() != null)
-            .filter(p -> p.getDuplicata().getDataVencimento() != null)
-            .filter(p -> p.getDuplicata().getDataVencimento().isAfter(dataInicio.minusDays(1)))
+            .filter(p -> p.getDataVencimento() != null)
+            .filter(p -> p.getDataVencimento().isAfter(dataInicio.minusDays(1)))
             .collect(Collectors.toList());
     }
 
@@ -268,7 +266,7 @@ public class HomePageModel implements ViewUpdater {
     //Método para somar entradas em uma mesmo Mês e retorna os valores mapeados
     private static ExpenseIncomeSerie buildExpenseIncomeSerie(List<ProdutoDuplicata> rawList, String name) {
         List<Integer> yearList = filteredList.stream()
-                .map(d -> d.getDuplicata().getDataVencimento().getYear())
+                .map(d -> d.getDataVencimento().getYear())
                 .sorted()
                 .distinct()
                 .toList();
@@ -277,8 +275,8 @@ public class HomePageModel implements ViewUpdater {
 
         for (Integer year : yearList) {
             List<Month> monthRange = filteredList.stream()
-                    .filter(d -> d.getDuplicata().getDataVencimento().getYear() == year)
-                    .map(d -> d.getDuplicata().getDataVencimento().getMonth())
+                    .filter(d -> d.getDataVencimento().getYear() == year)
+                    .map(d -> d.getDataVencimento().getMonth())
                     .sorted()
                     .distinct()
                     .toList();
@@ -286,8 +284,8 @@ public class HomePageModel implements ViewUpdater {
                 Date date = Date.from(LocalDate.of(year,month,1).atStartOfDay(ZoneId.systemDefault()).toInstant());
                 listDate.add(date);
                 double monthValues = rawList.stream()
-                        .filter(d -> d.getDuplicata().getDataVencimento().getYear() == year)
-                        .filter(d -> d.getDuplicata().getDataVencimento().getMonth().equals(month))
+                        .filter(d -> d.getDataVencimento().getYear() == year)
+                        .filter(d -> d.getDataVencimento().getMonth().equals(month))
                         .mapToDouble(p -> p.getProduto().getValorTotal())
                         .sum();
                 listValues.add(monthValues);
