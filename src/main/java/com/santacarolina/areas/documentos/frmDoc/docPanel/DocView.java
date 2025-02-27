@@ -93,14 +93,12 @@ public class DocView implements PropertyChangeListener {
 
         mainPanel = new JPanel(new MigLayout("insets 20",
                 "[right][fill, grow 60][fill, grow 40][]",
-                "[][]30[][][][][][]"
+                "[]30[][][][][][]20[]"
         ));
 
         mainPanel.add(senderLabel);
         mainPanel.add(senderComboBox, "span 2");
         mainPanel.add(addNewContactButton, "wrap");
-        mainPanel.add(docPathLabel);
-        mainPanel.add(docPath, "span 3, wrap");
 
         mainPanel.add(fluxoLabel);
         mainPanel.add(fluxoComboBox, "wrap");
@@ -113,7 +111,9 @@ public class DocView implements PropertyChangeListener {
         mainPanel.add(emissionDateLabel);
         mainPanel.add(emissionDate, "wrap");
         mainPanel.add(docValueLabel);
-        mainPanel.add(docValue);
+        mainPanel.add(docValue, "wrap");
+        mainPanel.add(docPathLabel);
+        mainPanel.add(docPath, "span 3");
         
         FowardKeysUpdater.addEnterKey(mainPanel);
     }
