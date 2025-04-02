@@ -17,6 +17,7 @@ import com.formdev.flatlaf.icons.FlatSearchIcon;
 import com.santacarolina.dao.PastaDAO;
 import com.santacarolina.exceptions.FetchFailException;
 import com.santacarolina.model.PastaContabil;
+import com.santacarolina.util.StringConversor;
 
 import net.miginfocom.swing.MigLayout;
 
@@ -31,6 +32,7 @@ public class FilterView implements PropertyChangeListener {
     private JTextField emissorField;
     private JTextField tipoMercadoriaField;
     private JTextField descricaoField;
+    private JTextField totalField;
 
     public FilterView(JPanel filterPanel) throws FetchFailException { init(filterPanel); }
 
@@ -66,6 +68,11 @@ public class FilterView implements PropertyChangeListener {
         pastaField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Selecionar pasta...");
         AutoCompleteDecorator.decorate(pastaField);
         
+        JLabel totalLabel = new JLabel("Valor Total:");
+        totalField = new JTextField();
+        totalField.setEditable(false);
+        totalLabel.setLabelFor(totalField);
+
         filterPanel.setLayout(new MigLayout("insets 10",
             "[grow 50, fill][grow 20, fill][grow 20, fill][][grow 10, fill]",
             "[][]"));
@@ -77,7 +84,9 @@ public class FilterView implements PropertyChangeListener {
         filterPanel.add(tipoMercadoriaField);
         filterPanel.add(pastaField);
         filterPanel.add(fimLabel);
-        filterPanel.add(dataFim);
+        filterPanel.add(dataFim, "wrap");
+        filterPanel.add(totalLabel, "skip 3");
+        filterPanel.add(totalField);
     }
 
     public JTextField getDataInicio() { return dataInicio; }
@@ -86,7 +95,6 @@ public class FilterView implements PropertyChangeListener {
     public JTextField getEmissorField() { return emissorField; }
     public JTextField getTipoMercadoriaField() { return tipoMercadoriaField; }
     public JTextField getDescricaoField() { return descricaoField; }
-
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
@@ -106,6 +114,10 @@ public class FilterView implements PropertyChangeListener {
             case FilterModel.PASTA -> {
                 PastaContabil pastaContabil = (PastaContabil) evt.getNewValue();
                 pastaField.setSelectedItem(pastaContabil);
+            }
+            case FilterModel.TOTAL -> {
+                double totalValue = (double) evt.getNewValue();
+                totalField.setText(StringConversor.getCurrency(totalValue));
             }
             case FilterModel.TIPO -> tipoMercadoriaField.setText((String) evt.getNewValue());
         }

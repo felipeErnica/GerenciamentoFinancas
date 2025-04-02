@@ -1,16 +1,24 @@
 package com.santacarolina.areas.pgProdutos;
 
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.table.TableColumnModel;
+
 import com.santacarolina.areas.mainFrame.common.MainPaneView;
 import com.santacarolina.areas.mainFrame.common.MainPaneViewImpl;
 import com.santacarolina.exceptions.FetchFailException;
+import com.santacarolina.util.StringConversor;
 
-import javax.swing.*;
-import javax.swing.table.TableColumnModel;
-
-public class ProdView implements MainPaneView {
+public class ProdView implements MainPaneView, PropertyChangeListener {
 
     private MainPaneViewImpl baseView;
     private FilterView filterView;
+    private JTextField totalTextField;
 
     public ProdView() throws FetchFailException { 
         this.baseView = new MainPaneViewImpl(this); 
@@ -45,6 +53,14 @@ public class ProdView implements MainPaneView {
         columnModel.getColumn(6).setPreferredWidth(tableWidth*2);
         columnModel.getColumn(7).setPreferredWidth(tableWidth*2);
         columnModel.getColumn(8).setPreferredWidth(tableWidth + 50);
+    }
+
+    @Override
+    public void propertyChange(PropertyChangeEvent evt) {
+        if (evt.getPropertyName().equals(ProdTableModel.TOTAL)) {
+            double totalValue = (double) evt.getNewValue();
+            totalTextField.setText(StringConversor.getCurrency(totalValue));
+        }
     }
 
 }

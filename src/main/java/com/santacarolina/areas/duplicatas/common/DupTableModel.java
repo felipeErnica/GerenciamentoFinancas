@@ -1,19 +1,24 @@
 package com.santacarolina.areas.duplicatas.common;
 
+import java.beans.PropertyChangeListener;
 import java.time.LocalDate;
 import java.util.List;
 
 import com.santacarolina.interfaces.CustomTableModel;
+import com.santacarolina.interfaces.ViewUpdater;
 import com.santacarolina.model.Duplicata;
 import com.santacarolina.ui.CustomTableModelImpl;
+import com.santacarolina.util.PropertyFirer;
 
-public class DupTableModel implements CustomTableModel<Duplicata> {
+public class DupTableModel implements CustomTableModel<Duplicata>, ViewUpdater {
 
     public final static String TABLE = "table";
+    public final static String TOTAL = "total";
 
     private CustomTableModelImpl<Duplicata> baseModel;
     private List<Duplicata> list;
     private FilterModel filterModel;
+    private PropertyFirer pf;
 
     private String[] columnNames = {
         "Nº da Parcela",
@@ -25,6 +30,7 @@ public class DupTableModel implements CustomTableModel<Duplicata> {
     };
 
     public DupTableModel(List<Duplicata> duplicataList) {
+        pf = new PropertyFirer(this);
         this.list = duplicataList;
         this.baseModel = new CustomTableModelImpl<>(this, duplicataList);
         filterModel = new FilterModel(this);
@@ -42,6 +48,7 @@ public class DupTableModel implements CustomTableModel<Duplicata> {
         this.list = list;
         baseModel.setList(list);
         filterModel.setFilters();
+        pf.firePropertyChange(TOTAL, getTotalValue());
     }
 
     @Override
@@ -92,5 +99,22 @@ public class DupTableModel implements CustomTableModel<Duplicata> {
 
     public List<Duplicata> getList() { return list; }
     public FilterModel getFilterModel() { return filterModel; }
+
+    public double getTotalValue() {
+        double totalValue = list.stream()
+            .mapToDouble(dup -> dup.getValor())
+            .sum();
+        return totalValue;
+    }
+
+    @Override
+    public void addPropertyChangeListener(PropertyChangeListener listener) {
+        pf.addPropertyChangeListener(listener);
+    }
+
+    @Override
+    public void fireInitialChanges() {
+        pf.firePropertyChange(TOTAL, getTotalValue());
+    }
 
 }

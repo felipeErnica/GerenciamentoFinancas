@@ -20,6 +20,7 @@ public class FilterController {
         init();
     }
 
+    @SuppressWarnings("unused")
     private void init() {
         view.getEmissorField().getDocument().addDocumentListener((DocumentChangeListener)e -> emissorField_onChange());
         view.getNumDocField().getDocument().addDocumentListener((DocumentChangeListener)e -> numDocField_onChange());

@@ -45,5 +45,4 @@ public class PageView implements MainPaneView {
         model.getColumn(5).setPreferredWidth(width*40);
         model.getColumn(6).setPreferredWidth(width*10);
     }
-
 }

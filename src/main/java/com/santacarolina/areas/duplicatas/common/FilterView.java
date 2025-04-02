@@ -18,6 +18,7 @@ import com.santacarolina.dao.ContaDAO;
 import com.santacarolina.enums.TipoPagamento;
 import com.santacarolina.exceptions.FetchFailException;
 import com.santacarolina.model.ContaBancaria;
+import com.santacarolina.util.StringConversor;
 
 import net.miginfocom.swing.MigLayout;
 
@@ -31,6 +32,7 @@ public class FilterView implements PropertyChangeListener {
     private JComboBox<TipoPagamento> tipoPagamentoField;
     private JComboBox<ContaBancaria> contaField;
     private JTextField emissorField;
+    private JTextField totalTextField;
 
     public FilterView(JPanel filterPanel) throws FetchFailException {
         init(filterPanel);
@@ -63,6 +65,11 @@ public class FilterView implements PropertyChangeListener {
         dataFim.putClientProperty(FlatClientProperties.SELECT_ALL_ON_FOCUS_POLICY, "always");
         fimLabel.setLabelFor(dataFim);
 
+        JLabel totalLabel = new JLabel("Valor Total:");
+        totalTextField = new JTextField();
+        totalTextField.setEditable(false);
+        totalLabel.setLabelFor(totalTextField);
+
         filterPanel.setLayout(new MigLayout("insets 10",
                 "[grow 40, fill][grow 40, fill]10[][grow 20, fill]",
                 "[][]"));
@@ -73,7 +80,9 @@ public class FilterView implements PropertyChangeListener {
         filterPanel.add(tipoPagamentoField);
         filterPanel.add(contaField);
         filterPanel.add(fimLabel);
-        filterPanel.add(dataFim);
+        filterPanel.add(dataFim, "wrap");
+        filterPanel.add(totalLabel, "skip 2");
+        filterPanel.add(totalTextField);
     }
 
     public JTextField getDataInicio() { return dataInicio; }
@@ -99,6 +108,10 @@ public class FilterView implements PropertyChangeListener {
             case FilterModel.TIPO_PAGAMENTO -> {
                 TipoPagamento tipoPagamento = (TipoPagamento) evt.getNewValue();
                 tipoPagamentoField.setSelectedItem(tipoPagamento);
+            }
+            case FilterModel.TOTAL -> {
+                double totalValue = (double) evt.getNewValue();
+                totalTextField.setText(StringConversor.getCurrency(totalValue));
             }
             case FilterModel.CONTA -> {
                 ContaBancaria contaBancaria = (ContaBancaria) evt.getNewValue();

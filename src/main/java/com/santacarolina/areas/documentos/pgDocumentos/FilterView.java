@@ -18,6 +18,7 @@ import com.santacarolina.dao.PastaDAO;
 import com.santacarolina.enums.TipoDoc;
 import com.santacarolina.exceptions.FetchFailException;
 import com.santacarolina.model.PastaContabil;
+import com.santacarolina.util.StringConversor;
 
 import net.miginfocom.swing.MigLayout;
 
@@ -32,6 +33,7 @@ public class FilterView implements PropertyChangeListener {
     private JComboBox<PastaContabil> pastaField;
     private JTextField dataInicioField;
     private JTextField dataFinalField;
+    private JTextField totalTextField;
 
     public FilterView(JPanel filterPane) throws FetchFailException { init(filterPane); }
 
@@ -67,6 +69,11 @@ public class FilterView implements PropertyChangeListener {
         dataFinalField.putClientProperty(FlatClientProperties.SELECT_ALL_ON_FOCUS_POLICY, "always");
         finalLabel.setLabelFor(dataFinalField);
 
+        JLabel totalLabel = new JLabel("Valor Total:");
+        totalTextField = new JTextField();
+        totalTextField.setEditable(false);
+        totalLabel.setLabelFor(totalTextField);
+
         filterPane.setLayout(new MigLayout("insets 10",
             "[grow, fill]10[grow, fill]10[grow, fill]10[][grow, fill]",
             "[]10[]"));
@@ -78,7 +85,9 @@ public class FilterView implements PropertyChangeListener {
         filterPane.add(tipoDocField);
         filterPane.add(pastaField);
         filterPane.add(finalLabel);
-        filterPane.add(dataFinalField);
+        filterPane.add(dataFinalField, "wrap");
+        filterPane.add(totalLabel, "skip 3");
+        filterPane.add(totalTextField);
 
     }
 
@@ -108,6 +117,10 @@ public class FilterView implements PropertyChangeListener {
             case FilterModel.TIPO_DOC -> {
                 TipoDoc tipoDoc = (TipoDoc) evt.getNewValue();
                 tipoDocField.setSelectedItem(tipoDoc);
+            }
+            case FilterModel.TOTAL -> {
+                double total = (double) evt.getNewValue();
+                totalTextField.setText(StringConversor.getCurrency(total));
             }
             case FilterModel.EMISSOR -> emissorField.setText((String) evt.getNewValue());
         }

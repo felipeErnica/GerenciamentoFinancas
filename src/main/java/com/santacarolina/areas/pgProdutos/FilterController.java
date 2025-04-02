@@ -19,6 +19,7 @@ public class FilterController {
         init();
     }
 
+    @SuppressWarnings("unused")
     private void init() {
         view.getDataFim().addFocusListener((AfterUpdateListener) e -> dataFim_onLostFocus());
         view.getDataInicio().addFocusListener((AfterUpdateListener) e -> dataInicio_onLostFocus());

@@ -21,6 +21,7 @@ import com.santacarolina.util.StringConversor;
  */
 public class FilterModel implements ViewUpdater {
 
+    public static final String TOTAL = "total";
     public static final String DATA_FIM = "dataFim";
     public static final String DATA_INICIO = "dataInicio";
     public static final String EMISSOR = "emissor";
@@ -34,6 +35,7 @@ public class FilterModel implements ViewUpdater {
     private static TipoDoc tipoDoc;
     private static LocalDate dataFim;
     private static LocalDate dataInicio;
+    private double totalValue;
 
     private List<DocumentoFiscal> filteredList;
     private DocTableModel tableModel;
@@ -99,6 +101,10 @@ public class FilterModel implements ViewUpdater {
         if (dataInicio != null) filterInicio();
         if (dataFim != null) filterFim();
         tableModel.getBaseModel().setList(filteredList);
+        totalValue = filteredList.stream()
+            .mapToDouble(doc -> doc.getValor())
+            .sum();
+        pf.firePropertyChange(TOTAL, totalValue);
     }
 
     private void filterPasta() {

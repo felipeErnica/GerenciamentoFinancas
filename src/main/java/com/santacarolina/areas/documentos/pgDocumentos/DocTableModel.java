@@ -3,20 +3,25 @@ package com.santacarolina.areas.documentos.pgDocumentos;
 import com.santacarolina.dao.DocumentoDAO;
 import com.santacarolina.exceptions.FetchFailException;
 import com.santacarolina.interfaces.CustomTableModel;
+import com.santacarolina.interfaces.ViewUpdater;
 import com.santacarolina.model.DocumentoFiscal;
 import com.santacarolina.ui.CustomTableModelImpl;
+import com.santacarolina.util.PropertyFirer;
 
+import java.beans.PropertyChangeListener;
 import java.time.LocalDate;
 import java.util.List;
 
-public class DocTableModel implements CustomTableModel<DocumentoFiscal> {
+public class DocTableModel implements CustomTableModel<DocumentoFiscal>, ViewUpdater {
+
+    public static final String TOTAL = "total";
 
     private DocumentoDAO documentoDAO = new DocumentoDAO();
 
     private CustomTableModelImpl<DocumentoFiscal> baseModel;
     private List<DocumentoFiscal> list;
-
     private FilterModel filterModel;
+    private PropertyFirer pf;
 
     private final String[] columnNames = {
             "",
@@ -29,6 +34,7 @@ public class DocTableModel implements CustomTableModel<DocumentoFiscal> {
     };
 
     public DocTableModel(List<DocumentoFiscal> list) {
+        pf = new PropertyFirer(this);
         baseModel = new CustomTableModelImpl<>(this, list);
         this.list = list;
         filterModel = new FilterModel(this);
@@ -92,10 +98,28 @@ public class DocTableModel implements CustomTableModel<DocumentoFiscal> {
     public List<DocumentoFiscal> getList() { return list; }
     public FilterModel getFilterModel() { return filterModel; }
 
+    public double getTotalField() {
+        double totalField = list.stream()
+            .mapToDouble(doc -> doc.getValor())
+            .sum();
+        return totalField;
+    }
+
     public void setList(List<DocumentoFiscal> list) {
         baseModel.setList(list);
         this.list = list;
         filterModel.setFilters();
+        pf.firePropertyChange(TOTAL, getTotalField());
+    }
+
+    @Override
+    public void addPropertyChangeListener(PropertyChangeListener listener) {
+        pf.addPropertyChangeListener(listener);
+    }
+
+    @Override
+    public void fireInitialChanges() {
+        pf.firePropertyChange(TOTAL, getTotalField());
     }
 
 }

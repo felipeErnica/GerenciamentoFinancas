@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
@@ -228,16 +229,23 @@ public class PlanilhaRelatorio {
 
     private static void criarLinhasClassificacao(List<ProdutoDuplicata> listaFluxo, CellStyle valorStyle) {
         Map<String, List<ProdutoDuplicata>> mapaPorClassificacao = listaFluxo.stream()
-            .sorted((prodDup1, prodDup2) -> prodDup1.getNomeClassificacao().compareTo(prodDup2.getNomeClassificacao()))
             .filter(prod -> !StringUtils.isBlank(prod.getNomeClassificacao()))
             .collect(Collectors.groupingBy(prod -> prod.getNomeClassificacao()));
 
-        for (String classificacao : mapaPorClassificacao.keySet()) {
+
+        List<String> classificacaoSet = mapaPorClassificacao.keySet().stream()
+            .sorted()
+            .peek(classificacao -> System.out.println(classificacao))
+            .toList();
+
+        classificacaoSet.forEach(classificacao -> System.out.println(classificacao));
+
+        for (String classificacao : classificacaoSet) {
             Row linhaClassificacao = sheet.createRow(linha);
             Cell cellClassificacao = linhaClassificacao.createCell(0);
             cellClassificacao.setCellValue(StringUtils.leftPad(classificacao, classificacao.length() + 16));
-            List<ProdutoDuplicata> listaClassificacao = mapaPorClassificacao.getOrDefault(classificacao, Collections.emptyList());
-            preencheValores(listaClassificacao, linhaClassificacao, valorStyle);
+            List<ProdutoDuplicata> listaValores = mapaPorClassificacao.getOrDefault(classificacao, Collections.emptyList());
+            preencheValores(listaValores, linhaClassificacao, valorStyle);
             linha++;
         }
      }

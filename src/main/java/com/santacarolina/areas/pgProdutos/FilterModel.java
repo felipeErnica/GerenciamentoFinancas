@@ -20,6 +20,7 @@ import com.santacarolina.util.StringConversor;
  */
 public class FilterModel implements ViewUpdater {
 
+    public static final String TOTAL = "total";
     public static final String DATA_INICIO = "dataInicio";
     public static final String DATA_FIM = "dataFim";
     public static final String EMISSOR = "emissor";
@@ -33,6 +34,7 @@ public class FilterModel implements ViewUpdater {
     private static PastaContabil pastaContabil;
     private static LocalDate dataInicio;
     private static LocalDate dataFim;
+    private double totalValue;
 
     private PropertyFirer pf;
     private ProdTableModel tableModel;
@@ -93,6 +95,10 @@ public class FilterModel implements ViewUpdater {
         if (dataFim != null) filterFim();
         if (pastaContabil != null) filterPasta();
         tableModel.getBaseModel().setList(filteredList);
+        totalValue = filteredList.stream()
+            .mapToDouble(prod -> prod.getValorTotal())
+            .sum();
+        pf.firePropertyChange(TOTAL, totalValue);
     }
 
     private void filterEmissor() {

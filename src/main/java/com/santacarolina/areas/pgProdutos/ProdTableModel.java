@@ -1,13 +1,15 @@
 package com.santacarolina.areas.pgProdutos;
 
+import java.time.LocalDate;
+import java.util.List;
+
 import com.santacarolina.interfaces.CustomTableModel;
 import com.santacarolina.model.Produto;
 import com.santacarolina.ui.CustomTableModelImpl;
 
-import java.time.LocalDate;
-import java.util.List;
-
 public class ProdTableModel implements CustomTableModel<Produto> {
+
+    public static final String TOTAL = "total";
 
     private CustomTableModelImpl<Produto> baseModel;
     private List<Produto> list;
@@ -84,16 +86,16 @@ public class ProdTableModel implements CustomTableModel<Produto> {
     @Override
     public void setValueAt(Object aValue, int rowIndex, int columnIndex) { }
 
+    public void setList(List<Produto> list) {
+        this.list = list;
+        this.baseModel.setList(list);
+        this.filterModel.setFilters();
+    }
+
     @Override
     public Produto getObject(int rowIndex) { return baseModel.getObject(rowIndex); }
 
     public List<Produto> getList() { return list; }
     public FilterModel getFilterModel() { return filterModel; }
-
-    public void setList(List<Produto> list) {
-        baseModel.setList(list);
-        this.list = baseModel.getList();
-        filterModel.setFilters();
-    }
 
 }

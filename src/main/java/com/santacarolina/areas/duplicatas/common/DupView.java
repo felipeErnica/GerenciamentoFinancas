@@ -3,6 +3,7 @@ package com.santacarolina.areas.duplicatas.common;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.JTextField;
 import javax.swing.table.TableColumnModel;
 
 import com.santacarolina.areas.mainFrame.common.MainPaneView;
@@ -44,5 +45,4 @@ public class DupView implements MainPaneView {
         dupModel.getColumn(4).setPreferredWidth(dupWidth*30);
         dupModel.getColumn(5).setPreferredWidth(dupWidth*10);
     }
-
 }
