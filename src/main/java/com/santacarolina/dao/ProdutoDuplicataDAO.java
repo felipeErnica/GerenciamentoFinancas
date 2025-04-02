@@ -34,9 +34,15 @@ public class ProdutoDuplicataDAO {
     }
 
     private void addProdutosDuplicatas(List<Produto> produtos, List<Duplicata> duplicatas, List<ProdutoDuplicata> produtoDuplicatas) {
+        double valorTotalDuplicatas = duplicatas.stream()
+            .mapToDouble(dup -> dup.getValor())
+            .sum();
         for (Duplicata duplicata : duplicatas) {
+            double ratio = duplicata.getValor()/valorTotalDuplicatas;
             produtos.forEach(prod -> {
-                ProdutoDuplicata produtoDuplicata = new ProdutoDuplicata(prod, duplicata.getDataVencimento(), duplicata.getNumDup());
+                Produto produto = new Produto(prod);
+                produto.setQuantidade(produto.getQuantidade()*ratio);
+                ProdutoDuplicata produtoDuplicata = new ProdutoDuplicata(produto, duplicata.getDataVencimento(), duplicata.getNumDup());
                 produtoDuplicatas.add(produtoDuplicata);
             });
         }
@@ -70,7 +76,6 @@ public class ProdutoDuplicataDAO {
         for (Long docId : documentosKeySet) {
             List<Produto> produtoList = mapProdutos.getOrDefault(docId, Collections.emptyList());
             List<Duplicata> duplicataList = mapDuplicata.getOrDefault(docId, Collections.emptyList());
-            produtoList.forEach(produto -> produto.setQuantidade(produto.getQuantidade()/duplicataList.size()));
             addProdutosDuplicatas(produtoList, duplicataList, produtoDuplicatas);
         }
 

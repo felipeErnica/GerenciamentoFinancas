@@ -21,6 +21,20 @@ public class Produto implements Comparable<Produto> {
     private double quantidade;
     private double valorUnit;
 
+    public Produto() {}
+
+    public Produto(Produto prod) {
+        this.id = prod.getId();
+        this.documentoId = prod.getDocumentoId();
+        this.documento = prod.getDocumento();
+        this.classificacaoId = prod.getClassificacaoId();
+        this.classificacao = prod.getClassificacao();
+        this.descricao = prod.getDescricao();
+        this.und = prod.getUnd();
+        this.quantidade = prod.getQuantidade();
+        this.valorUnit = prod.getValorUnit();
+    }
+
     public long getId() { return id; }
     public String getDescricao() { return descricao; }
     public String getUnd() { return und; }

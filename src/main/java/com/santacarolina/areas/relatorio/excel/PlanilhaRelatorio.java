@@ -228,6 +228,7 @@ public class PlanilhaRelatorio {
 
     private static void criarLinhasClassificacao(List<ProdutoDuplicata> listaFluxo, CellStyle valorStyle) {
         Map<String, List<ProdutoDuplicata>> mapaPorClassificacao = listaFluxo.stream()
+            .sorted((prodDup1, prodDup2) -> prodDup1.getNomeClassificacao().compareTo(prodDup2.getNomeClassificacao()))
             .filter(prod -> !StringUtils.isBlank(prod.getNomeClassificacao()))
             .collect(Collectors.groupingBy(prod -> prod.getNomeClassificacao()));
 
