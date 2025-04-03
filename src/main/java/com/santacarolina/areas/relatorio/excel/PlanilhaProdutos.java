@@ -1,6 +1,7 @@
 package com.santacarolina.areas.relatorio.excel;
 
 import java.util.List;
+import java.time.LocalDate;
 
 import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.Cell;
@@ -17,10 +18,13 @@ import com.santacarolina.model.ProdutoDuplicata;
 public class PlanilhaProdutos {
 
     private static String[] nomeColunas = {
+        "Data de Pagamento",
         "Data de Emissão",
         "Pasta Contábil",
         "Fluxo de Caixa",
         "Classificação Contábil",
+        "Tipo de Documento",
+        "Núm. de Documento",
         "Núm. da Parcela",
         "Emitente",
         "Descrição",
@@ -86,40 +90,41 @@ public class PlanilhaProdutos {
 
         Row row = sheet.createRow(linha + 1);
 
-        Cell data = row.createCell(0);
-        Cell pasta = row.createCell(1);
-        Cell fluxo = row.createCell(2);
-        Cell classificacao = row.createCell(3);
-        Cell numDup = row.createCell(4);
-        Cell emissor = row.createCell(5);
-        Cell descricao = row.createCell(6);
-        Cell und = row.createCell(7);
-        Cell quant = row.createCell(8);
-        Cell valorUnit = row.createCell(9);
-        Cell valorTotal = row.createCell(10);
+        Object[] valueArray = {
+            produtoDuplicata.getDataVencimento(),
+            produtoDuplicata.getDataEmissao(),
+            produtoDuplicata.getNomePasta(),
+            produtoDuplicata.getFluxoCaixa() != null ? produtoDuplicata.getFluxoCaixa().toString() : null,
+            produtoDuplicata.getNomeClassificacao(),
+            produtoDuplicata.getTipoDocumento(),
+            produtoDuplicata.getNumDoc(),
+            produtoDuplicata.getNumDup(),
+            produtoDuplicata.getNomeEmissor(),
+            produtoDuplicata.getProduto().getDescricao(),
+            produtoDuplicata.getProduto().getValorTotal(),
+        };
 
-        data.setCellValue(produtoDuplicata.getDataVencimento());
-        pasta.setCellValue(produtoDuplicata.getNomePasta());
-        fluxo.setCellValue(produtoDuplicata.getFluxoCaixa() != null ? produtoDuplicata.getFluxoCaixa().toString() : null);
-        classificacao.setCellValue(produtoDuplicata.getNomeClassificacao());
-        numDup.setCellValue(produtoDuplicata.getNumDup());
-        emissor.setCellValue(produtoDuplicata.getNomeEmissor());
-        descricao.setCellValue(produtoDuplicata.getProduto().getDescricao());
-        und.setCellValue(produtoDuplicata.getProduto().getUnd());
-        quant.setCellValue(produtoDuplicata.getProduto().getQuantidade());
-        valorUnit.setCellValue(produtoDuplicata.getProduto().getValorUnit());
-        valorTotal.setCellValue(produtoDuplicata.getProduto().getValorTotal());
+        for (int i = 0; i < valueArray.length; i++) {
+            Cell newCell = row.createCell(i);
+            Object value = valueArray[i];
 
-        data.setCellStyle(dataStyle);
-        pasta.setCellStyle(cellStyle);
-        fluxo.setCellStyle(cellStyle);
-        classificacao.setCellStyle(cellStyle);
-        numDup.setCellStyle(cellStyle);
-        emissor.setCellStyle(cellStyle);
-        descricao.setCellStyle(cellStyle);
-        und.setCellStyle(cellStyle);
-        quant.setCellStyle(cellStyle);
-        valorUnit.setCellStyle(currencyStyle);
-        valorTotal.setCellStyle(currencyStyle);
+            if (value instanceof String) {
+                newCell.setCellValue((String) value);
+                newCell.setCellStyle(cellStyle);
+            } else if (value instanceof Long) {
+                newCell.setCellValue((Long) value);
+                newCell.setCellStyle(cellStyle);
+            } else if (value instanceof Integer) {
+                newCell.setCellValue((Integer) value);
+                newCell.setCellStyle(cellStyle);
+            } else if (value instanceof LocalDate ) {
+                newCell.setCellValue((LocalDate) value);
+                newCell.setCellStyle(dataStyle);
+            } else if (value instanceof Double ) {
+                newCell.setCellValue((double) value);
+                newCell.setCellStyle(currencyStyle);
+            }
+        };
+
     }
 }

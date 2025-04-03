@@ -23,6 +23,22 @@ public class ProdutoDuplicata {
     public Produto getProduto() { return produto; }
     public int getNumDup() { return numDup; }
 
+    public String getTipoDocumento() {
+        if (produto.getDocumento() == null) return null;
+        if (produto.getDocumento().getTipoDoc() == null) return null;
+        return produto.getDocumento().getTipoDoc().toString();
+    }
+
+    public LocalDate getDataEmissao() {
+        if (produto.getDocumento() == null) return null;
+        return produto.getDocumento().getDataEmissao();
+    }
+
+    public Long getNumDoc() {
+        if (produto.getDocumento() == null) return null;
+        return produto.getDocumento().getNumDoc();
+    }
+
     public String getNomePasta() {
         if (produto.getDocumento() == null) return null;
         if (produto.getDocumento().getPasta() == null) return null;

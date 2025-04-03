@@ -5,11 +5,13 @@ import java.beans.PropertyChangeListener;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPanel;
+import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 
@@ -33,6 +35,8 @@ public class FormView implements PropertyChangeListener {
     private JTextField dataFim;
     private JTextField dataInicio;
     private JList<PastaContabil> listaPasta;
+    private JRadioButton relatorioPagamentos;
+    private JRadioButton relatorioDocumentos;
 
     public FormView() {
         baseView = new AddView();
@@ -64,9 +68,23 @@ public class FormView implements PropertyChangeListener {
         listaPasta.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
         listaPastaLabel.setLabelFor(listaPasta);
 
+        JLabel groupLabel = new JLabel("Tipo de Relatório:");
+        relatorioPagamentos = new JRadioButton("Relatório de Pagamentos");
+        relatorioPagamentos.setSelected(true);
+        relatorioDocumentos = new JRadioButton("Relatório de Documentos");
+
+        ButtonGroup group = new ButtonGroup();
+        group.add(relatorioPagamentos);
+        group.add(relatorioDocumentos);
+        
+        JPanel buttonPane = new JPanel(new MigLayout("",
+            "[][]"));
+        buttonPane.add(relatorioPagamentos);
+        buttonPane.add(relatorioDocumentos);
+
         centerPanel.setLayout(new MigLayout("insets 10",
-                "[][grow, fill]40[][grow, fill]",
-                "[][]20[]"));
+                "[][grow 50, fill]40[][grow 50, fill]",
+                "[][][]20[]"));
 
         centerPanel.add(dataInicioLabel);
         centerPanel.add(dataInicio);
@@ -74,6 +92,8 @@ public class FormView implements PropertyChangeListener {
         centerPanel.add(dataFim, "wrap");
         centerPanel.add(caminhoLabel);
         centerPanel.add(caminho, "span, wrap");
+        centerPanel.add(groupLabel);
+        centerPanel.add(buttonPane, "span, wrap");
         centerPanel.add(listaPastaLabel);
         centerPanel.add(listaPasta, "span");
     }
@@ -87,6 +107,8 @@ public class FormView implements PropertyChangeListener {
     public JTextField getCaminho() { return caminho; }
     public JList<PastaContabil> getListaPasta() { return listaPasta; } 
     public JButton getCaminhoButton() { return caminhoButton; }
+    public JRadioButton getRelatorioPagamentos() { return relatorioPagamentos; }
+    public JRadioButton getRelatorioDocumentos() { return relatorioDocumentos; }
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
