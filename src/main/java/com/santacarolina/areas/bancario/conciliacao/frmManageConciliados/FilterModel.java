@@ -11,7 +11,6 @@ import java.util.stream.Collectors;
 import com.santacarolina.enums.TipoMovimento;
 import com.santacarolina.interfaces.ViewUpdater;
 import com.santacarolina.model.Conciliacao;
-import com.santacarolina.model.Contato;
 import com.santacarolina.model.PastaContabil;
 import com.santacarolina.util.PropertyFirer;
 import com.santacarolina.util.StringConversor;
@@ -29,7 +28,7 @@ public class FilterModel implements ViewUpdater {
     private LocalDate dataInicio;
     private LocalDate dataFim;
     private PastaContabil pastaContabil;
-    private Contato emissor;
+    private String emissor;
     private TipoMovimento tipoMovimento;
     private List<Conciliacao> filteredList;
     private ConciliadosTableModel tableModel;
@@ -90,8 +89,8 @@ public class FilterModel implements ViewUpdater {
         setFilters();
     }
 
-    public void setEmissor(Contato emissor) {
-        this.emissor = emissor;
+    public void setEmissor(String emissor) {
+        this.emissor = emissor.toUpperCase();
         setFilters();
     }
 
@@ -102,7 +101,7 @@ public class FilterModel implements ViewUpdater {
 
     public List<Conciliacao> getList() { return filteredList; }
 
-    private void setFilters() {
+    public void setFilters() {
         filteredList = new ArrayList<>(tableModel.getList());
         if (dataInicio != null) filterInicio();
         if (dataFim != null) filterFim();
@@ -148,7 +147,7 @@ public class FilterModel implements ViewUpdater {
             .filter(conciliacao -> conciliacao.getDuplicata() != null)
             .filter(conciliacao -> conciliacao.getDuplicata().getDocumento() != null)
             .filter(conciliacao -> conciliacao.getDuplicata().getDocumento().getEmissor() != null)
-            .filter(conciliacao -> conciliacao.getDuplicata().getDocumento().getEmissor().getId() == emissor.getId())
+            .filter(conciliacao -> conciliacao.getDuplicata().getDocumento().getEmissor().getNome().contains(emissor))
             .collect(Collectors.toList());
     }
 

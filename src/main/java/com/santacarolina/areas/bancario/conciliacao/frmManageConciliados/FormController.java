@@ -59,7 +59,7 @@ public class FormController implements ManageController<Conciliacao> {
     public void addButton_onClick() {
         try {
             new ConciliacaoForm();
-            tableModel.requeryTable();
+            tableModel.setList(new ConciliacaoDAO().findAll());
         } catch (FetchFailException e) {
             CustomErrorThrower.throwError(e);
         }
@@ -79,7 +79,8 @@ public class FormController implements ManageController<Conciliacao> {
             }
 
             new ConciliacaoDAO().deleteAll(list);
-        } catch (DeleteFailException | SaveFailException e) {
+            tableModel.setList(new ConciliacaoDAO().findAll());
+        } catch (DeleteFailException | FetchFailException | SaveFailException e) {
             CustomErrorThrower.throwError(e);
         }
     }

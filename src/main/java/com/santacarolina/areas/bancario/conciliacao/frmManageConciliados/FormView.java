@@ -38,7 +38,6 @@ public class FormView implements ManageView {
     public FilterView getFilterView() { return filterView; }
 
     @Override
-    public void formatColumns() {
-    }
+    public void formatColumns() { }
     
 }

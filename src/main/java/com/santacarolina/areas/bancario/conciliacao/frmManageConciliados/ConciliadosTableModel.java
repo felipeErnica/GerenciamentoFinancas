@@ -67,7 +67,7 @@ public class ConciliadosTableModel implements CustomTableModel<Conciliacao> {
 
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
-        Conciliacao conc = filterModel.getList().get(rowIndex);
+        Conciliacao conc = getObject(rowIndex);
         return switch (columnIndex) {
             case 0 -> conc.getExtrato().getDataTransacao();
             case 1 -> {
@@ -89,13 +89,14 @@ public class ConciliadosTableModel implements CustomTableModel<Conciliacao> {
     public void setValueAt(Object aValue, int rowIndex, int columnIndex) {}
 
     @Override
-    public Conciliacao getObject(int rowIndex) { return list.get(rowIndex); }
+    public Conciliacao getObject(int rowIndex) { return baseModel.getObject(rowIndex); }
 
     public List<Conciliacao> getList() { return list; }
 
-    public void requeryTable() throws FetchFailException {
-        list = new ConciliacaoDAO().findAll();
+    public void setList(List<Conciliacao> list) {
+        this.list = list;
         baseModel.setList(list);
+        filterModel.setFilters();
     }
 
 }

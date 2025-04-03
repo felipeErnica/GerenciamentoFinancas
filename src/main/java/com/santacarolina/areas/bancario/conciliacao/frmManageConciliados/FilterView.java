@@ -15,7 +15,6 @@ import org.jdesktop.swingx.combobox.EnumComboBoxModel;
 
 import com.formdev.flatlaf.FlatClientProperties;
 import com.santacarolina.enums.TipoMovimento;
-import com.santacarolina.model.Contato;
 import com.santacarolina.model.PastaContabil;
 
 import net.miginfocom.swing.MigLayout;
@@ -28,7 +27,7 @@ public class FilterView implements PropertyChangeListener {
     private JTextField dataInicio;
     private JTextField dataFim;
     private JComboBox<PastaContabil> pastaContabil;
-    private JComboBox<Contato> emissor;
+    private JTextField emissor;
     private JComboBox<TipoMovimento> tipoMovimento;
 
     public FilterView(JPanel filterPanel) { init(filterPanel); }
@@ -46,33 +45,29 @@ public class FilterView implements PropertyChangeListener {
         dataFim.putClientProperty(FlatClientProperties.SELECT_ALL_ON_FOCUS_POLICY, "always");
         dataFimLabel.setLabelFor(dataFim);
 
-        JLabel pastaLabel = new JLabel("Pasta Contábil:");
         pastaContabil = new JComboBox<>();
         AutoCompleteDecorator.decorate(pastaContabil);
-        pastaLabel.setLabelFor(pastaContabil);
+        pastaContabil.putClientProperty(FlatClientProperties.SELECT_ALL_ON_FOCUS_POLICY, "always");
+        pastaContabil.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Selecionar pasta...");
 
-        JLabel emissorLabel = new JLabel("Emissor:");
-        emissor = new JComboBox<>();
-        AutoCompleteDecorator.decorate(emissor);
-        emissorLabel.setLabelFor(emissor);
+        emissor = new JTextField();
+        emissor.putClientProperty(FlatClientProperties.SELECT_ALL_ON_FOCUS_POLICY, "always");
+        emissor.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Pesquisar emissor...");
 
-        JLabel tipoLabel = new JLabel("Tipo de Movimento:");
         tipoMovimento = new JComboBox<>(new EnumComboBoxModel<>(TipoMovimento.class));
         AutoCompleteDecorator.decorate(tipoMovimento);
-        tipoLabel.setLabelFor(tipoMovimento);
+        tipoMovimento.putClientProperty(FlatClientProperties.SELECT_ALL_ON_FOCUS_POLICY, "always");
+        tipoMovimento.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Selecionar tipo de movimento...");
 
         filterPanel.setLayout(new MigLayout("",
-            "[][grow, fill]10[][grow, fill]10[][grow, fill]",
+            "[grow, fill]10[grow, fill]10[][grow, fill]",
             "[]15[]"));
 
-        filterPanel.add(tipoLabel);
         filterPanel.add(tipoMovimento);
-        filterPanel.add(pastaLabel);
         filterPanel.add(pastaContabil);
         filterPanel.add(dataInicioLabel);
         filterPanel.add(dataInicio, "wrap");
-        filterPanel.add(emissorLabel);
-        filterPanel.add(emissor, "span 3, grow");
+        filterPanel.add(emissor, "span 2, grow");
         filterPanel.add(dataFimLabel);
         filterPanel.add(dataFim);
     }
@@ -80,7 +75,7 @@ public class FilterView implements PropertyChangeListener {
     public JTextField getDataInicio() { return dataInicio; }
     public JTextField getDataFim() { return dataFim; }
     public JComboBox<PastaContabil> getPastaContabil() { return pastaContabil; }
-    public JComboBox<Contato> getEmissor() { return emissor; }
+    public JTextField getEmissor() { return emissor; }
     public JComboBox<TipoMovimento> getTipoMovimento() { return tipoMovimento; }
 
     @Override
