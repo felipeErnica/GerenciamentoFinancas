@@ -15,6 +15,7 @@ import com.santacarolina.dao.PastaDAO;
 import com.santacarolina.exceptions.FetchFailException;
 import com.santacarolina.interfaces.AfterUpdateListener;
 import com.santacarolina.interfaces.Controller;
+import com.santacarolina.util.CustomErrorThrower;
 import com.santacarolina.util.OptionDialog;
 import com.santacarolina.util.ViewInvoker;
 
@@ -32,15 +33,22 @@ public class FormController implements Controller {
     }
 
     private void init() throws FetchFailException {
+        //Cria a caixa de seleção de pastas baseadas nas pastas do usuário
         PastaCellRenderer cellRenderer = new PastaCellRenderer();
         view.getListaPasta().setCellRenderer(cellRenderer);
 
+        //Coloca o Tipo Relatório de Pagamentos como padrão
+        model.setTipoRelatorio(FormModel.TipoRelatorio.PAGAMENTO);
+
+        //Define as ações dos eventos
         view.getCaminhoButton().addActionListener(e -> caminhoButton_onClick());
         view.getListaPasta().setModel(new ListComboBoxModel<>(new PastaDAO().findAll()));
         view.getRelatorioButton().addActionListener(e -> relatorioButton_onClick());
         view.getDataFim().addFocusListener((AfterUpdateListener) e -> dataFim_onLostFocus());
         view.getDataInicio().addFocusListener((AfterUpdateListener) e -> dataInicio_onLostFocus());
         view.getCaminho().addFocusListener((AfterUpdateListener) e -> caminho_onLostFocus());
+        view.getRelatorioDocumentos().addActionListener(e -> model.setTipoRelatorio(FormModel.TipoRelatorio.DOCUMENTO));
+        view.getRelatorioPagamentos().addActionListener(e -> model.setTipoRelatorio(FormModel.TipoRelatorio.PAGAMENTO));
     }
 
     private void caminhoButton_onClick() {
@@ -71,6 +79,8 @@ public class FormController implements Controller {
                 view.getDialog().dispose();
             } catch (IOException e) {
                 OptionDialog.showErrorDialog("Não foi possível exportar o relatório", "ERRO: Exportação de Relatório");
+            } catch (FetchFailException e) {
+                CustomErrorThrower.throwError(e);
             }
         });
     }

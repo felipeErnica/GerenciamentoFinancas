@@ -9,13 +9,30 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import com.santacarolina.dao.DocumentoDAO;
+import com.santacarolina.dao.ProdutoDuplicataDAO;
+import com.santacarolina.exceptions.FetchFailException;
 import com.santacarolina.interfaces.ViewUpdater;
+import com.santacarolina.model.DocumentoFiscal;
 import com.santacarolina.model.PastaContabil;
 import com.santacarolina.model.ProdutoDuplicata;
 import com.santacarolina.util.PropertyFirer;
 import com.santacarolina.util.StringConversor;
 
 public class FormModel implements ViewUpdater {
+
+    public enum TipoRelatorio {
+        PAGAMENTO(0),
+        DOCUMENTO(1);
+
+        private int value;
+
+        private TipoRelatorio(int value) {
+            this.value = value;
+        }
+        
+        public int getValue() { return value; }
+    }
 
     public final static String DATA_FIM = "dataFim";
     public final static String DATA_FIM_INVALIDA = "dataFimInvalida";
@@ -27,16 +44,15 @@ public class FormModel implements ViewUpdater {
     private LocalDate dataInicio;
     private Map<Long, PastaContabil> mapaPasta;
     private String caminho;
+    private TipoRelatorio tipoRelatorio;
 
-    private List<ProdutoDuplicata> listaSemFiltro;
     private PropertyFirer pf;
 
-    public FormModel(List<ProdutoDuplicata> listaSemFiltro) {
+    public FormModel() {
         LocalDate dataHoje = LocalDate.now();
         dataInicio = LocalDate.of(dataHoje.getYear(), dataHoje.getMonth(), 1);
         dataFim = LocalDate.of(dataHoje.getYear(), dataHoje.getMonth().plus(1), 1).minusDays(1);
 
-        this.listaSemFiltro = listaSemFiltro;
         pf = new PropertyFirer(this);
     }
 
@@ -44,7 +60,7 @@ public class FormModel implements ViewUpdater {
     public LocalDate getDataInicio() { return dataInicio; }
     public String getCaminho() { return caminho; }
     public Map<Long, PastaContabil> getMapaPasta() { return mapaPasta; }
-    public List<ProdutoDuplicata> getListaSemFiltro() { return listaSemFiltro; }
+    public TipoRelatorio getTipoRelatorio() { return tipoRelatorio; }
 
     public void setDataFim(String dataFim) {
         try {
@@ -58,6 +74,10 @@ public class FormModel implements ViewUpdater {
         }
     }
     
+    public void setTipoRelatorio(TipoRelatorio tipoRelatorio) {
+        this.tipoRelatorio = tipoRelatorio;
+    }
+
     public void setDataInicio(String dataInicio) {
         try {
             this.dataInicio = StringConversor.transformDate(dataInicio);
@@ -82,7 +102,8 @@ public class FormModel implements ViewUpdater {
         pf.firePropertyChange(CAMINHO, caminho);
     }
 
-    public List<ProdutoDuplicata> getListaFiltrada() {
+    public List<ProdutoDuplicata> getListaPagamentos() throws FetchFailException {
+        List<ProdutoDuplicata> listaSemFiltro = new ProdutoDuplicataDAO().findAll();
         List<ProdutoDuplicata> listaDataFiltrada = new ArrayList<>();
         
         listaDataFiltrada = listaSemFiltro.stream()
@@ -99,6 +120,29 @@ public class FormModel implements ViewUpdater {
 
         for (Long pastaId : mapaPasta.keySet()) {
             List<ProdutoDuplicata> listaPorPasta = mapaListaPorPasta.getOrDefault(pastaId, Collections.emptyList());
+            listaFiltradaFinal.addAll(listaPorPasta);
+        }
+
+        return listaFiltradaFinal;
+    }
+
+    public List<DocumentoFiscal> getListaDocumentos() throws FetchFailException {
+        List<DocumentoFiscal> listaSemFiltro = new DocumentoDAO().findAll();
+        List<DocumentoFiscal> listaDataFiltrada = new ArrayList<>();
+        
+        listaDataFiltrada = listaSemFiltro.stream()
+            .filter(doc -> doc.getPasta() != null)
+            .filter(doc -> doc.getDataEmissao().isAfter(dataInicio.minusDays(1)))
+            .filter(doc -> doc.getDataEmissao().isBefore(dataFim.plusDays(1)))
+            .collect(Collectors.toList());
+
+        Map<Long,List<DocumentoFiscal>> mapaListaPorPasta = listaDataFiltrada.stream()
+            .collect(Collectors.groupingBy(doc -> doc.getPasta().getId()));
+
+        List<DocumentoFiscal> listaFiltradaFinal = new ArrayList<>();
+
+        for (Long pastaId : mapaPasta.keySet()) {
+            List<DocumentoFiscal> listaPorPasta = mapaListaPorPasta.getOrDefault(pastaId, Collections.emptyList());
             listaFiltradaFinal.addAll(listaPorPasta);
         }
 

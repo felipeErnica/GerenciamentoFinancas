@@ -28,6 +28,9 @@ public class RelatorioValidator {
         } else if (model.getMapaPasta().isEmpty()) {
             ValidatorViolations.violateEmptyFields("Lista de Pasta");
             return false;
+        } else if (model.getTipoRelatorio() == null) {
+            ValidatorViolations.violateEmptyFields("Tipo de Relatório");
+            return false;
         } else if (model.getDataInicio().isAfter(model.getDataFim())) {
             OptionDialog.showErrorDialog("A data de início deve ser anterior a data final!", "ERRO - Data Inválida!");
             return false;

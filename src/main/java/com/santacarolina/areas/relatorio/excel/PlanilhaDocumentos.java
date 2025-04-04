@@ -1,9 +1,6 @@
 package com.santacarolina.areas.relatorio.excel;
 
-import java.util.Comparator;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.Cell;
@@ -16,7 +13,6 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 
 import com.santacarolina.model.DocumentoFiscal;
-import com.santacarolina.model.ProdutoDuplicata;
 
 public class PlanilhaDocumentos {
 
@@ -30,17 +26,8 @@ public class PlanilhaDocumentos {
         "Valor do Documento"
     };
 
-    public static void criaPlanilha(Workbook workbook, List<ProdutoDuplicata> listaRelatorio) {
+    public static void criaPlanilha(Workbook workbook, List<DocumentoFiscal> listaDocumentos) {
         
-        Map<Long, DocumentoFiscal> mapDocumento = listaRelatorio.stream()
-            .collect(Collectors.toMap(prodDup -> prodDup.getProduto().getDocumento().getId(), 
-                prodDup -> prodDup.getProduto().getDocumento(),
-                (doc, equal) -> doc));
-
-        List<DocumentoFiscal> listaDocumentos = mapDocumento.values().stream()
-            .sorted(Comparator.comparing(doc -> doc.getDataEmissao()))
-            .toList();
-
         Sheet sheet = workbook.createSheet("Documentos Fiscais");
 
         Row header = sheet.createRow(0);
