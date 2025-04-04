@@ -120,6 +120,8 @@ public class PlanilhaProdutos {
             } else if (value instanceof Double ) {
                 newCell.setCellValue((double) value);
                 newCell.setCellStyle(currencyStyle);
+            } else if (value == null) {
+                newCell.setCellStyle(cellStyle);
             }
         };
 
