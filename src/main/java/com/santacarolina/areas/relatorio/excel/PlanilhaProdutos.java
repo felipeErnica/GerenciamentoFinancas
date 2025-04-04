@@ -28,9 +28,6 @@ public class PlanilhaProdutos {
         "Núm. da Parcela",
         "Emitente",
         "Descrição",
-        "UND",
-        "Quant.",
-        "Valor Unit.",
         "Valor Total"
     };
 
