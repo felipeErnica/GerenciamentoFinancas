@@ -65,9 +65,10 @@ public class HomePageModel implements ViewUpdater {
     public static PastaContabil getPastaContabil() { return pastaContabil; }
 
     private void updateAllData() throws FetchFailException {
+        LocalDate dateNow = LocalDate.now();
         if (pastaContabil == null) mostValuablePasta(); 
-        if (dataInicio == null) dataInicio = LocalDate.now().minusYears(1);
-        if (dataFim == null) dataFim = LocalDate.now();
+        if (dataInicio == null) dataInicio = LocalDate.of(dateNow.getYear() - 1, dateNow.getMonthValue(), 1);
+        if (dataFim == null) dataFim = LocalDate.of(dateNow.getYear(), dateNow.getMonthValue() + 1, 1).minusDays(1);
         filteredList = unfilteredList;
     }
 
@@ -128,7 +129,7 @@ public class HomePageModel implements ViewUpdater {
     private static void buildGraphs() {
         
         filteredList = filteredList.stream()
-            .filter(p -> p.getProduto().getFluxoCaixa() == FluxoCaixa.DESPESA || p.getProduto().getFluxoCaixa() == FluxoCaixa.RECEITA)
+            .filter(p -> p.getFluxoCaixa() == FluxoCaixa.DESPESA || p.getFluxoCaixa() == FluxoCaixa.RECEITA)
             .toList();
 
         if (pastaContabil != null) filterPasta();
@@ -146,10 +147,7 @@ public class HomePageModel implements ViewUpdater {
 
     private static void filterPasta() {
         filteredList = filteredList.stream()
-            .filter(p -> p.getProduto() != null)
-            .filter(p -> p.getProduto().getDocumento() != null)
-            .filter(p -> p.getProduto().getDocumento().getPasta() != null)
-            .filter(p -> p.getProduto().getDocumento().getPasta().getId() == pastaContabil.getId())
+            .filter(p -> p.getPastaId() == pastaContabil.getId())
             .collect(Collectors.toList());
     }
 
@@ -230,7 +228,7 @@ public class HomePageModel implements ViewUpdater {
 
         //Cria a séria RECEITAS, mapeia os valores a uma data.
         List<ProdutoDuplicata> incomeList = filteredList.stream()
-            .filter(p -> p.getProduto().getFluxoCaixa() == FluxoCaixa.RECEITA)
+            .filter(p -> p.getFluxoCaixa() == FluxoCaixa.RECEITA)
             .toList();
         
         ExpenseIncomeSerie incomeSerie = buildExpenseIncomeSerie(incomeList, "RECEITA");
@@ -291,6 +289,7 @@ public class HomePageModel implements ViewUpdater {
                 listValues.add(monthValues);
             }
         }
+
         if (!listValues.isEmpty() && !listDate.isEmpty()) return new ExpenseIncomeSerie(name, listDate, listValues);
         else return null;
     }

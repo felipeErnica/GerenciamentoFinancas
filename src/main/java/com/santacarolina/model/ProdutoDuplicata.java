@@ -45,6 +45,12 @@ public class ProdutoDuplicata {
         return produto.getDocumento().getPasta().getNome();
     }
 
+    public Long getPastaId() {
+        if (produto.getDocumento() == null) return null;
+        if (produto.getDocumento().getPasta() == null) return null;
+        return produto.getDocumento().getPasta().getId();
+    }
+
     public String getNomeClassificacao() {
         if (produto.getClassificacao() == null) return null;
         return produto.getClassificacao().getNomeClassificacao();
