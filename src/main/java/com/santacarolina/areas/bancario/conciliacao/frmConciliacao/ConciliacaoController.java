@@ -50,7 +50,7 @@ public class ConciliacaoController implements Controller {
         extratoModel.getColumn(3).setCellRenderer(extratoRenderer);
         extratoModel.getColumn(4).setCellRenderer(extratoRenderer);
         view.getDuplicatasTable().setModel(model.getDupTableModel().getBaseModel());
-        DuplicataRenderer duplicataRenderer = new DuplicataRenderer(model.getDupTableModel());
+        DuplicataRenderer duplicataRenderer = new DuplicataRenderer(model.getDupTableModel().getBaseModel());
         TableColumnModel dupModel = view.getDuplicatasTable().getColumnModel();
         dupModel.getColumn(0).setCellRenderer(duplicataRenderer);
         dupModel.getColumn(1).setCellRenderer(duplicataRenderer);

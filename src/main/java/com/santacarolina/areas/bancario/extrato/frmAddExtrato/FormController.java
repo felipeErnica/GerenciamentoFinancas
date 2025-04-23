@@ -10,7 +10,6 @@ import javax.swing.table.TableColumnModel;
 import com.santacarolina.dao.ExtratoDAO;
 import com.santacarolina.exceptions.SaveFailException;
 import com.santacarolina.interfaces.Controller;
-import com.santacarolina.interfaces.EditTableController;
 import com.santacarolina.interfaces.OnResize;
 import com.santacarolina.model.Extrato;
 import com.santacarolina.ui.editTable.EditTableControllerImpl;
@@ -18,7 +17,7 @@ import com.santacarolina.util.CustomErrorThrower;
 import com.santacarolina.util.OptionDialog;
 import com.santacarolina.util.ViewInvoker;
 
-public class FormController implements EditTableController, Controller {
+public class FormController implements Controller {
 
     private FormView view;
     private FormModel model;
@@ -69,8 +68,5 @@ public class FormController implements EditTableController, Controller {
 
     @Override
     public void showView() { ViewInvoker.showMaximizedView(view.getDialog()); }
-
-    @Override
-    public void addNewRow() { model.addRow(new Extrato()); }
 
 }

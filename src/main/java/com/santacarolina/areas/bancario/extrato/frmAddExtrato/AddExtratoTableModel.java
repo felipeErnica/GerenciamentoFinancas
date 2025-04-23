@@ -6,6 +6,7 @@ import java.util.List;
 
 import com.santacarolina.areas.bancario.extrato.pgExtrato.ExtratoTableModel;
 import com.santacarolina.interfaces.EditTableModel;
+import com.santacarolina.model.ContaBancaria;
 import com.santacarolina.model.Extrato;
 import com.santacarolina.ui.CustomTableModelImpl;
 import com.santacarolina.util.StringConversor;
@@ -14,10 +15,12 @@ public class AddExtratoTableModel implements EditTableModel<Extrato> {
 
     private CustomTableModelImpl<Extrato> tableModel;
     private ExtratoTableModel extratoTableModel;
+    private ContaBancaria contaBancaria;
     private List<Extrato> list;
 
-    public AddExtratoTableModel(List<Extrato> list) {
+    public AddExtratoTableModel(List<Extrato> list, ContaBancaria contaBancaria) {
         this.list = list;
+        this.contaBancaria = contaBancaria;
         this.tableModel = new CustomTableModelImpl<>(this, list);
         this.extratoTableModel = new ExtratoTableModel();
     }
@@ -84,7 +87,11 @@ public class AddExtratoTableModel implements EditTableModel<Extrato> {
     public List<Extrato> getList() { return list; }
 
     @Override
-    public void addNewRow() { tableModel.addRow(new Extrato()); }
+    public void addNewRow() { 
+        Extrato e = new Extrato();
+        e.setConta(contaBancaria);
+        tableModel.addRow(e); 
+    }
 
     @Override
     public void fireTableCellUpdated(int row, int column) { tableModel.fireTableCellUpdated(row, column); }

@@ -2,8 +2,8 @@
 <launch4jConfig>
   <dontWrapJar>false</dontWrapJar>
   <headerType>gui</headerType>
-  <jar>C:\Users\Fazenda\Desktop\Projetos\GerenciamentoFinancas\build\libs\GerenciamentoFinancas-1.0.jar</jar>
-  <outfile>C:\Users\Fazenda\Desktop\Projetos\GerenciamentoFinancas\Gerenciamento de Financas.exe</outfile>
+  <jar>C:\Projetos\GerenciamentoFinancas\build\libs\GerenciamentoFinancas-1.0.jar</jar>
+  <outfile>C:\Projetos\GerenciamentoFinancas\Gerenciamento de Financas.exe</outfile>
   <errTitle>É necessário instalar a nova versão do Java!</errTitle>
   <cmdLine></cmdLine>
   <chdir>.</chdir>
@@ -13,7 +13,7 @@
   <stayAlive>false</stayAlive>
   <restartOnCrash>false</restartOnCrash>
   <manifest></manifest>
-  <icon>C:\Users\Fazenda\Desktop\Projetos\GerenciamentoFinancas\src\main\resources\icon\main_icon.ico</icon>
+  <icon>C:\Projetos\GerenciamentoFinancas\src\main\resources\icon\main_icon.ico</icon>
   <singleInstance>
     <mutexName>GerenciamentoFinancas</mutexName>
     <windowTitle>Gerenciamento de Finanças</windowTitle>

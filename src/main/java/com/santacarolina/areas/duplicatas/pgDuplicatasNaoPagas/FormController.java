@@ -8,8 +8,6 @@ import java.util.List;
 import javax.swing.table.TableColumnModel;
 
 import com.santacarolina.areas.documentos.frmDoc.DocForm;
-import com.santacarolina.areas.duplicatas.common.DupTableModel;
-import com.santacarolina.areas.duplicatas.common.DupView;
 import com.santacarolina.areas.duplicatas.common.FilterController;
 import com.santacarolina.areas.duplicatas.frmShowPix.ShowPixForm;
 import com.santacarolina.areas.duplicatas.frmShowTed.ShowTedForm;
@@ -26,10 +24,10 @@ import com.santacarolina.util.OptionDialog;
 
 public class FormController implements MainPaneController<Duplicata> {
 
-    private DupView view;
-    private DupTableModel model;
+    private DupNaoPagaView view;
+    private DupNaoPagaTableModel model;
 
-    public FormController(DupView view, DupTableModel model) {
+    public FormController(DupNaoPagaView view, DupNaoPagaTableModel model) {
         new MainPaneControllerImpl<>(view, model, this);
         this.view = view;
         this.model = model;
@@ -40,12 +38,12 @@ public class FormController implements MainPaneController<Duplicata> {
     private void initComponents() {
         DupNaoPagaRenderer renderer = new DupNaoPagaRenderer(model);
         TableColumnModel columnModel = view.getTable().getColumnModel();
-        columnModel.getColumn(0).setCellRenderer(renderer);
         columnModel.getColumn(1).setCellRenderer(renderer);
         columnModel.getColumn(2).setCellRenderer(renderer);
         columnModel.getColumn(3).setCellRenderer(renderer);
         columnModel.getColumn(4).setCellRenderer(renderer);
         columnModel.getColumn(5).setCellRenderer(renderer);
+        columnModel.getColumn(6).setCellRenderer(renderer);
         view.getTable().addMouseListener((DoubleClickListener) this::table_doubleClick);
     }
 

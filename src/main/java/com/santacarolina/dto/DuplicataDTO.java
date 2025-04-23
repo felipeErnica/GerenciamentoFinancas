@@ -21,6 +21,7 @@ public class DuplicataDTO {
     private DadoBancario dado;
     private ChavePix pix;
     private boolean paga;
+    private boolean agendada;
 
     public DuplicataDTO() {}
 
@@ -34,8 +35,8 @@ public class DuplicataDTO {
         this.dado = duplicata.getDado();
         this.pix = duplicata.getPix();
         this.paga = duplicata.isPaga();
+        this.agendada = duplicata.isAgendada();
     }
-
 
     public long getId() { return id; }
     public int getNumDup() { return numDup; }
@@ -46,6 +47,7 @@ public class DuplicataDTO {
     public boolean isPaga() { return paga; }
     public DadoBancario getDado() { return dado; }
     public ChavePix getPix() { return pix; }
+    public boolean isAgendada() { return agendada; }
 
     public void setNumDup(int numDup) { this.numDup = numDup; }
     public void setDataVencimento(LocalDate dataVencimento) { this.dataVencimento = dataVencimento; }
@@ -55,6 +57,7 @@ public class DuplicataDTO {
     public void setPaga(boolean payed) { paga = payed; }
     public void setDado(DadoBancario dadoBancario) { this.dado = dadoBancario; }
     public void setPix(ChavePix pix) { this.pix = pix; }
+    public void setAgendada(boolean agendada) { this.agendada = agendada; }
 
     @Override
     public String toString() {

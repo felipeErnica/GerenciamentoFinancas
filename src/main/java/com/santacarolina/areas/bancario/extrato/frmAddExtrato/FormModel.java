@@ -11,7 +11,7 @@ public class FormModel {
     private AddExtratoTableModel tableModel;
 
     public FormModel(ContaBancaria contaBancaria, List<Extrato> list) {
-        tableModel = new AddExtratoTableModel(list);
+        tableModel = new AddExtratoTableModel(list, contaBancaria);
         this.contaBancaria = contaBancaria;
     }
 

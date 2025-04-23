@@ -1,6 +1,7 @@
 package com.santacarolina.areas.duplicatas.common;
 
 import com.santacarolina.model.Duplicata;
+import com.santacarolina.ui.CustomTableModelImpl;
 import com.santacarolina.util.StringConversor;
 
 import javax.swing.*;
@@ -12,9 +13,9 @@ import java.time.format.DateTimeFormatter;
 public class DuplicataRenderer implements TableCellRenderer {
 
     private DefaultTableCellRenderer cellRenderer;
-    private DupTableModel model;
+    private CustomTableModelImpl<Duplicata> model;
 
-    public DuplicataRenderer(DupTableModel model) {
+    public DuplicataRenderer(CustomTableModelImpl<Duplicata> model) {
         this.cellRenderer = new DefaultTableCellRenderer();
         this.model = model;
     }

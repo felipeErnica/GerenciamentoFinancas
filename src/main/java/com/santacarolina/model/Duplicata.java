@@ -25,6 +25,7 @@ public class Duplicata {
     private Long pixId;
     private ChavePix pix;
     private boolean paga;
+    private boolean agendada;
 
     public DocumentoFiscal getDocumento() {
         try {
@@ -57,6 +58,7 @@ public class Duplicata {
     public Long getDocumentoId() { return documentoId; }
     public Long getDadoId() { return dadoId; }
     public Long getPixId() { return pixId; }
+    public boolean isAgendada() { return agendada; }
 
     public void setDocumento(DocumentoFiscal documento) {
         this.documento = documento;
@@ -80,6 +82,7 @@ public class Duplicata {
     public void setBoletoCaminho(String boletoCaminho) { this.boletoCaminho = boletoCaminho; }
     public void setPaga(boolean payed) { paga = payed; }
     public void setPixId(Long pixId) { this.pixId = pixId; }
+    public void setAgendada(boolean agendada) { this.agendada = agendada; }
 
     @Override
     public String toString() {

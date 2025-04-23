@@ -108,7 +108,7 @@ public class DocModel implements ViewUpdater {
         this.fluxoCaixa = fluxoCaixa;
         documentoFiscal.setFluxoCaixa(fluxoCaixa);
         triggerDocValue(docValue);
-        if (fluxoCaixa == FluxoCaixa.DESPESA || fluxoCaixa == FluxoCaixa.DISTRIBUICAO_LUCRO) {
+        if (isExpense(fluxoCaixa)) {
             documentoFiscal.getDuplicataList().forEach(d -> d.setValor(Math.abs(d.getValor())*-1));
             documentoFiscal.getProdutoList().forEach(d -> d.setValorUnit(Math.abs(d.getValorUnit())*-1));
         } else {
@@ -116,6 +116,12 @@ public class DocModel implements ViewUpdater {
             documentoFiscal.getProdutoList().forEach(d -> d.setValorUnit(Math.abs(d.getValorUnit())));
         }
         isUpdating = false;
+    }
+
+    private boolean isExpense(FluxoCaixa fluxoCaixa) {
+        return fluxoCaixa == FluxoCaixa.DESPESA || 
+            fluxoCaixa == FluxoCaixa.DISTRIBUICAO_LUCRO || 
+            fluxoCaixa == FluxoCaixa.INVESTIMENTOS;
     }
 
     public void setEmissor(Contato emissor) {
@@ -216,7 +222,7 @@ public class DocModel implements ViewUpdater {
         this.docValue = docValue;
         if (docValue != null) {
 
-            if (fluxoCaixa == FluxoCaixa.DESPESA || fluxoCaixa == FluxoCaixa.DISTRIBUICAO_LUCRO)  {
+            if (isExpense(fluxoCaixa))  {
                 docValue = Math.abs(docValue)*-1;
             } else {
                 docValue = Math.abs(docValue);

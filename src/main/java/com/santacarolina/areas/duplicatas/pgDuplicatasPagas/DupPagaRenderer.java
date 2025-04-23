@@ -24,7 +24,7 @@ public class DupPagaRenderer implements TableCellRenderer {
     private Font normalFont;
 
     public DupPagaRenderer(DupTableModel model) {
-        this.cellRenderer = new DuplicataRenderer(model);
+        this.cellRenderer = new DuplicataRenderer(model.getBaseModel());
         this.model = model;
         normalFont = cellRenderer.getFont();
         boldFont = normalFont.deriveFont(Font.BOLD);

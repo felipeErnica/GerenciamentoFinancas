@@ -33,7 +33,7 @@ public class DupTableModel implements CustomTableModel<Duplicata>, ViewUpdater {
         pf = new PropertyFirer(this);
         this.list = duplicataList;
         this.baseModel = new CustomTableModelImpl<>(this, duplicataList);
-        filterModel = new FilterModel(this);
+        filterModel = new FilterModel(baseModel);
     }
 
     public CustomTableModelImpl<Duplicata> getBaseModel() { return baseModel; }

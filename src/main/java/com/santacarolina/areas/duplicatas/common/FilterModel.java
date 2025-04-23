@@ -10,9 +10,11 @@ import java.util.stream.Collectors;
 import org.apache.commons.lang3.StringUtils;
 
 import com.santacarolina.enums.TipoPagamento;
+import com.santacarolina.interfaces.CustomTableModel;
 import com.santacarolina.interfaces.ViewUpdater;
 import com.santacarolina.model.ContaBancaria;
 import com.santacarolina.model.Duplicata;
+import com.santacarolina.ui.CustomTableModelImpl;
 import com.santacarolina.util.PropertyFirer;
 import com.santacarolina.util.StringConversor;
 
@@ -37,10 +39,10 @@ public class FilterModel implements ViewUpdater {
 
     private PropertyFirer pf;
     private List<Duplicata> filteredList;
-    private DupTableModel tableModel;
+    private CustomTableModelImpl<Duplicata> tableModel;
     private boolean isUpdating;
 
-    public FilterModel(DupTableModel tableModel) {
+    public FilterModel(CustomTableModelImpl<Duplicata> tableModel) {
         this.tableModel = tableModel;
         filteredList = new ArrayList<>(tableModel.getList());
 
@@ -105,7 +107,7 @@ public class FilterModel implements ViewUpdater {
         if (contaBancaria != null) filterConta();
         if (dataInicio != null) filterInicio();
         if (dataFim != null) filterFim();
-        tableModel.getBaseModel().setList(filteredList);
+        tableModel.setList(filteredList);
         totalValue = filteredList.stream()
             .mapToDouble(dup -> dup.getValor())
             .sum();

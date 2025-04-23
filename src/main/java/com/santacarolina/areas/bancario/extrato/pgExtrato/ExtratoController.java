@@ -42,7 +42,8 @@ public class ExtratoController implements MainPaneController<Extrato> {
     public ExtratoController(ExtratoModel model, ExtratoView view) throws FetchFailException {
         this.model = model;
         this.view = view;
-        MainPaneControllerImpl<Extrato> baseController = new MainPaneControllerImpl<>(view, model.getTableModel(), this);
+        MainPaneControllerImpl<Extrato> baseController = new MainPaneControllerImpl<>(view, model.getTableModel(),
+                this);
         sorter = baseController.getSorter();
         new FilterController(view.getFilterView(), model.getTableModel().getFilterModel());
         initComponents();
@@ -69,6 +70,8 @@ public class ExtratoController implements MainPaneController<Extrato> {
 
     private void addOFX_onClick() {
         EventQueue.invokeLater(() -> {
+            Display display = new Display();
+            Shell shell = new Shell(display);
             try {
                 if (model.getContaBancaria() == null) {
                     ValidatorViolations.violateEmptyFields("Conta Bancária");
@@ -77,12 +80,10 @@ public class ExtratoController implements MainPaneController<Extrato> {
 
                 List<Extrato> list;
                 OFXTransformerImpl ofxTransformer = new OFXTransformerImpl(model.getContaBancaria());
-                Display display = new Display();
-                Shell shell = new Shell(display);
                 FileDialog fileDialog = new FileDialog(shell);
                 fileDialog.setText("Adicionar OFX");
-                fileDialog.setFilterNames(new String[]{"Arquivo OFX"});
-                fileDialog.setFilterExtensions(new String[]{"*.ofx"});
+                fileDialog.setFilterNames(new String[] { "Arquivo OFX" });
+                fileDialog.setFilterExtensions(new String[] { "*.ofx" });
                 fileDialog.setFilterPath(model.getContaBancaria().getCaminhoExtratos());
                 String filePath = fileDialog.open();
 
@@ -95,6 +96,7 @@ public class ExtratoController implements MainPaneController<Extrato> {
                 model.setContaBancaria(model.getContaBancaria());
             } catch (OFXTransformerException | FetchFailException e) {
                 CustomErrorThrower.throwError(e);
+                display.dispose();
             }
         });
     }
@@ -128,7 +130,8 @@ public class ExtratoController implements MainPaneController<Extrato> {
         try {
 
             for (Extrato extrato : list) {
-                if (extrato.isConciliado()) mudaDuplicatas(extrato);
+                if (extrato.isConciliado())
+                    mudaDuplicatas(extrato);
             }
 
             new ExtratoDAO().deleteAll(list);
@@ -147,4 +150,3 @@ public class ExtratoController implements MainPaneController<Extrato> {
     }
 
 }
-

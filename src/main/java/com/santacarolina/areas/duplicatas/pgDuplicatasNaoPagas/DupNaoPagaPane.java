@@ -10,14 +10,14 @@ import com.santacarolina.util.CustomErrorThrower;
 @SuppressWarnings("unused")
 public class DupNaoPagaPane implements Opener {
 
-    private DupView view;
-    private DupTableModel model;
+    private DupNaoPagaView view;
+    private DupNaoPagaTableModel model;
     private FormController controller;
 
-    public DupView open() {
+    public DupNaoPagaView open() {
         try {
-            view = new DupView();
-            model = new DupTableModel(new DuplicataDAO().findNaoPagas());
+            view = new DupNaoPagaView();
+            model = new DupNaoPagaTableModel(new DuplicataDAO().findNaoPagas());
             controller = new FormController(view, model);
             return view;
             
