@@ -38,7 +38,7 @@ public class DupNaoPagaView implements MainPaneView {
     public void formatColumns() {
         int dupWidth = getScrollPane().getWidth()/100;
         TableColumnModel dupModel = getTable().getColumnModel();
-        dupModel.getColumn(0).setPreferredWidth(dupWidth*5);
+        dupModel.getColumn(0).setPreferredWidth(dupWidth*10);
         dupModel.getColumn(1).setPreferredWidth(dupWidth*10);
         dupModel.getColumn(2).setPreferredWidth(dupWidth*15);
         dupModel.getColumn(3).setPreferredWidth(dupWidth*20);

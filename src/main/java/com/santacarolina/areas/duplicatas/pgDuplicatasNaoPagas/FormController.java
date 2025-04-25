@@ -81,7 +81,7 @@ public class FormController implements MainPaneController<Duplicata> {
         int columnModel = view.getTable().convertColumnIndexToModel(column);
         Duplicata dup = model.getObject(rowModel);
 
-        if (columnModel == 2) showTipoPagamento(dup); 
+        if (columnModel == 3) showTipoPagamento(dup); 
         else openDocForm(dup);
     }
 
