@@ -8,7 +8,6 @@ import java.util.List;
 import javax.swing.table.TableColumnModel;
 
 import com.santacarolina.areas.documentos.frmDoc.DocForm;
-import com.santacarolina.areas.duplicatas.common.FilterController;
 import com.santacarolina.areas.duplicatas.frmShowPix.ShowPixForm;
 import com.santacarolina.areas.duplicatas.frmShowTed.ShowTedForm;
 import com.santacarolina.areas.mainFrame.common.MainPaneController;

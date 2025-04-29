@@ -4,7 +4,6 @@ import java.beans.PropertyChangeListener;
 import java.time.LocalDate;
 import java.util.List;
 
-import com.santacarolina.areas.duplicatas.common.FilterModel;
 import com.santacarolina.dao.DuplicataDAO;
 import com.santacarolina.exceptions.SaveFailException;
 import com.santacarolina.interfaces.CustomTableModel;
@@ -38,7 +37,7 @@ public class DupNaoPagaTableModel implements CustomTableModel<Duplicata>, ViewUp
         pf = new PropertyFirer(this);
         this.list = duplicataList;
         this.baseModel = new CustomTableModelImpl<>(this, duplicataList);
-        filterModel = new FilterModel(baseModel);
+        filterModel = new FilterModel(this);
     }
 
     public CustomTableModelImpl<Duplicata> getBaseModel() { return baseModel; }
