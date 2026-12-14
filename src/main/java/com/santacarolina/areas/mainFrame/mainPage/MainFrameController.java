@@ -39,6 +39,7 @@ import com.santacarolina.areas.relatorio.RelatorioForm;
 import com.santacarolina.areas.user.login.LoginForm;
 import com.santacarolina.areas.user.profile.passwordConfirmation.ProfilePasswordForm;
 import com.santacarolina.interfaces.Controller;
+import com.santacarolina.updater.UpdateCoordinator;
 import com.santacarolina.util.AppIcon;
 import com.santacarolina.util.MenuDecorator;
 import com.santacarolina.util.ViewInvoker;
@@ -53,6 +54,7 @@ public class MainFrameController implements Controller {
     }
 
     private void initComponents() {
+        view.getUpdateButton().addActionListener(e -> UpdateCoordinator.checkManuallyAsync());
         view.getLogoutButton().addActionListener(e -> logoutButton_onClick());
         view.getUserInfoButton().addActionListener(e -> userInfoButton_onClick());
 

@@ -2,6 +2,8 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 import java.nio.file.attribute.PosixFilePermissions
+import java.security.MessageDigest
+import java.time.LocalDate
 
 plugins {
     id("java")
@@ -9,7 +11,7 @@ plugins {
 }
 
 group = "br.com.santacarolina"
-version = "1.0"
+version = providers.gradleProperty("appVersion").getOrElse("1.0.0")
 
 repositories {
     mavenCentral()
@@ -45,9 +47,33 @@ application {
     mainClass = "com.santacarolina.GerenciamentoFinancas"
 }
 
+val generatedAppInfoDir = layout.buildDirectory.dir("generated/resources/appInfo")
+
+val generateAppInfo = tasks.register("generateAppInfo") {
+    val appVer = project.version.toString()
+    val outDir = generatedAppInfoDir
+    inputs.property("appVersion", appVer)
+    outputs.dir(outDir)
+    doLast {
+        val dir = outDir.get().asFile.toPath()
+        Files.createDirectories(dir)
+        val content = """
+            app.version=$appVer
+            app.buildDate=${LocalDate.now()}
+        """.trimIndent() + "\n"
+        Files.writeString(dir.resolve("app-info.properties"), content)
+    }
+}
+
+sourceSets.named("main") {
+    resources.srcDir(generateAppInfo)
+}
+
 tasks.jar {
     manifest {
         attributes["Main-Class"] = application.mainClass.get()
+        attributes["Implementation-Title"] = project.name
+        attributes["Implementation-Version"] = project.version.toString()
         attributes["Multi-Release"] = true
     }
 }
@@ -62,7 +88,7 @@ tasks.withType<JavaCompile> {
 
 tasks.register("installLinux") {
     group = "distribution"
-    description = "Instala a aplicação, ícone e atalho .desktop no diretório do usuário (~/.local)."
+    description = "Instala a aplicação (layout compatível com auto-updater), ícone e atalho .desktop em ~/.local."
     dependsOn(tasks.named("installDist"))
 
     val distDirProvider = layout.buildDirectory.dir("install/${project.name}")
@@ -81,16 +107,17 @@ tasks.register("installLinux") {
         val xdgConfigHome = System.getenv("XDG_CONFIG_HOME")?.takeIf { it.isNotBlank() }
             ?.let { Path.of(it) } ?: userHome.resolve(".config")
 
-        val installDir = xdgDataHome.resolve("gerenciamento-financas")
+        val baseDir = xdgDataHome.resolve("gerenciamento-financas")
+        val currentDir = baseDir.resolve("current")
         val binDir = userHome.resolve(".local/bin")
         val iconsDir = xdgDataHome.resolve("icons/hicolor/scalable/apps")
         val appsDir = xdgDataHome.resolve("applications")
         val configDir = xdgConfigHome.resolve("gerenciamento-financas")
 
-        if (Files.exists(installDir)) {
-            installDir.toFile().deleteRecursively()
+        if (Files.exists(currentDir)) {
+            currentDir.toFile().deleteRecursively()
         }
-        Files.createDirectories(installDir)
+        Files.createDirectories(currentDir)
         Files.createDirectories(binDir)
         Files.createDirectories(iconsDir)
         Files.createDirectories(appsDir)
@@ -99,7 +126,7 @@ tasks.register("installLinux") {
         val distDir = distDirProvider.get().asFile.toPath()
         Files.walk(distDir).use { paths ->
             paths.forEach { source ->
-                val target = installDir.resolve(distDir.relativize(source))
+                val target = currentDir.resolve(distDir.relativize(source))
                 if (Files.isDirectory(source)) {
                     Files.createDirectories(target)
                 } else {
@@ -108,7 +135,7 @@ tasks.register("installLinux") {
             }
         }
 
-        val launcher = installDir.resolve("bin/$appName")
+        val launcher = currentDir.resolve("bin/$appName")
         Files.setPosixFilePermissions(launcher, PosixFilePermissions.fromString("rwxr-xr-x"))
 
         val binLink = binDir.resolve("gerenciamento-financas")
@@ -148,7 +175,7 @@ tasks.register("installLinux") {
             Files.writeString(exampleMapping, exampleContent)
         }
 
-        logger.lifecycle("Gerenciamento de Finanças instalado em: $installDir")
+        logger.lifecycle("Gerenciamento de Finanças instalado em: $currentDir")
         logger.lifecycle("Atalho de menu criado em: $desktopFile")
         logger.lifecycle("Executável CLI vinculado em: $binLink")
         logger.lifecycle("Exemplo de mapeamento de caminhos em: $exampleMapping")
@@ -175,7 +202,7 @@ tasks.register("uninstallLinux") {
 
 tasks.register("installWindows") {
     group = "distribution"
-    description = "Instala a aplicação em %LOCALAPPDATA%\\GerenciamentoFinancas e cria atalhos no Menu Iniciar e Área de Trabalho."
+    description = "Instala a aplicação em %LOCALAPPDATA%\\GerenciamentoFinancas\\current e cria atalhos no Menu Iniciar e Área de Trabalho."
     dependsOn(tasks.named("installDist"))
 
     val distDirProvider = layout.buildDirectory.dir("install/${project.name}")
@@ -192,17 +219,18 @@ tasks.register("installWindows") {
         val localAppData = System.getenv("LOCALAPPDATA")?.takeIf { it.isNotBlank() }
             ?.let { Path.of(it) }
             ?: Path.of(System.getProperty("user.home"), "AppData", "Local")
-        val installDir = localAppData.resolve(appName)
+        val baseDir = localAppData.resolve(appName)
+        val currentDir = baseDir.resolve("current")
 
-        if (Files.exists(installDir)) {
-            installDir.toFile().deleteRecursively()
+        if (Files.exists(currentDir)) {
+            currentDir.toFile().deleteRecursively()
         }
-        Files.createDirectories(installDir)
+        Files.createDirectories(currentDir)
 
         val distDir = distDirProvider.get().asFile.toPath()
         Files.walk(distDir).use { paths ->
             paths.forEach { source ->
-                val target = installDir.resolve(distDir.relativize(source))
+                val target = currentDir.resolve(distDir.relativize(source))
                 if (Files.isDirectory(source)) {
                     Files.createDirectories(target)
                 } else {
@@ -211,14 +239,14 @@ tasks.register("installWindows") {
             }
         }
 
-        val iconTarget = installDir.resolve("main_icon.ico")
+        val iconTarget = baseDir.resolve("main_icon.ico")
         Files.copy(iconSourceFile.asFile.toPath(), iconTarget, StandardCopyOption.REPLACE_EXISTING)
 
         val javawCandidate = Path.of(System.getProperty("java.home"), "bin", "javaw.exe")
         val javawPath = if (Files.exists(javawCandidate)) javawCandidate.toAbsolutePath().toString() else "javaw.exe"
         val mainClassName = mainClassProvider.get()
 
-        val guiLauncher = installDir.resolve("bin").resolve("$appName-gui.bat")
+        val guiLauncher = currentDir.resolve("bin").resolve("$appName-gui.bat")
         val guiLauncherContent = "@echo off\r\nstart \"\" \"$javawPath\" -cp \"%~dp0..\\lib\\*\" $mainClassName\r\n"
         Files.writeString(guiLauncher, guiLauncherContent)
 
@@ -235,7 +263,7 @@ tasks.register("installWindows") {
                 ${'$'}shortcut = ${'$'}wsh.CreateShortcut(${'$'}lnkPath)
                 ${'$'}shortcut.TargetPath = ${'$'}env:APP_JAVAW_PATH
                 ${'$'}shortcut.Arguments = '-cp "' + ${'$'}env:APP_LIB_GLOB + '" ' + ${'$'}env:APP_MAIN_CLASS
-                ${'$'}shortcut.WorkingDirectory = ${'$'}env:APP_INSTALL_DIR
+                ${'$'}shortcut.WorkingDirectory = ${'$'}env:APP_CURRENT_DIR
                 ${'$'}shortcut.IconLocation = ${'$'}env:APP_ICON_PATH + ',0'
                 ${'$'}shortcut.Description = ${'$'}env:APP_DESCRIPTION
                 ${'$'}shortcut.Save()
@@ -252,9 +280,9 @@ tasks.register("installWindows") {
         pb.environment().apply {
             put("APP_SHORTCUT_NAME", "Gerenciamento de Finanças")
             put("APP_JAVAW_PATH", javawPath)
-            put("APP_LIB_GLOB", installDir.resolve("lib").toAbsolutePath().toString() + "\\*")
+            put("APP_LIB_GLOB", currentDir.resolve("lib").toAbsolutePath().toString() + "\\*")
             put("APP_MAIN_CLASS", mainClassName)
-            put("APP_INSTALL_DIR", installDir.toAbsolutePath().toString())
+            put("APP_CURRENT_DIR", currentDir.toAbsolutePath().toString())
             put("APP_ICON_PATH", iconTarget.toAbsolutePath().toString())
             put("APP_DESCRIPTION", "Sistema de Gerenciamento de Finanças")
         }
@@ -264,7 +292,7 @@ tasks.register("installWindows") {
             throw GradleException("Falha ao criar atalhos do Windows via PowerShell (código $exitCode).")
         }
 
-        logger.lifecycle("Gerenciamento de Finanças instalado em: $installDir")
+        logger.lifecycle("Gerenciamento de Finanças instalado em: $currentDir")
         logger.lifecycle("Atalhos criados no Menu Iniciar e na Área de Trabalho (sem janela de console via javaw.exe).")
     }
 }
@@ -343,5 +371,99 @@ tasks.register("uninstallApp") {
         if (!osName.contains("win") && !osName.contains("nux") && !osName.contains("nix") && !osName.contains("aix")) {
             throw GradleException("Sistema operacional não suportado para uninstallApp: $osName")
         }
+    }
+}
+
+val packageRelease = tasks.register("packageRelease") {
+    group = "distribution"
+    description = "Gera pacote de release (.zip, latest.json com SHA-256, ícones e scripts bootstrap) em build/release."
+    dependsOn(tasks.named("check"), tasks.named("distZip"))
+
+    val appVer = project.version.toString()
+    val zipFileProvider = tasks.named<Zip>("distZip").flatMap { it.archiveFile }
+    val releaseDirProvider = layout.buildDirectory.dir("release")
+    val scriptsDirFile = layout.projectDirectory.dir("scripts").asFile
+    val svgIconFile = layout.projectDirectory.file("src/main/resources/icon/main_icon.svg").asFile
+    val icoIconFile = layout.projectDirectory.file("src/main/resources/icon/main_icon.ico").asFile
+    val mandatoryProp = providers.gradleProperty("mandatory").map { it.toBoolean() }.orElse(true)
+    val releaseNotesProp = providers.gradleProperty("releaseNotes").orElse("Melhorias gerais e correções.")
+    val minJavaProp = providers.gradleProperty("minJavaVersion").map { it.toInt() }.orElse(21)
+
+    doLast {
+        val zipPath = zipFileProvider.get().asFile.toPath()
+        val releaseDir = releaseDirProvider.get().asFile.toPath()
+        Files.createDirectories(releaseDir)
+
+        val zipTarget = releaseDir.resolve(zipPath.fileName)
+        Files.copy(zipPath, zipTarget, StandardCopyOption.REPLACE_EXISTING)
+
+        val digest = MessageDigest.getInstance("SHA-256")
+        Files.newInputStream(zipTarget).use { input ->
+            val buf = ByteArray(16 * 1024)
+            var n: Int
+            while (input.read(buf).also { n = it } != -1) {
+                digest.update(buf, 0, n)
+            }
+        }
+        val sha256 = digest.digest().joinToString("") { "%02x".format(it) }
+
+        fun jsonEscape(value: String): String = value
+            .replace("\\", "\\\\")
+            .replace("\"", "\\\"")
+            .replace("\r\n", "\\n")
+            .replace("\n", "\\n")
+            .replace("\r", "\\n")
+
+        val manifestJson = """
+            {
+              "version": "${jsonEscape(appVer)}",
+              "mandatory": ${mandatoryProp.get()},
+              "minJavaVersion": ${minJavaProp.get()},
+              "releaseDate": "${LocalDate.now()}",
+              "changelog": "${jsonEscape(releaseNotesProp.get())}",
+              "fileName": "${jsonEscape(zipPath.fileName.toString())}",
+              "sha256": "$sha256"
+            }
+        """.trimIndent() + "\n"
+        Files.writeString(releaseDir.resolve("latest.json"), manifestJson)
+
+        Files.copy(svgIconFile.toPath(), releaseDir.resolve("main_icon.svg"), StandardCopyOption.REPLACE_EXISTING)
+        Files.copy(icoIconFile.toPath(), releaseDir.resolve("main_icon.ico"), StandardCopyOption.REPLACE_EXISTING)
+
+        if (scriptsDirFile.isDirectory) {
+            scriptsDirFile.listFiles()?.filter { it.isFile }?.forEach { script ->
+                Files.copy(script.toPath(), releaseDir.resolve(script.name), StandardCopyOption.REPLACE_EXISTING)
+            }
+        }
+
+        logger.lifecycle("Release v$appVer empacotada em: $releaseDir")
+        logger.lifecycle("Arquivo: ${zipTarget.fileName} (SHA-256: $sha256)")
+    }
+}
+
+tasks.register("publishRelease") {
+    group = "distribution"
+    description = "Empacota e copia a release para o diretório informado em -PreleaseDir=<caminho> (ou releasePublishDir)."
+    dependsOn(packageRelease)
+
+    val releaseDirProvider = layout.buildDirectory.dir("release")
+    val targetDirProp = providers.gradleProperty("releaseDir")
+        .orElse(providers.gradleProperty("releasePublishDir"))
+
+    doLast {
+        val targetPathStr = targetDirProp.orNull?.takeIf { it.isNotBlank() }
+            ?: throw GradleException(
+                "Informe o diretório de destino via -PreleaseDir=/caminho/releases (ou releasePublishDir em gradle.properties)."
+            )
+        val sourceDir = releaseDirProvider.get().asFile.toPath()
+        val targetDir = Path.of(targetPathStr)
+        Files.createDirectories(targetDir)
+
+        Files.list(sourceDir).use { files ->
+            files.filter { Files.isRegularFile(it) }.forEach { src ->
+                Files.copy(src, targetDir.resolve(src.fileName), StandardCopyOption.REPLACE_EXISTING)
+            }
+        }
+        logger.lifecycle("Release publicada em: $targetDir")
     }
 }

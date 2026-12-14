@@ -14,6 +14,7 @@ import javax.swing.JPanel;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.santacarolina.areas.homePage.HomePage;
 import com.santacarolina.areas.mainFrame.common.MainPaneView;
+import com.santacarolina.updater.AppVersion;
 import com.santacarolina.util.MenuDecorator;
 
 import net.miginfocom.swing.MigLayout;
@@ -27,13 +28,14 @@ public class MainView implements PropertyChangeListener {
     private JPanel controlPane;
     private JPanel contentPane;
 
+    private JButton updateButton;
     private JButton logoutButton;
     private JButton userInfoButton;
     
     public MainView() { initComponents(); }
 
     private void initComponents() {
-        frame = new JFrame("Gerenciamento de Finanças");
+        frame = new JFrame("Gerenciamento de Finanças - v" + AppVersion.current());
         FlatSVGIcon mainIcon = new FlatSVGIcon("icon/main_icon.svg");
         List<Image> icons = List.of(
                 mainIcon.derive(16, 16).getImage(),
@@ -45,6 +47,10 @@ public class MainView implements PropertyChangeListener {
         );
         frame.setIconImages(icons);
 
+        updateButton = new JButton(new FlatSVGIcon("icon/download_icon.svg"));
+        updateButton.setToolTipText("Verificar atualizações (v" + AppVersion.current() + ")");
+        MenuDecorator.paintControlButton(updateButton);
+
         logoutButton = new JButton(new FlatSVGIcon("icon/login_icon.svg"));
         MenuDecorator.paintControlButton(logoutButton);
 
@@ -52,6 +58,7 @@ public class MainView implements PropertyChangeListener {
         MenuDecorator.paintControlButton(userInfoButton);
 
         controlPane = new JPanel(new MigLayout("insets 10, al trailing"));
+        controlPane.add(updateButton);
         controlPane.add(logoutButton);
         controlPane.add(userInfoButton);
 
@@ -72,6 +79,7 @@ public class MainView implements PropertyChangeListener {
 
     public void paintControlPane() { 
         MenuDecorator.paintControlPanel(controlPane);
+        MenuDecorator.paintControlButton(updateButton);
         MenuDecorator.paintControlButton(logoutButton);
         MenuDecorator.paintControlButton(userInfoButton);
     }
@@ -80,6 +88,7 @@ public class MainView implements PropertyChangeListener {
     public SideMenu getSideMenu() { return sideMenu; }
     public JPanel getCenterPane() { return centerPane; }
 
+    public JButton getUpdateButton() { return updateButton; }
     public JButton getLogoutButton() { return logoutButton; }
     public JButton getUserInfoButton() { return userInfoButton; }
 

@@ -14,6 +14,7 @@ import com.formdev.flatlaf.FlatLightLaf;
 import com.formdev.flatlaf.fonts.roboto.FlatRobotoFont;
 import com.formdev.flatlaf.util.SystemInfo;
 import com.santacarolina.areas.user.login.LoginForm;
+import com.santacarolina.updater.UpdateCoordinator;
 import com.santacarolina.util.SingleInstanceLock;
 
 public class GerenciamentoFinancas {
@@ -35,6 +36,7 @@ public class GerenciamentoFinancas {
             System.exit(0);
             return;
         }
+        UpdateCoordinator.checkOnStartupAsync();
         LoginForm.open();
     }
 
