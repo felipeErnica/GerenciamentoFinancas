@@ -9,6 +9,7 @@ import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
@@ -130,18 +131,31 @@ public class MainView implements PropertyChangeListener {
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
         if (evt.getPropertyName().equals(MainFrameModel.CENTER_PANEL)) {
-            centerPane.remove(contentPane);
             MainPaneView view = (MainPaneView) evt.getNewValue();
+            if (view == null || view.getPane() == null) return;
+            centerPane.remove(contentPane);
             contentPane = view.getPane();
             centerPane.add(contentPane, BorderLayout.CENTER);
             frame.revalidate();
+            frame.repaint();
             view.formatColumns();
         } else if (evt.getPropertyName().equals(MainFrameModel.HOME_PAGE)) {
+            JPanel homePanel = HomePage.getMainPanel();
             centerPane.remove(contentPane);
-            contentPane = HomePage.getMainPanel();
+            contentPane = homePanel != null ? homePanel : createHomeFallbackPanel();
             centerPane.add(contentPane, BorderLayout.CENTER);
             frame.revalidate();
+            frame.repaint();
         }
+    }
+
+    private JPanel createHomeFallbackPanel() {
+        JPanel fallback = new JPanel(new MigLayout("insets 30, wrap 1, al center center"));
+        fallback.add(new JLabel("Não foi possível carregar os dados do painel inicial."), "al center");
+        JButton retryButton = new JButton("Tentar novamente");
+        retryButton.addActionListener(e -> MainFrameModel.setHomePage());
+        fallback.add(retryButton, "al center, gaptop 10");
+        return fallback;
     }
 
 }

@@ -98,7 +98,7 @@ public class HomePageModel implements ViewUpdater {
                 selectedId = pastaId;
             }
         }
-        if (selectedId != 0) HomePageModel.pastaContabil = pastaDAO.findById(selectedId).get();
+        if (selectedId != 0) HomePageModel.pastaContabil = pastaDAO.findById(selectedId).orElse(null);
     }
 
     //Métodos setters: definem as variáveis de filtro, engatilham as funções de transformação das listas para vetores nos gráficos.

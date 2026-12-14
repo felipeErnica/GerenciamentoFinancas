@@ -56,8 +56,14 @@ public class ProdutoDuplicataDAO {
         Thread threadDuplicata = new Thread(runDuplicata);
         threadProduto.start();
         threadDuplicata.start();
-        
-        while (threadProduto.isAlive() || threadDuplicata.isAlive()) {}
+
+        try {
+            threadProduto.join();
+            threadDuplicata.join();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new FetchFailException(e, logger);
+        }
 
         if (runDuplicata.exception != null) throw runDuplicata.exception;
         if (runProduto.exception != null) throw runProduto.exception;
