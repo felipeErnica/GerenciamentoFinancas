@@ -1,8 +1,5 @@
 package com.santacarolina.areas.pastaContabil.frmPastaContabil;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Optional;
 
 import javax.swing.JOptionPane;
@@ -13,6 +10,7 @@ import com.santacarolina.dao.PastaDAO;
 import com.santacarolina.exceptions.FetchFailException;
 import com.santacarolina.model.PastaContabil;
 import com.santacarolina.util.OptionDialog;
+import com.santacarolina.util.PathResolver;
 import com.santacarolina.util.ValidatorViolations;
 
 public class PastaContabilValidator {
@@ -44,10 +42,9 @@ public class PastaContabilValidator {
         return true;
     }
 
-    //Checa se o caminho existe
+    //Checa se o caminho existe e é um diretório válido
     private static boolean caminhoNaoExiste(String folderPath) {
-        Path path = Paths.get(folderPath);
-        return Files.notExists(path);
+        return !PathResolver.isExistingDirectory(folderPath);
     }
 
     //Verifica se há uma pasta com mesmo nome, se sim, oferece opção de substituir.

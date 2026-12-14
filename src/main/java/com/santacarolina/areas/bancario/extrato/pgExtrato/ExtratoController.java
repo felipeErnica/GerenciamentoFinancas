@@ -1,16 +1,14 @@
 package com.santacarolina.areas.bancario.extrato.pgExtrato;
 
 import java.awt.EventQueue;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import javax.swing.RowSorter;
 import javax.swing.table.TableColumnModel;
 
-import org.apache.commons.lang3.StringUtils;
-import org.eclipse.swt.widgets.Display;
-import org.eclipse.swt.widgets.FileDialog;
-import org.eclipse.swt.widgets.Shell;
 import org.jdesktop.swingx.combobox.ListComboBoxModel;
 
 import com.santacarolina.areas.bancario.extrato.frmAddExtrato.AddExtratoForm;
@@ -29,6 +27,7 @@ import com.santacarolina.model.ContaBancaria;
 import com.santacarolina.model.Duplicata;
 import com.santacarolina.model.Extrato;
 import com.santacarolina.util.CustomErrorThrower;
+import com.santacarolina.util.FileManager;
 import com.santacarolina.util.ValidatorViolations;
 import com.santacarolina.util.OfxTransformer.OFXTransformerImpl;
 
@@ -70,33 +69,28 @@ public class ExtratoController implements MainPaneController<Extrato> {
 
     private void addOFX_onClick() {
         EventQueue.invokeLater(() -> {
-            Display display = new Display();
-            Shell shell = new Shell(display);
             try {
                 if (model.getContaBancaria() == null) {
                     ValidatorViolations.violateEmptyFields("Conta Bancária");
                     return;
                 }
 
-                List<Extrato> list;
                 OFXTransformerImpl ofxTransformer = new OFXTransformerImpl(model.getContaBancaria());
-                FileDialog fileDialog = new FileDialog(shell);
-                fileDialog.setText("Adicionar OFX");
-                fileDialog.setFilterNames(new String[] { "Arquivo OFX" });
-                fileDialog.setFilterExtensions(new String[] { "*.ofx" });
-                fileDialog.setFilterPath(model.getContaBancaria().getCaminhoExtratos());
-                String filePath = fileDialog.open();
+                Optional<File> selectedFile = FileManager.getLocalFile(
+                        model.getContaBancaria().getCaminhoExtratos(),
+                        "Adicionar OFX",
+                        "Arquivo OFX",
+                        "ofx"
+                );
 
-                if (!StringUtils.isBlank(filePath)) {
-                    list = ofxTransformer.getExtratoList(filePath);
+                if (selectedFile.isPresent()) {
+                    List<Extrato> list = ofxTransformer.getExtratoList(selectedFile.get().getAbsolutePath());
                     new AddExtratoForm(model.getContaBancaria(), list);
                 }
 
-                display.dispose();
                 model.setContaBancaria(model.getContaBancaria());
             } catch (OFXTransformerException | FetchFailException e) {
                 CustomErrorThrower.throwError(e);
-                display.dispose();
             }
         });
     }

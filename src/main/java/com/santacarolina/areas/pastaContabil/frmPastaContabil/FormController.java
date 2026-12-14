@@ -2,9 +2,6 @@ package com.santacarolina.areas.pastaContabil.frmPastaContabil;
 
 import java.awt.EventQueue;
 
-import org.eclipse.swt.widgets.DirectoryDialog;
-import org.eclipse.swt.widgets.Display;
-import org.eclipse.swt.widgets.Shell;
 import org.jdesktop.swingx.combobox.ListComboBoxModel;
 
 import com.santacarolina.areas.bancario.contaBancaria.frmContaBancaria.ContaForm;
@@ -15,6 +12,7 @@ import com.santacarolina.exceptions.SaveFailException;
 import com.santacarolina.interfaces.AfterUpdateListener;
 import com.santacarolina.model.ContaBancaria;
 import com.santacarolina.util.CustomErrorThrower;
+import com.santacarolina.util.FileManager;
 import com.santacarolina.util.OptionDialog;
 import com.santacarolina.util.ViewInvoker;
 
@@ -45,15 +43,10 @@ public class FormController {
     private void pastaBoletoField_onLostFocus() { model.setPastaBoleto(view.getPastaBoletoField().getText()); }
 
     private void pastaBoletoButton_onClick() {
-        EventQueue.invokeLater(() -> {
-            Display display = new Display();
-            Shell shell = new Shell(display);
-            DirectoryDialog directoryDialog = new DirectoryDialog(shell);
-            directoryDialog.setText("Selecionar Pasta de Boleto");
-            directoryDialog.openDialog().ifPresent(p -> model.setPastaBoleto(p));
-            shell.close();
-            display.close();
-        });
+        EventQueue.invokeLater(() ->
+            FileManager.getDirectory(model.getPastaBoleto(), "Selecionar Pasta de Boleto")
+                .ifPresent(model::setPastaBoleto)
+        );
     }
 
     private void pathTextField_onClick() { model.setFolderPath(view.getPathTextField().getText()); }
@@ -80,15 +73,10 @@ public class FormController {
 
     //Ação para seleção de caminho da Pasta no sistema.
     private void selectPathButton_onClick() {
-        EventQueue.invokeLater(() -> {
-            Display display = new Display();
-            Shell shell = new Shell(display);
-            DirectoryDialog directoryDialog = new DirectoryDialog(shell);
-            directoryDialog.setText("Selecionar Pasta");
-            directoryDialog.openDialog().ifPresent(p -> model.setFolderPath(p));
-            shell.close();
-            display.close();
-        });
+        EventQueue.invokeLater(() ->
+            FileManager.getDirectory(model.getFolderPath(), "Selecionar Pasta")
+                .ifPresent(model::setFolderPath)
+        );
     }
 
     //Salvar Pasta no banco de dados

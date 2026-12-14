@@ -3,6 +3,7 @@ package com.santacarolina.areas.mainFrame.mainPage;
 import java.awt.Color;
 import java.awt.EventQueue;
 
+import javax.swing.JFrame;
 import javax.swing.JRootPane;
 
 import com.formdev.flatlaf.FlatDarkLaf;
@@ -103,15 +104,20 @@ public class MainFrameController implements Controller {
         JRootPane rootPane = view.getFrame().getRootPane();
         String changeIcon;
 
+        boolean customDecorations = JFrame.isDefaultLookAndFeelDecorated();
         if (FlatLaf.isLafDark()) {
             FlatLightLaf.setup();
-            rootPane.putClientProperty("JRootPane.titleBarBackground", Color.WHITE);
-            rootPane.putClientProperty("JRootPane.titleBarForeground", Color.BLACK);
+            if (customDecorations) {
+                rootPane.putClientProperty("JRootPane.titleBarBackground", Color.WHITE);
+                rootPane.putClientProperty("JRootPane.titleBarForeground", Color.BLACK);
+            }
             changeIcon = "icon/dark_icon.svg";
         } else {
             FlatDarkLaf.setup();
-            rootPane.putClientProperty("JRootPane.titleBarBackground", Color.DARK_GRAY);
-            rootPane.putClientProperty("JRootPane.titleBarForeground", Color.WHITE);
+            if (customDecorations) {
+                rootPane.putClientProperty("JRootPane.titleBarBackground", Color.DARK_GRAY);
+                rootPane.putClientProperty("JRootPane.titleBarForeground", Color.WHITE);
+            }
             changeIcon = "icon/light_icon.svg";
         }
 

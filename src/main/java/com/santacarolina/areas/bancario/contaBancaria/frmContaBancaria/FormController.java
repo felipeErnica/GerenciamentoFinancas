@@ -2,9 +2,6 @@ package com.santacarolina.areas.bancario.contaBancaria.frmContaBancaria;
 
 import java.awt.EventQueue;
 
-import org.eclipse.swt.widgets.DirectoryDialog;
-import org.eclipse.swt.widgets.Display;
-import org.eclipse.swt.widgets.Shell;
 import org.jdesktop.swingx.combobox.ListComboBoxModel;
 
 import com.santacarolina.areas.bancario.banco.frmBanco.BancoForm;
@@ -16,6 +13,7 @@ import com.santacarolina.interfaces.AfterUpdateListener;
 import com.santacarolina.interfaces.Controller;
 import com.santacarolina.model.Banco;
 import com.santacarolina.util.CustomErrorThrower;
+import com.santacarolina.util.FileManager;
 import com.santacarolina.util.OptionDialog;
 import com.santacarolina.util.ViewInvoker;
 
@@ -45,15 +43,10 @@ public class FormController implements Controller {
     }
 
     private void caminhoExtratosButton_onClick() {
-        EventQueue.invokeLater(() -> {
-            Display display = new Display();
-            Shell shell = new Shell(display);
-            DirectoryDialog directoryDialog = new DirectoryDialog(shell);
-            directoryDialog.setText("Selecionar Pasta de Extratos");
-            directoryDialog.openDialog().ifPresent(p -> model.setCaminhoExtratos(p));
-            shell.close();
-            display.close();
-        });
+        EventQueue.invokeLater(() ->
+            FileManager.getDirectory(model.getCaminhoExtratos(), "Selecionar Pasta de Extratos")
+                .ifPresent(model::setCaminhoExtratos)
+        );
     }
 
     private void caminhoExtratosField_onLostFocus() { model.setCaminhoExtratos(view.getCaminhoExtratosField().getText()); }

@@ -33,9 +33,10 @@ public class OFXTransformerImpl {
             List<Extrato> list = new ArrayList<>();
             File ofxFile = new File(filePath);
             AggregateUnmarshaller<ResponseEnvelope> unmarshaller = new AggregateUnmarshaller<>(ResponseEnvelope.class);
-            FileInputStream inputStream = new FileInputStream(ofxFile);
-
-            ResponseEnvelope envelope = unmarshaller.unmarshal(inputStream);
+            ResponseEnvelope envelope;
+            try (FileInputStream inputStream = new FileInputStream(ofxFile)) {
+                envelope = unmarshaller.unmarshal(inputStream);
+            }
             BankingResponseMessageSet response = (BankingResponseMessageSet) envelope.getMessageSet(MessageSetType.banking);
             for (BankStatementResponseTransaction statement : response.getStatementResponses()) {
                 BankStatementResponse statementResponse = statement.getMessage();

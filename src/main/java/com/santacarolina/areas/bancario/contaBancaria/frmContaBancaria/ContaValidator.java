@@ -1,8 +1,5 @@
 package com.santacarolina.areas.bancario.contaBancaria.frmContaBancaria;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Optional;
 
 import javax.swing.JOptionPane;
@@ -13,6 +10,7 @@ import com.santacarolina.dao.ContaDAO;
 import com.santacarolina.exceptions.FetchFailException;
 import com.santacarolina.model.ContaBancaria;
 import com.santacarolina.util.OptionDialog;
+import com.santacarolina.util.PathResolver;
 import com.santacarolina.util.ValidatorViolations;
 
 /**
@@ -51,8 +49,7 @@ public class ContaValidator {
     }
 
     private static boolean caminhoNaoExiste(String caminhoExtratos) {
-        Path path = Paths.get(caminhoExtratos);
-        return Files.notExists(path);
+        return !PathResolver.isExistingDirectory(caminhoExtratos);
     }
 
     private static boolean apelidoExiste(FormModel model) throws FetchFailException {

@@ -4,10 +4,6 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.eclipse.swt.SWT;
-import org.eclipse.swt.widgets.Display;
-import org.eclipse.swt.widgets.FileDialog;
-import org.eclipse.swt.widgets.Shell;
 import org.jdesktop.swingx.combobox.ListComboBoxModel;
 
 import com.santacarolina.areas.documentos.frmSelectNFe.SelectNFeForm;
@@ -19,6 +15,7 @@ import com.santacarolina.exceptions.SaveFailException;
 import com.santacarolina.interfaces.Controller;
 import com.santacarolina.model.DocumentoFiscal;
 import com.santacarolina.model.PastaContabil;
+import com.santacarolina.util.FileManager;
 import com.santacarolina.util.NfeTransformer;
 import com.santacarolina.util.OptionDialog;
 import com.santacarolina.util.ValidatorViolations;
@@ -55,30 +52,23 @@ public class FormController implements Controller {
             ValidatorViolations.violateEmptyFields("Pasta Contábil");
             return;
         }
-        Display display = new Display();
-        Shell shell = new Shell();
-        FileDialog fd = new FileDialog(shell, SWT.MULTI);
-        fd.setText("Importar NFe");
-        fd.setFilterNames(new String[]{"Arquivo XML"});
-        fd.setFilterExtensions(new String[]{"*.xml"});
-        fd.setFilterPath(model.getPastaContabil().getCaminhoPasta());
-        String test = fd.open();
-        List<DocumentoFiscal> nfeList = new ArrayList<>();
-        if (test != null) nfeList = importNfe(fd);
-        shell.close();
-        display.close();
+        List<File> selectedFiles = FileManager.getMultipleFiles(
+                model.getPastaContabil().getCaminhoPasta(),
+                "Importar NFe",
+                "Arquivo XML",
+                "xml"
+        );
+        List<DocumentoFiscal> nfeList = selectedFiles.isEmpty() ? new ArrayList<>() : importNfe(selectedFiles);
         if (!nfeList.isEmpty()) SelectNFeForm.openListNFe(nfeList);
         view.getDialog().dispose();
     }
 
-    private List<DocumentoFiscal> importNfe(FileDialog fd) {
+    private List<DocumentoFiscal> importNfe(List<File> files) {
         List<String> failedFiles = new ArrayList<>();
         List<String> nfeExists = new ArrayList<>();
         List<DocumentoFiscal> nfeList = new ArrayList<>();
         DocumentoDAO dao = new DocumentoDAO();
-        String[] strings = fd.getFileNames();
-        for (String string : strings) {
-            File nfe = new File(fd.getFilterPath() + "/" + string);
+        for (File nfe : files) {
             try {
                 DocumentoFiscal nfeDoc = NfeTransformer.transformNFe(nfe);
                 nfeDoc.setPasta(model.getPastaContabil());

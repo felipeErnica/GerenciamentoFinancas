@@ -54,7 +54,7 @@ public class EditTableControllerImpl {
             Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
             try {
                 String data = clipboard.getData(DataFlavor.stringFlavor).toString();
-                String[] dataRow = data.split("\n");
+                String[] dataRow = data.split("\\R");
                 if (dataRow.length == 1) pasteSingleLine(dataRow[0]);
                 else pasteMultipleLines(dataRow);
             } catch (UnsupportedFlavorException | IOException ex) {

@@ -1,12 +1,9 @@
 package com.santacarolina.areas.relatorio;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-
 import org.apache.commons.lang3.StringUtils;
 
 import com.santacarolina.util.OptionDialog;
+import com.santacarolina.util.PathResolver;
 import com.santacarolina.util.ValidatorViolations;
 
 public class RelatorioValidator {
@@ -40,7 +37,6 @@ public class RelatorioValidator {
     }
 
     private static boolean caminhoInvalido(String caminho) {
-        Path path = Paths.get(caminho);
-        return Files.notExists(path);
+        return !PathResolver.isExistingDirectory(caminho);
     }
 }

@@ -87,7 +87,7 @@ public  class EditableTablePanel<T>  extends JPanel {
         Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
         try {
             String data = clipboard.getData(DataFlavor.stringFlavor).toString();
-            String[] dataRow = data.split("\n");
+            String[] dataRow = data.split("\\R");
             int row = table.getSelectedRow();
             int column = table.getSelectedColumn();
             for (String s : dataRow) {
@@ -112,7 +112,7 @@ public  class EditableTablePanel<T>  extends JPanel {
 
         private void initComponents(){
 
-            JMenuItem deleteItem = new JMenuItem("Excluir Linha", new FlatSVGIcon("icon/delete_doc_icon.svg"));
+            JMenuItem deleteItem = new JMenuItem("Excluir Linha", new FlatSVGIcon("icon/delete_icon.svg"));
             JMenuItem pasteItem = new JMenuItem("Colar", new FlatSVGIcon("icon/paste_icon.svg"));
 
             deleteItem.addActionListener(e -> {

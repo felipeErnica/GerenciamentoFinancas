@@ -5,9 +5,6 @@ import java.io.IOException;
 
 import javax.swing.JOptionPane;
 
-import org.eclipse.swt.widgets.DirectoryDialog;
-import org.eclipse.swt.widgets.Display;
-import org.eclipse.swt.widgets.Shell;
 import org.jdesktop.swingx.combobox.ListComboBoxModel;
 
 import com.santacarolina.areas.relatorio.excel.ExportExcel;
@@ -16,6 +13,7 @@ import com.santacarolina.exceptions.FetchFailException;
 import com.santacarolina.interfaces.AfterUpdateListener;
 import com.santacarolina.interfaces.Controller;
 import com.santacarolina.util.CustomErrorThrower;
+import com.santacarolina.util.FileManager;
 import com.santacarolina.util.OptionDialog;
 import com.santacarolina.util.ViewInvoker;
 
@@ -52,15 +50,10 @@ public class FormController implements Controller {
     }
 
     private void caminhoButton_onClick() {
-        EventQueue.invokeLater(() -> {
-            Display display = new Display();
-            Shell shell = new Shell(display);
-            DirectoryDialog directoryDialog = new DirectoryDialog(shell);
-            directoryDialog.setText("Selecionar Pasta");
-            directoryDialog.openDialog().ifPresent(p -> model.selecionaCaminho(p));
-            shell.close();
-            display.close();
-        });
+        EventQueue.invokeLater(() ->
+            FileManager.getDirectory(model.getCaminho(), "Selecionar Pasta")
+                .ifPresent(model::selecionaCaminho)
+        );
     }
 
     private void caminho_onLostFocus() { model.setCaminho(view.getCaminho().getText()); }

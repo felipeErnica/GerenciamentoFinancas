@@ -2,8 +2,10 @@ package com.santacarolina.areas.mainFrame.mainPage;
 
 import java.awt.BorderLayout;
 import java.awt.Container;
+import java.awt.Image;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -32,7 +34,16 @@ public class MainView implements PropertyChangeListener {
 
     private void initComponents() {
         frame = new JFrame("Gerenciamento de Finanças");
-        frame.setIconImage(new FlatSVGIcon("icon/main_icon.svg").getImage());
+        FlatSVGIcon mainIcon = new FlatSVGIcon("icon/main_icon.svg");
+        List<Image> icons = List.of(
+                mainIcon.derive(16, 16).getImage(),
+                mainIcon.derive(24, 24).getImage(),
+                mainIcon.derive(32, 32).getImage(),
+                mainIcon.derive(48, 48).getImage(),
+                mainIcon.derive(64, 64).getImage(),
+                mainIcon.derive(128, 128).getImage()
+        );
+        frame.setIconImages(icons);
 
         logoutButton = new JButton(new FlatSVGIcon("icon/login_icon.svg"));
         MenuDecorator.paintControlButton(logoutButton);
