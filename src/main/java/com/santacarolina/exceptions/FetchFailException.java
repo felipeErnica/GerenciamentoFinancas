@@ -16,6 +16,10 @@ public class FetchFailException extends Exception implements CustomException {
         super("ERRO: Não foi possível recuperar os dados no servidor!");
         logger.error(e);
     }
+    public FetchFailException(Throwable e, String msg, Logger logger) {
+        super(msg);
+        logger.error(e);
+    }
 
     public String getMessageTitle(){
         return "Falha na Comunicação!";

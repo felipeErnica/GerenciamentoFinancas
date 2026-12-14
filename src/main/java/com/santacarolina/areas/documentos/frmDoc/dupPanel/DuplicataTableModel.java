@@ -59,8 +59,8 @@ public class DuplicataTableModel implements EditTableModel<DuplicataDTO> {
     @Override
     public boolean isCellEditable(int rowIndex, int columnIndex) {
         return switch (columnIndex) {
-            case 0, 1, 3, 5 -> false;
-            case 2, 4 -> true;
+            case 0, 1, 3 -> false;
+            case 2, 4, 5 -> true;
             default -> throw new IllegalStateException("Unexpected value: " + columnIndex);
         };
     }
@@ -113,6 +113,7 @@ public class DuplicataTableModel implements EditTableModel<DuplicataDTO> {
                     d.setValor(0d);
                 }
             }
+            case 5 -> d.setBoletoCaminho(value);
         }
 
     }

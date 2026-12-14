@@ -1,4 +1,3 @@
-
 package com.santacarolina.dto;
 
 import java.time.LocalDate;

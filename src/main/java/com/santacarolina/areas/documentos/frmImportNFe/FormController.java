@@ -85,7 +85,8 @@ public class FormController implements Controller {
                 if (dao.findEqualNota(nfeDoc).isPresent()) nfeExists.add(nfeDoc.toString());
                 else nfeList.add(nfeDoc);
             } catch (NFeException | FetchFailException | SaveFailException e) {
-                failedFiles.add(nfe.getAbsolutePath());
+                e.printStackTrace();
+                failedFiles.add(nfe.getAbsolutePath() + " - " + e.getMessage());
             }
         }
         if (!failedFiles.isEmpty()) {

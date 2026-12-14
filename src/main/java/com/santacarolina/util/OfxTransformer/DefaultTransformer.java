@@ -15,6 +15,7 @@ public class DefaultTransformer implements OFXTransformer {
             Extrato e = new Extrato();
             LocalDate localDate = transaction.getDatePosted().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
             e.setDataTransacao(localDate);
+            e.setCategoriaExtrato(transaction.getName());
             e.setDescricao(transaction.getMemo());
             e.setValor(transaction.getAmount());
             return e;
@@ -22,5 +23,4 @@ public class DefaultTransformer implements OFXTransformer {
             throw new OFXTransformerException();
         }
     }
-
 }

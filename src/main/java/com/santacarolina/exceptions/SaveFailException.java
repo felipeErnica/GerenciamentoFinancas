@@ -9,6 +9,11 @@ public class SaveFailException extends Exception implements CustomException{
         logger.error(e);
     }
 
+    public SaveFailException(Throwable e, String msg, Logger logger) {
+        super(msg);
+        logger.error(e);
+    }
+
     @Override
     public String getMessageTitle() {
         return "Falha ao Salvar";

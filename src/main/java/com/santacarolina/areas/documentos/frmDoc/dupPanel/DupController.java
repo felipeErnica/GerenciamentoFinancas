@@ -1,10 +1,14 @@
 package com.santacarolina.areas.documentos.frmDoc.dupPanel;
 
-import java.awt.EventQueue;
-import java.awt.Point;
+import java.awt.*;
+import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import javax.swing.SwingConstants;
+import javax.swing.*;
+import javax.swing.event.CellEditorListener;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.TableModelEvent;
+import javax.swing.event.TableModelListener;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableColumnModel;
 
@@ -38,13 +42,17 @@ public class DupController implements EditTableController {
         DefaultTableCellRenderer defaultRenderer = new DefaultTableCellRenderer();
         defaultRenderer.setHorizontalAlignment(SwingConstants.CENTER);
 
+        JTextField boletoField = new JTextField();
+        boletoField.addMouseListener((DoubleClickListener) this::caminhoBoleto_doubleClick);
+        DefaultCellEditor boletoCellEditor = new DefaultCellEditor(boletoField);
+
         TableColumnModel columnModel = view.getTable().getColumnModel();
         columnModel.getColumn(0).setCellRenderer(defaultRenderer);
         columnModel.getColumn(1).setCellRenderer(defaultRenderer);
         columnModel.getColumn(2).setCellRenderer(defaultRenderer);
         columnModel.getColumn(3).setCellRenderer(defaultRenderer);
+        columnModel.getColumn(5).setCellEditor(boletoCellEditor);
 
-        view.getTable().addMouseListener((DoubleClickListener) this::caminhoBoleto_doubleClick);
         view.getPagtoComboBox().addActionListener(e -> pagtoComboBox_afterUpdate());
         view.getAddButton().addActionListener(e -> addButton_onClick());
         view.getAddDadoBancario().addActionListener(e -> addDadoBancario_onClick());
@@ -71,13 +79,13 @@ public class DupController implements EditTableController {
 
     private void caminhoBoleto_doubleClick(MouseEvent e){
         Point point = e.getPoint();
-        int column = view.getTable().columnAtPoint(point);
-        int row = view.getTable().rowAtPoint(point);
-        if (column == 5 && model.getTipoPagamento() == TipoPagamento.BOLETO) {
+        int row = view.getTable().getEditingRow();
+        if (model.getTipoPagamento() == TipoPagamento.BOLETO) {
             DuplicataDTO dup = model.getObject(row);
             if (dup.getBoletoCaminho() == null || dup.getBoletoCaminho().isEmpty()) {
                 String caminhoPastaBoleto = model.getCaminhoPastaBoleto();
                 String path = FileManager.getFile(caminhoPastaBoleto).orElse("");
+                view.getTable().getCellEditor().stopCellEditing();
                 dup.setBoletoCaminho(path);
             }
             else FileManager.openFile(dup.getBoletoCaminho());

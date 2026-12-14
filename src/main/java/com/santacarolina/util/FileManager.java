@@ -21,8 +21,8 @@ public class FileManager {
         Shell shell = new Shell(display);
         FileDialog fileChooser = new FileDialog(shell);
         fileChooser.setText("Selecionar Arquivo");
-        fileChooser.setFilterNames(new String[] {"Arquivo PDF"});
-        fileChooser.setFilterExtensions(new String[] {"*.pdf"});
+        fileChooser.setFilterNames(new String[] {"Todos os Arquivos", "Arquivo PDF", "Arquivos JPEG"});
+        fileChooser.setFilterExtensions(new String[] {"*", "*.pdf", "*.jpeg"});
         fileChooser.setFilterPath(path);
         String filePath = fileChooser.open();
         shell.close();

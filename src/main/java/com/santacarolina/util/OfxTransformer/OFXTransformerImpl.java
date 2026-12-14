@@ -11,7 +11,6 @@ import com.webcohesion.ofx4j.domain.data.banking.BankingResponseMessageSet;
 import com.webcohesion.ofx4j.domain.data.common.Transaction;
 import com.webcohesion.ofx4j.io.AggregateUnmarshaller;
 import com.webcohesion.ofx4j.io.OFXParseException;
-import org.apache.commons.lang3.StringUtils;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -26,15 +25,7 @@ public class OFXTransformerImpl {
 
     public OFXTransformerImpl(ContaBancaria conta) {
         this.conta = conta;
-        if (StringUtils.isBlank(conta.getBanco().getApelidoBanco())) {
-            transformer = new DefaultTransformer();
-        } else {
-            switch (conta.getBanco().getApelidoBanco()) {
-                case "BB" -> transformer = new BBTransformer();
-                case "SICREDI" -> transformer = new SicrediTransformer();
-                default -> transformer = new DefaultTransformer();
-            }
-        }
+        transformer = new DefaultTransformer();
     }
 
     public List<Extrato> getExtratoList(String filePath) throws OFXTransformerException {
@@ -43,6 +34,7 @@ public class OFXTransformerImpl {
             File ofxFile = new File(filePath);
             AggregateUnmarshaller<ResponseEnvelope> unmarshaller = new AggregateUnmarshaller<>(ResponseEnvelope.class);
             FileInputStream inputStream = new FileInputStream(ofxFile);
+
             ResponseEnvelope envelope = unmarshaller.unmarshal(inputStream);
             BankingResponseMessageSet response = (BankingResponseMessageSet) envelope.getMessageSet(MessageSetType.banking);
             for (BankStatementResponseTransaction statement : response.getStatementResponses()) {
@@ -54,7 +46,8 @@ public class OFXTransformerImpl {
                 }
             }
             return list;
-        } catch (IOException | OFXParseException e) {
+        } catch (IOException | OFXParseException | IllegalStateException e) {
+            e.printStackTrace();
             throw new OFXTransformerException();
         }
     }

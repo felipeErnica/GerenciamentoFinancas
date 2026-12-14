@@ -68,7 +68,13 @@ public class HomePageModel implements ViewUpdater {
         LocalDate dateNow = LocalDate.now();
         if (pastaContabil == null) mostValuablePasta(); 
         if (dataInicio == null) dataInicio = LocalDate.of(dateNow.getYear() - 1, dateNow.getMonthValue(), 1);
-        if (dataFim == null) dataFim = LocalDate.of(dateNow.getYear(), dateNow.getMonthValue() + 1, 1).minusDays(1);
+        if (dataFim == null) {
+            if (dateNow.getMonthValue() == 12) {
+                dataFim = LocalDate.of(dateNow.getYear(), 12, 31);
+            } else {
+                dataFim = LocalDate.of(dateNow.getYear(), dateNow.getMonthValue() + 1, 1).minusDays(1);
+            }
+        }
         filteredList = unfilteredList;
     }
 

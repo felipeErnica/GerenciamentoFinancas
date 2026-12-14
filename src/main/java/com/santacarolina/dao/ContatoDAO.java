@@ -33,7 +33,7 @@ public class ContatoDAO {
         try {
             return apiRequest.getRequest(query);
         } catch (URISyntaxException | IOException | InterruptedException e) {
-            throw new FetchFailException(e, logger);
+            throw new FetchFailException(e, "Verifique se não há contatos com o mesmo CPF!", logger);
         }
     }
 
@@ -42,7 +42,7 @@ public class ContatoDAO {
         try {
             return apiRequest.getRequest(query);
         } catch (URISyntaxException | IOException | InterruptedException e) {
-            throw new FetchFailException(e, logger);
+            throw new FetchFailException(e, "Verifique se não há contatos com o mesmo CNPJ!", logger);
         }
     }
 
@@ -51,7 +51,7 @@ public class ContatoDAO {
         try {
             return apiRequest.getRequest(query);
         } catch (URISyntaxException | IOException | InterruptedException e) {
-            throw new FetchFailException(e, logger);
+            throw new FetchFailException(e, "Verifique se não há contatos com o mesmo IE!",logger);
         }
     }
 
@@ -68,7 +68,7 @@ public class ContatoDAO {
         try {
             return apiRequest.postRequestWithResponse(MAPPING, c);
         } catch (InterruptedException | IOException | URISyntaxException e) {
-            throw new SaveFailException(e, logger);
+            throw new SaveFailException(e, "Falha ao atualizar as informações do Contato!", logger);
         } 
     }
 
