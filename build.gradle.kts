@@ -263,7 +263,7 @@ tasks.register("installWindows") {
                 ${'$'}shortcut = ${'$'}wsh.CreateShortcut(${'$'}lnkPath)
                 ${'$'}shortcut.TargetPath = ${'$'}env:APP_JAVAW_PATH
                 ${'$'}shortcut.Arguments = '-cp "' + ${'$'}env:APP_LIB_GLOB + '" ' + ${'$'}env:APP_MAIN_CLASS
-                ${'$'}shortcut.WorkingDirectory = ${'$'}env:APP_CURRENT_DIR
+                ${'$'}shortcut.WorkingDirectory = ${'$'}env:APP_BASE_DIR
                 ${'$'}shortcut.IconLocation = ${'$'}env:APP_ICON_PATH + ',0'
                 ${'$'}shortcut.Description = ${'$'}env:APP_DESCRIPTION
                 ${'$'}shortcut.Save()
@@ -282,7 +282,7 @@ tasks.register("installWindows") {
             put("APP_JAVAW_PATH", javawPath)
             put("APP_LIB_GLOB", currentDir.resolve("lib").toAbsolutePath().toString() + "\\*")
             put("APP_MAIN_CLASS", mainClassName)
-            put("APP_CURRENT_DIR", currentDir.toAbsolutePath().toString())
+            put("APP_BASE_DIR", baseDir.toAbsolutePath().toString())
             put("APP_ICON_PATH", iconTarget.toAbsolutePath().toString())
             put("APP_DESCRIPTION", "Sistema de Gerenciamento de Finanças")
         }

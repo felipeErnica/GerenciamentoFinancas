@@ -28,6 +28,7 @@ public final class UpdateApplier {
     public static final String INSTALL_DIR_PROPERTY = "financas.installDir";
     private static final String APP_NAME = "GerenciamentoFinancas";
     private static final String MAIN_CLASS = GerenciamentoFinancas.class.getName();
+    private static final String UPDATE_LOG_FILE = "last-update.log";
 
     private static final Logger logger = LogManager.getLogger(UpdateApplier.class);
 
@@ -82,29 +83,33 @@ public final class UpdateApplier {
 
     static Process launchLinuxHelper(Path baseInstallDir, long pidToWait, boolean relaunch) throws IOException {
         Path script = writeLinuxHelperScript(baseInstallDir, relaunch);
+        Path logFile = baseInstallDir.resolve(UPDATE_LOG_FILE);
         return new ProcessBuilder("/bin/sh", script.toAbsolutePath().toString(), Long.toString(pidToWait),
                 baseInstallDir.toAbsolutePath().toString())
+                .directory(baseInstallDir.toFile())
                 .redirectInput(ProcessBuilder.Redirect.from(new File("/dev/null")))
-                .redirectOutput(ProcessBuilder.Redirect.DISCARD)
-                .redirectError(ProcessBuilder.Redirect.DISCARD)
+                .redirectErrorStream(true)
+                .redirectOutput(ProcessBuilder.Redirect.to(logFile.toFile()))
                 .start();
     }
 
     static Path writeLinuxHelperScript(Path baseInstallDir, boolean relaunch) throws IOException {
         Path script = baseInstallDir.resolve("apply-update.sh");
         String relaunchCmd = relaunch
-                ? "nohup \"$LAUNCHER\" >/dev/null 2>&1 &\n"
+                ? "echo \"[updater] Relançando aplicativo: $LAUNCHER\"\nnohup \"$LAUNCHER\" >/dev/null 2>&1 &\n"
                 : "";
         String content = """
                 #!/bin/sh
                 set -eu
                 PID="$1"
                 BASE_DIR="$2"
+                cd "$BASE_DIR"
                 CURRENT_DIR="$BASE_DIR/current"
                 PREVIOUS_DIR="$BASE_DIR/previous"
                 STAGING_DIR="$BASE_DIR/staging"
                 LAUNCHER="$CURRENT_DIR/bin/%s"
 
+                echo "[updater] Aguardando encerramento do PID $PID..."
                 i=0
                 while [ "$PID" -gt 0 ] && kill -0 "$PID" 2>/dev/null && [ "$i" -lt 60 ]; do
                   sleep 0.25
@@ -113,10 +118,18 @@ public final class UpdateApplier {
 
                 rm -rf "$PREVIOUS_DIR"
                 if [ -d "$CURRENT_DIR" ]; then
+                  echo "[updater] Movendo current -> previous"
                   mv "$CURRENT_DIR" "$PREVIOUS_DIR"
                 fi
 
+                if [ -e "$CURRENT_DIR" ]; then
+                  echo "[updater] ERRO: $CURRENT_DIR ainda existe após tentativa de backup."
+                  exit 1
+                fi
+
+                echo "[updater] Promovendo staging -> current"
                 if ! mv "$STAGING_DIR" "$CURRENT_DIR"; then
+                  echo "[updater] Falha ao promover staging; executando rollback."
                   if [ -d "$PREVIOUS_DIR" ]; then
                     mv "$PREVIOUS_DIR" "$CURRENT_DIR"
                   fi
@@ -124,6 +137,7 @@ public final class UpdateApplier {
                 fi
 
                 chmod +x "$LAUNCHER" 2>/dev/null || true
+                echo "[updater] Atualização concluída com sucesso."
                 %s""".formatted(APP_NAME, relaunchCmd);
 
         Files.writeString(script, content, StandardCharsets.UTF_8);
@@ -135,6 +149,7 @@ public final class UpdateApplier {
 
     static Process launchWindowsHelper(Path baseInstallDir, long pidToWait, boolean relaunch) throws IOException {
         Path script = writeWindowsHelperScript(baseInstallDir, relaunch);
+        Path logFile = baseInstallDir.resolve(UPDATE_LOG_FILE);
         Path javawCandidate = Paths.get(System.getProperty("java.home"), "bin", "javaw.exe");
         String javawPath = Files.exists(javawCandidate) ? javawCandidate.toAbsolutePath().toString() : "javaw.exe";
 
@@ -146,6 +161,9 @@ public final class UpdateApplier {
                 "-ExecutionPolicy", "Bypass",
                 "-File", script.toAbsolutePath().toString()
         );
+        pb.directory(baseInstallDir.toFile());
+        pb.redirectErrorStream(true);
+        pb.redirectOutput(ProcessBuilder.Redirect.to(logFile.toFile()));
         pb.environment().put("UPDATER_PID", Long.toString(pidToWait));
         pb.environment().put("UPDATER_BASE_DIR", baseInstallDir.toAbsolutePath().toString());
         pb.environment().put("UPDATER_JAVAW", javawPath);
@@ -158,40 +176,56 @@ public final class UpdateApplier {
         String relaunchBlock = relaunch
                 ? """
                   $libGlob = Join-Path $currentDir 'lib\\*'
-                  Start-Process -FilePath $env:UPDATER_JAVAW -ArgumentList ('-cp "' + $libGlob + '" ' + $env:UPDATER_MAIN_CLASS) -WorkingDirectory $currentDir
+                  Write-Output "[updater] Relançando aplicativo em $baseDir"
+                  Start-Process -FilePath $env:UPDATER_JAVAW -ArgumentList ('-cp "' + $libGlob + '" ' + $env:UPDATER_MAIN_CLASS) -WorkingDirectory $baseDir
                   """
                 : "";
         String content = """
                 $ErrorActionPreference = 'Stop'
                 $pidToWait = [int]$env:UPDATER_PID
                 $baseDir = $env:UPDATER_BASE_DIR
+                Set-Location -LiteralPath $baseDir
+
                 $currentDir = Join-Path $baseDir 'current'
                 $previousDir = Join-Path $baseDir 'previous'
                 $stagingDir = Join-Path $baseDir 'staging'
 
+                Write-Output "[updater] Iniciando atualização em $baseDir (aguardando PID $pidToWait)"
                 if ($pidToWait -gt 0) {
                     Wait-Process -Id $pidToWait -Timeout 15 -ErrorAction SilentlyContinue
+                    Start-Sleep -Milliseconds 300
                 }
 
                 $movedCurrent = $false
-                for ($attempt = 0; $attempt -lt 15; $attempt++) {
+                $lastError = ''
+                for ($attempt = 1; $attempt -le 15; $attempt++) {
                     try {
-                        if (Test-Path $previousDir) { Remove-Item -Recurse -Force $previousDir }
-                        if (Test-Path $currentDir) {
-                            Move-Item -Force $currentDir $previousDir
+                        if (Test-Path -LiteralPath $previousDir) {
+                            Remove-Item -LiteralPath $previousDir -Recurse -Force
+                        }
+                        if (Test-Path -LiteralPath $currentDir) {
+                            Move-Item -LiteralPath $currentDir -Destination $previousDir -Force
                             $movedCurrent = $true
                         }
                         break
                     } catch {
+                        $lastError = $_.Exception.Message
+                        Write-Output "[updater] Tentativa $attempt/15 falhou ao mover current: $lastError"
                         Start-Sleep -Milliseconds 500
                     }
                 }
 
+                if (Test-Path -LiteralPath $currentDir) {
+                    throw "Não foi possível mover '$currentDir' após 15 tentativas: $lastError"
+                }
+
                 try {
-                    Move-Item -Force $stagingDir $currentDir
+                    Write-Output "[updater] Promovendo staging -> current"
+                    Move-Item -LiteralPath $stagingDir -Destination $currentDir -Force
                 } catch {
-                    if ($movedCurrent -and (Test-Path $previousDir) -and -not (Test-Path $currentDir)) {
-                        Move-Item -Force $previousDir $currentDir
+                    Write-Output "[updater] Falha ao promover staging: $($_.Exception.Message). Executando rollback."
+                    if ($movedCurrent -and (Test-Path -LiteralPath $previousDir) -and -not (Test-Path -LiteralPath $currentDir)) {
+                        Move-Item -LiteralPath $previousDir -Destination $currentDir -Force
                     }
                     throw
                 }
@@ -199,6 +233,7 @@ public final class UpdateApplier {
                 $guiLauncher = Join-Path $currentDir 'bin\\%s-gui.bat'
                 $guiContent = "@echo off`r`nstart `"`" `"$($env:UPDATER_JAVAW)`" -cp `"%%~dp0..\\lib\\*`" $($env:UPDATER_MAIN_CLASS)`r`n"
                 Set-Content -Path $guiLauncher -Value $guiContent -Encoding ASCII
+                Write-Output "[updater] Atualização concluída com sucesso."
                 %s""".formatted(APP_NAME, relaunchBlock);
 
         Files.writeString(script, content.replace("\n", "\r\n"), StandardCharsets.UTF_8);

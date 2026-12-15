@@ -88,7 +88,7 @@ try {
         $shortcut = $wsh.CreateShortcut($lnkPath)
         $shortcut.TargetPath = $javawPath
         $shortcut.Arguments = '-cp "' + (Join-Path $currentDir 'lib\*') + '" ' + $mainClass
-        $shortcut.WorkingDirectory = $currentDir
+        $shortcut.WorkingDirectory = $baseDir
         if (Test-Path $iconPath) { $shortcut.IconLocation = "$iconPath,0" }
         $shortcut.Description = 'Sistema de Gerenciamento de Finanças'
         $shortcut.Save()

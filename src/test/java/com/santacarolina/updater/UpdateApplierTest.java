@@ -14,7 +14,7 @@ import com.santacarolina.util.PathResolver;
 class UpdateApplierTest {
 
     @Test
-    void linuxHelperSwapsStagingToCurrentAndPreservesPrevious(@TempDir Path tempDir) throws Exception {
+    void linuxHelperSwapsStagingToCurrentPreservesPreviousAndWritesLog(@TempDir Path tempDir) throws Exception {
         if (!PathResolver.isLinux()) return;
 
         Path currentBin = Files.createDirectories(tempDir.resolve("current/bin"));
@@ -35,17 +35,24 @@ class UpdateApplierTest {
         assertTrue(Files.isRegularFile(tempDir.resolve("current/lib/app-1.1.0.jar")));
         assertTrue(Files.isExecutable(tempDir.resolve("current/bin/GerenciamentoFinancas")));
         assertTrue(Files.isRegularFile(tempDir.resolve("previous/lib/app-1.0.0.jar")));
+        Path logFile = tempDir.resolve("last-update.log");
+        assertTrue(Files.isRegularFile(logFile));
+        assertTrue(Files.readString(logFile).contains("Atualização concluída com sucesso."));
     }
 
     @Test
-    void writesWindowsHelperScriptWithRollbackAndGuiLauncher(@TempDir Path tempDir) throws Exception {
+    void writesWindowsHelperScriptAvoidingCurrentDirLockAndNestedStaging(@TempDir Path tempDir) throws Exception {
         Path script = UpdateApplier.writeWindowsHelperScript(tempDir, true);
         String content = Files.readString(script);
 
-        assertTrue(content.contains("Move-Item -Force $currentDir $previousDir"));
-        assertTrue(content.contains("Move-Item -Force $stagingDir $currentDir"));
-        assertTrue(content.contains("Move-Item -Force $previousDir $currentDir"));
+        assertTrue(content.contains("Set-Location -LiteralPath $baseDir"));
+        assertTrue(content.contains("Move-Item -LiteralPath $currentDir -Destination $previousDir -Force"));
+        assertTrue(content.contains("if (Test-Path -LiteralPath $currentDir) {"));
+        assertTrue(content.contains("Move-Item -LiteralPath $stagingDir -Destination $currentDir -Force"));
+        assertTrue(content.contains("Move-Item -LiteralPath $previousDir -Destination $currentDir -Force"));
         assertTrue(content.contains("Start-Process -FilePath $env:UPDATER_JAVAW"));
+        assertTrue(content.contains("-WorkingDirectory $baseDir"));
+        assertFalse(content.contains("-WorkingDirectory $currentDir"));
         assertTrue(content.contains("%~dp0..\\lib\\*"));
     }
 
