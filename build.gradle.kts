@@ -387,6 +387,7 @@ val packageRelease = tasks.register("packageRelease") {
     val icoIconFile = layout.projectDirectory.file("src/main/resources/icon/main_icon.ico").asFile
     val mandatoryProp = providers.gradleProperty("mandatory").map { it.toBoolean() }.orElse(true)
     val releaseNotesProp = providers.gradleProperty("releaseNotes").orElse("Melhorias gerais e correções.")
+    val releaseNotesFileProp = providers.gradleProperty("releaseNotesFile")
     val minJavaProp = providers.gradleProperty("minJavaVersion").map { it.toInt() }.orElse(21)
 
     doLast {
@@ -414,13 +415,21 @@ val packageRelease = tasks.register("packageRelease") {
             .replace("\n", "\\n")
             .replace("\r", "\\n")
 
+        val releaseNotesText = releaseNotesFileProp.orNull
+            ?.takeIf { it.isNotBlank() }
+            ?.let { Path.of(it) }
+            ?.takeIf { Files.isRegularFile(it) }
+            ?.let { Files.readString(it, Charsets.UTF_8).trim() }
+            ?.takeIf { it.isNotBlank() }
+            ?: releaseNotesProp.get()
+
         val manifestJson = """
             {
               "version": "${jsonEscape(appVer)}",
               "mandatory": ${mandatoryProp.get()},
               "minJavaVersion": ${minJavaProp.get()},
               "releaseDate": "${LocalDate.now()}",
-              "changelog": "${jsonEscape(releaseNotesProp.get())}",
+              "changelog": "${jsonEscape(releaseNotesText)}",
               "fileName": "${jsonEscape(zipPath.fileName.toString())}",
               "sha256": "$sha256"
             }
