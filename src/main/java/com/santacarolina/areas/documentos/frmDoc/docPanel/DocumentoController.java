@@ -40,6 +40,7 @@ public class DocumentoController {
         view.getUserFolderComboBox().setModel(new ListComboBoxModel<>(new PastaDAO().findAll()));
 
         view.getDocPath().addMouseListener((DoubleClickListener) e -> docPath_doubleClick());
+        view.getDocPath().addFocusListener((AfterUpdateListener) e -> docPath_afterUpdate());
         view.getSenderComboBox().addActionListener(e -> senderComboBox_afterUpdate());
         view.getAddNewContactButton().addActionListener(e -> addNewContactButton_onClick());
         view.getUserFolderComboBox().addActionListener(e -> userFolderComboBox_afterUpdate());
@@ -49,6 +50,7 @@ public class DocumentoController {
         view.getDocNumber().addFocusListener((AfterUpdateListener) e -> docNumber_afterUpdate());
         view.getFluxoComboBox().addActionListener(e -> fluxoComboBox_onSelect());
     }
+
 
     private void fluxoComboBox_onSelect() {
         FluxoCaixa fluxoCaixa = (FluxoCaixa) view.getFluxoComboBox().getSelectedItem();
@@ -114,6 +116,11 @@ public class DocumentoController {
             String path = FileManager.getFile(model.getCaminhoPasta()).orElse("");
             model.setDocPath(path);
         } else FileManager.openFile(view.getDocPath().getText());
+    }
+
+    private void docPath_afterUpdate() {
+        String path = view.getDocPath().getText();
+        model.setDocPath(path);
     }
 
 }

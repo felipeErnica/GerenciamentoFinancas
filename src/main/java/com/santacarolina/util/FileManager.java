@@ -2,8 +2,10 @@ package com.santacarolina.util;
 
 import java.awt.Component;
 import java.awt.Desktop;
+import java.awt.Dimension;
 import java.awt.KeyboardFocusManager;
 import java.awt.Window;
+import java.awt.event.ActionEvent;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -15,6 +17,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+import javax.swing.Action;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
@@ -170,10 +173,22 @@ public class FileManager {
         }
     }
 
-    private static JFileChooser createBaseChooser(String initialPath, String title) {
+    private static final Dimension CHOOSER_SIZE = new Dimension(900, 600);
+
+    static JFileChooser createBaseChooser(String initialPath, String title) {
         JFileChooser chooser = new JFileChooser(PathResolver.resolveInitialDirectory(initialPath));
         chooser.setDialogTitle(title);
+        chooser.setApproveButtonText("Abrir");
+        chooser.setPreferredSize(CHOOSER_SIZE);
+        enableDetailsView(chooser);
         return chooser;
+    }
+
+    private static void enableDetailsView(JFileChooser chooser) {
+        Action detailsAction = chooser.getActionMap().get("viewTypeDetails");
+        if (detailsAction != null) {
+            detailsAction.actionPerformed(new ActionEvent(chooser, ActionEvent.ACTION_PERFORMED, "viewTypeDetails"));
+        }
     }
 
     private static Component getActiveWindow() {
