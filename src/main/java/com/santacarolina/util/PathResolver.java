@@ -2,16 +2,16 @@ package com.santacarolina.util;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.attribute.FileTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
-import java.util.Properties;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -37,6 +37,8 @@ public final class PathResolver {
     private static final String MAPPING_FILE_NAME = "path-mapping.properties";
 
     private static volatile List<PathMapping> cachedMappings;
+    private static volatile Path cachedMappingFile;
+    private static volatile FileTime cachedLastModified;
 
     private PathResolver() {}
 
@@ -77,6 +79,8 @@ public final class PathResolver {
 
     public static void reloadMappings() {
         cachedMappings = null;
+        cachedMappingFile = null;
+        cachedLastModified = null;
     }
 
     public static String toLocalPath(String storedPath) {
@@ -182,34 +186,73 @@ public final class PathResolver {
     }
 
     private static List<PathMapping> getMappings() {
+        Path filePath = getMappingFilePath();
+        FileTime currentModified = getLastModifiedQuietly(filePath);
         List<PathMapping> current = cachedMappings;
-        if (current != null) return current;
+        if (current != null
+                && filePath.equals(cachedMappingFile)
+                && java.util.Objects.equals(currentModified, cachedLastModified)) {
+            return current;
+        }
 
-        List<PathMapping> loaded = loadMappingsFromFile(getMappingFilePath());
+        List<PathMapping> loaded = loadMappingsFromFile(filePath);
+        cachedMappingFile = filePath;
+        cachedLastModified = currentModified;
         cachedMappings = loaded;
         return loaded;
+    }
+
+    private static FileTime getLastModifiedQuietly(Path filePath) {
+        if (filePath == null || !Files.isRegularFile(filePath)) return null;
+        try {
+            return Files.getLastModifiedTime(filePath);
+        } catch (IOException e) {
+            return null;
+        }
     }
 
     static List<PathMapping> loadMappingsFromFile(Path filePath) {
         List<PathMapping> result = new ArrayList<>();
         if (filePath == null || !Files.isRegularFile(filePath)) {
+            logger.debug("Arquivo de mapeamento de caminhos não encontrado em {}", filePath);
             return result;
         }
 
-        Properties properties = new Properties();
-        try (InputStream in = Files.newInputStream(filePath)) {
-            properties.load(in);
-            for (String key : properties.stringPropertyNames()) {
-                String value = properties.getProperty(key);
+        try {
+            List<String> lines = Files.readAllLines(filePath, StandardCharsets.UTF_8);
+            for (String rawLine : lines) {
+                String line = rawLine.trim();
+                if (line.isEmpty() || line.startsWith("#") || line.startsWith("!")) {
+                    continue;
+                }
+                int eqIdx = line.indexOf('=');
+                if (eqIdx <= 0 || eqIdx == line.length() - 1) {
+                    continue;
+                }
+                String rawKey = line.substring(0, eqIdx).trim();
+                String rawValue = line.substring(eqIdx + 1).trim();
+                String key = unescapeWindowsKey(rawKey);
+                String value = rawValue.replace("\\ ", " ");
                 if (!StringUtils.isBlank(key) && !StringUtils.isBlank(value)) {
-                    result.add(new PathMapping(key.trim(), value.trim()));
+                    result.add(new PathMapping(key, value));
                 }
             }
-            logger.info("Carregados {} mapeamento(s) de caminho de {}", result.size(), filePath);
+            logger.info("Carregados {} mapeamento(s) de caminho de {}: {}", result.size(), filePath, result);
         } catch (IOException e) {
             logger.warn("Não foi possível ler arquivo de mapeamento de caminhos {}: {}", filePath, e.getMessage());
         }
         return result;
+    }
+
+    static String unescapeWindowsKey(String rawKey) {
+        String key = rawKey.replace("\\:", ":").replace("\\ ", " ");
+        if (key.startsWith("\\\\\\\\")) {
+            return key.replace("\\\\", "\\");
+        }
+        if (key.startsWith("\\\\")) {
+            return "\\\\" + key.substring(2).replace("\\\\", "\\");
+        }
+        return key.replace("\\\\", "\\");
     }
 
     private static String normalizeSlashes(String path) {

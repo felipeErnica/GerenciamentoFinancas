@@ -27,8 +27,8 @@ dependencies {
 
     implementation("org.apache.logging.log4j:log4j-api:2.24.0")
     implementation("org.apache.logging.log4j:log4j-core:2.24.0")
-    implementation("com.formdev:flatlaf:3.5.1")
-    implementation("com.formdev:flatlaf-extras:3.5.1")
+    implementation("com.formdev:flatlaf:3.8")
+    implementation("com.formdev:flatlaf-extras:3.8")
     implementation("com.formdev:flatlaf-fonts-roboto:2.137")
     runtimeOnly("com.github.weisj:jsvg:1.6.1")
     implementation("com.fasterxml.woodstox:woodstox-core:7.0.0")

@@ -2,10 +2,8 @@ package com.santacarolina.util;
 
 import java.awt.Component;
 import java.awt.Desktop;
-import java.awt.Dimension;
 import java.awt.KeyboardFocusManager;
 import java.awt.Window;
-import java.awt.event.ActionEvent;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -17,29 +15,24 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-import javax.swing.Action;
-import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
-import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import com.formdev.flatlaf.util.SystemFileChooser;
 
 public class FileManager {
 
     private static final Logger logger = LogManager.getLogger(FileManager.class);
 
     public static Optional<String> getFile(String path) {
-        JFileChooser chooser = createBaseChooser(path, "Selecionar Arquivo");
-        chooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
-        chooser.setAcceptAllFileFilterUsed(true);
-        chooser.addChoosableFileFilter(new FileNameExtensionFilter("Arquivo PDF", "pdf"));
-        chooser.addChoosableFileFilter(new FileNameExtensionFilter("Arquivos JPEG/PNG", "jpg", "jpeg", "png"));
+        SystemFileChooser chooser = createDocumentChooser(path);
 
         int result = chooser.showOpenDialog(getActiveWindow());
-        if (result == JFileChooser.APPROVE_OPTION && chooser.getSelectedFile() != null) {
+        if (result == SystemFileChooser.APPROVE_OPTION && chooser.getSelectedFile() != null) {
             String selectedPath = chooser.getSelectedFile().getAbsolutePath();
             return Optional.of(PathResolver.toStoredPath(selectedPath));
         }
@@ -47,35 +40,20 @@ public class FileManager {
     }
 
     public static Optional<File> getLocalFile(String path, String title, String filterDescription, String... extensions) {
-        JFileChooser chooser = createBaseChooser(path, title);
-        chooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
-        chooser.setAcceptAllFileFilterUsed(true);
-        if (extensions != null && extensions.length > 0) {
-            FileNameExtensionFilter filter = new FileNameExtensionFilter(filterDescription, extensions);
-            chooser.addChoosableFileFilter(filter);
-            chooser.setFileFilter(filter);
-        }
+        SystemFileChooser chooser = createFilteredChooser(path, title, false, filterDescription, extensions);
 
         int result = chooser.showOpenDialog(getActiveWindow());
-        if (result == JFileChooser.APPROVE_OPTION && chooser.getSelectedFile() != null) {
+        if (result == SystemFileChooser.APPROVE_OPTION && chooser.getSelectedFile() != null) {
             return Optional.of(chooser.getSelectedFile());
         }
         return Optional.empty();
     }
 
     public static List<File> getMultipleFiles(String path, String title, String filterDescription, String... extensions) {
-        JFileChooser chooser = createBaseChooser(path, title);
-        chooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
-        chooser.setMultiSelectionEnabled(true);
-        chooser.setAcceptAllFileFilterUsed(true);
-        if (extensions != null && extensions.length > 0) {
-            FileNameExtensionFilter filter = new FileNameExtensionFilter(filterDescription, extensions);
-            chooser.addChoosableFileFilter(filter);
-            chooser.setFileFilter(filter);
-        }
+        SystemFileChooser chooser = createFilteredChooser(path, title, true, filterDescription, extensions);
 
         int result = chooser.showOpenDialog(getActiveWindow());
-        if (result == JFileChooser.APPROVE_OPTION) {
+        if (result == SystemFileChooser.APPROVE_OPTION) {
             File[] selectedFiles = chooser.getSelectedFiles();
             if (selectedFiles != null && selectedFiles.length > 0) {
                 return Arrays.asList(selectedFiles);
@@ -88,12 +66,10 @@ public class FileManager {
     }
 
     public static Optional<String> getDirectory(String path, String title) {
-        JFileChooser chooser = createBaseChooser(path, title);
-        chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
-        chooser.setAcceptAllFileFilterUsed(false);
+        SystemFileChooser chooser = createDirectoryChooser(path, title);
 
         int result = chooser.showOpenDialog(getActiveWindow());
-        if (result == JFileChooser.APPROVE_OPTION && chooser.getSelectedFile() != null) {
+        if (result == SystemFileChooser.APPROVE_OPTION && chooser.getSelectedFile() != null) {
             String selectedPath = chooser.getSelectedFile().getAbsolutePath();
             return Optional.of(PathResolver.toStoredPath(selectedPath));
         }
@@ -173,22 +149,48 @@ public class FileManager {
         }
     }
 
-    private static final Dimension CHOOSER_SIZE = new Dimension(900, 600);
-
-    static JFileChooser createBaseChooser(String initialPath, String title) {
-        JFileChooser chooser = new JFileChooser(PathResolver.resolveInitialDirectory(initialPath));
+    static SystemFileChooser createBaseChooser(String initialPath, String title) {
+        SystemFileChooser chooser = new SystemFileChooser(PathResolver.resolveInitialDirectory(initialPath));
         chooser.setDialogTitle(title);
         chooser.setApproveButtonText("Abrir");
-        chooser.setPreferredSize(CHOOSER_SIZE);
-        enableDetailsView(chooser);
         return chooser;
     }
 
-    private static void enableDetailsView(JFileChooser chooser) {
-        Action detailsAction = chooser.getActionMap().get("viewTypeDetails");
-        if (detailsAction != null) {
-            detailsAction.actionPerformed(new ActionEvent(chooser, ActionEvent.ACTION_PERFORMED, "viewTypeDetails"));
+    static SystemFileChooser createDocumentChooser(String initialPath) {
+        SystemFileChooser chooser = createBaseChooser(initialPath, "Selecionar Arquivo");
+        chooser.setFileSelectionMode(SystemFileChooser.FILES_ONLY);
+        chooser.setAcceptAllFileFilterUsed(true);
+        chooser.addChoosableFileFilter(new SystemFileChooser.FileNameExtensionFilter("Arquivo PDF", "pdf"));
+        chooser.addChoosableFileFilter(new SystemFileChooser.FileNameExtensionFilter("Arquivos JPEG/PNG", "jpg", "jpeg", "png"));
+        chooser.setFileFilter(chooser.getAcceptAllFileFilter());
+        return chooser;
+    }
+
+    static SystemFileChooser createFilteredChooser(
+            String initialPath,
+            String title,
+            boolean multiSelection,
+            String filterDescription,
+            String... extensions
+    ) {
+        SystemFileChooser chooser = createBaseChooser(initialPath, title);
+        chooser.setFileSelectionMode(SystemFileChooser.FILES_ONLY);
+        chooser.setMultiSelectionEnabled(multiSelection);
+        chooser.setAcceptAllFileFilterUsed(true);
+        if (extensions != null && extensions.length > 0) {
+            SystemFileChooser.FileNameExtensionFilter filter =
+                    new SystemFileChooser.FileNameExtensionFilter(filterDescription, extensions);
+            chooser.addChoosableFileFilter(filter);
+            chooser.setFileFilter(filter);
         }
+        return chooser;
+    }
+
+    static SystemFileChooser createDirectoryChooser(String initialPath, String title) {
+        SystemFileChooser chooser = createBaseChooser(initialPath, title);
+        chooser.setFileSelectionMode(SystemFileChooser.DIRECTORIES_ONLY);
+        chooser.setAcceptAllFileFilterUsed(false);
+        return chooser;
     }
 
     private static Component getActiveWindow() {

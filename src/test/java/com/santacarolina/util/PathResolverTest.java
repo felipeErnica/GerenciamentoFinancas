@@ -117,4 +117,47 @@ class PathResolverTest {
         assertEquals(new File(System.getProperty("user.home", ".")), fallback);
     }
 
+    @Test
+    void loadsBothEscapedAndPlainUncMappingsWithUtf8AndSpaces(@TempDir Path tempDir) throws IOException {
+        Path propsFile = tempDir.resolve("path-mapping.properties");
+        Files.writeString(propsFile, """
+                # Comentário
+                \\\\\\\\SERVIDOR\\\\Agoo=/mnt/servidor
+                \\\\OUTRO\\Finanças 2026=/mnt/financas
+                C:\\Financeiro - Marília=/mnt/marilia
+                """);
+
+        List<PathMapping> loaded = PathResolver.loadMappingsFromFile(propsFile);
+        assertEquals(3, loaded.size());
+
+        assertEquals(
+                "/mnt/servidor/Arquivo/Administrativo/Financeiro - Marília/INSS 11-2026.pdf",
+                PathResolver.toLocalPath("\\\\SERVIDOR\\Agoo\\Arquivo\\Administrativo\\Financeiro - Marília\\INSS 11-2026.pdf", loaded, true)
+        );
+        assertEquals(
+                "/mnt/financas/doc.pdf",
+                PathResolver.toLocalPath("\\\\OUTRO\\Finanças 2026\\doc.pdf", loaded, true)
+        );
+        assertEquals(
+                "/mnt/marilia/nota.pdf",
+                PathResolver.toLocalPath("C:\\Financeiro - Marília\\nota.pdf", loaded, true)
+        );
+    }
+
+    @Test
+    void reloadsMappingsAutomaticallyWhenFileIsCreatedLater(@TempDir Path tempDir) throws IOException {
+        if (!PathResolver.isLinux()) return;
+
+        Path propsFile = tempDir.resolve("path-mapping.properties");
+        System.setProperty(PathResolver.PATH_MAPPING_PROPERTY, propsFile.toString());
+        PathResolver.reloadMappings();
+
+        // Antes de criar o arquivo: não traduz
+        assertEquals("\\\\SERVIDOR\\Agoo\\doc.pdf", PathResolver.toLocalPath("\\\\SERVIDOR\\Agoo\\doc.pdf"));
+
+        // Depois de criar o arquivo na mesma sessão: recarrega automaticamente
+        Files.writeString(propsFile, "\\\\\\\\SERVIDOR\\\\Agoo=/mnt/servidor\n");
+        assertEquals("/mnt/servidor/doc.pdf", PathResolver.toLocalPath("\\\\SERVIDOR\\Agoo\\doc.pdf"));
+    }
+
 }
